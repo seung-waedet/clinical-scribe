@@ -81,6 +81,23 @@ def run_transcript_job(job_id: str, transcript_json: dict) -> None:
         _set(job_id, status="error", stage="failed", error=f"{type(e).__name__}: {e}")
 
 
+@app.function(image=image, volumes={"/data": data}, timeout=600)
+def prepare_demo_audio(case_id: str, sources: list[str]) -> str:
+    """Mix the source wavs on the data volume (e.g. doctor + patient channels) into one mp3."""
+    import subprocess
+    from pathlib import Path
+
+    out = Path("/data/demo_audio") / f"{case_id}.mp3"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    inputs = [arg for src in sources for arg in ("-i", f"/data/{src}")]
+    mix = ["-filter_complex", f"amix=inputs={len(sources)}:normalize=0"] if len(sources) > 1 else []
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", *inputs, *mix, "-ac", "1", "-b:a", "64k", str(out)], check=True
+    )
+    data.commit()
+    return str(out)
+
+
 @app.function(image=image, volumes={"/data": data}, scaledown_window=600, max_containers=1)
 @modal.concurrent(max_inputs=50)
 @modal.asgi_app(label="clinical-scribe")

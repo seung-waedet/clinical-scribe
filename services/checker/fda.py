@@ -15,7 +15,7 @@ import httpx
 from services.checker.passages import Passage, split_passages
 
 OPENFDA_URL = "https://api.fda.gov/drug/label.json"
-LICENCE = "Public domain (openFDA, US FDA). https://open.fda.gov/license/"
+LICENCE = "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/"
 SNAPSHOT_DIR = Path(__file__).parent / "sources" / "fda"
 
 # Sections that can carry interaction, dose or safety evidence, Rx and OTC label layouts.

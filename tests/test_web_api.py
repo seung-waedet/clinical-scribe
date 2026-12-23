@@ -13,7 +13,7 @@ CASE = {
 }
 
 
-def _client(tmp_path, max_upload=1024):
+def _client(tmp_path, max_upload=1024, daily=40):
     (tmp_path / "c1.json").write_text(json.dumps(CASE))
     jobs, spawned = {}, []
     app = create_app(
@@ -23,6 +23,7 @@ def _client(tmp_path, max_upload=1024):
         data_dir=str(tmp_path),
         max_upload_bytes=max_upload,
         demo_dir=tmp_path,
+        daily_run_limit=daily,
     )
     return TestClient(app), jobs, spawned
 
@@ -61,3 +62,10 @@ def test_static_page_and_banner_served(tmp_path):
     client, _, _ = _client(tmp_path)
     html = client.get("/").text
     assert "Supports documentation. Not for diagnosis or treatment decisions." in html
+
+
+def test_daily_cap_stops_live_runs(tmp_path):
+    client, _, spawned = _client(tmp_path, daily=2)
+    codes = [client.post("/api/demos/c1/rerun").status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    assert len(spawned) == 2

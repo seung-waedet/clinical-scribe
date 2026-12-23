@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical scribe results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner" role="note"><strong>Supports documentation. Not for diagnosis or treatment decisions.</strong></div>
+  <header class="topbar">
+    <div class="brand">Clinical scribe<small>How well each part works, measured on public data</small></div>
+    <div class="controls"><a class="btn" href="/">Back to the demo</a></div>
+  </header>
+  <div class="results">
+    <h1>Results</h1>
+    <p class="lede" id="generated"></p>
+
+    <h2>1. How accurately is speech turned into text?</h2>
+    <p>Word error rate is the share of words the system got wrong (swapped, missed or added), compared with a human transcript. Lower is better. The range is a 95% confidence interval from resampling recordings.</p>
+    <div class="table-wrap"><table id="asr"><thead><tr><th>Recordings</th><th>System</th><th class="num">Word error rate</th><th class="num">95% range</th><th class="num">Recordings</th><th class="num">Words</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>2. Does the note say only what was said?</h2>
+    <p>Each note line must link to the transcript lines it came from. Code checks the link: the quoted words must really be there, most of the line's words must appear, every number must match, and a symptom the patient denied cannot be written as present. Lines that fail are shown in red, never hidden. ROUGE measures word overlap with the doctor-written reference note (higher means closer; reference notes differ in style, so this is a rough guide).</p>
+    <div class="table-wrap"><table id="notes"><thead><tr><th>Consultations</th><th class="num">Notes</th><th class="num">ROUGE-1</th><th class="num">ROUGE-L</th><th class="num">Lines with no source</th><th class="num">Lines to check</th></tr></thead><tbody></tbody></table></div>
+    <p id="detector"></p>
+
+    <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
+    <p>Thirty hand-written plans: eleven with a known drug interaction, six with a dose above the FDA label maximum, three that go against WHO antibiotic guidance, and ten with nothing wrong. A flag only counts if its quote matches the cited source word for word.</p>
+    <div class="table-wrap"><table id="checker"><tbody></tbody></table></div>
+
+    <div id="pending"></div>
+  </div>
+  <script>
+    "use strict";
+    const pct = (x) => (x == null ? "pending" : `${(100 * x).toFixed(1)}%`);
+    const row = (cells) => {
+      const tr = document.createElement("tr");
+      cells.forEach(([text, num]) => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        if (num) td.className = "num";
+        tr.append(td);
+      });
+      return tr;
+    };
+    const NOTE_NAMES = { primock57: "PriMock57 (UK, 57 consultations)", aci: "ACI-Bench test set 1 (US, 40 visits)" };
+    fetch("results.json").then((r) => r.json()).then((d) => {
+      document.getElementById("generated").textContent = `Numbers generated ${d.generated} from the saved eval outputs in the repository.`;
+      const asr = document.querySelector("#asr tbody");
+      d.asr.forEach((r) => asr.append(row([[r.dataset_name], [r.system_name], [pct(r.wer), 1],
+        [`${pct(r.ci_low)} to ${pct(r.ci_high)}`, 1], [r.n_items, 1], [r.ref_words.toLocaleString(), 1]])));
+      const notes = document.querySelector("#notes tbody");
+      d.notes.forEach((r) => notes.append(row([[NOTE_NAMES[r.dataset] || r.dataset], [`${r.n - r.errors} of ${r.n}`, 1],
+        [r.rouge.rouge1.toFixed(3), 1], [r.rouge.rougeLsum.toFixed(3), 1],
+        [`${pct(r.unsupported_share)} (${r.unsupported_sentences} of ${r.sentences})`, 1], [r.weak_sentences, 1]])));
+      const det = d.detector;
+      document.getElementById("detector").textContent =
+        `Sanity test for the source check, no AI involved: lines from ${det.n_notes} doctor-written notes, checked against their own consultation, ` +
+        `come out ${pct(det.own_transcript_unsupported)} unsupported; checked against a different patient's consultation, ${pct(det.other_transcript_unsupported)}. ` +
+        "Doctors' shorthand is hard to match word for word, so the first number is a floor for human notes, not a target.";
+      const c = d.checker;
+      const ck = document.querySelector("#checker tbody");
+      if (c) {
+        [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised})`],
+         ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues})`],
+         ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans}`],
+         ...Object.entries(c.per_kind).map(([k, v]) => [`Found: ${k}`, `${v.found} of ${v.expected}`]),
+         ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`]]
+          .forEach(([a, b]) => ck.append(row([[a], [b, 1]])));
+      } else {
+        ck.append(row([["Pending: needs the MedGemma run"]]));
+      }
+      if (d.pending.length) {
+        const p = document.getElementById("pending");
+        const h = document.createElement("h2");
+        h.textContent = "Not yet measured";
+        const ul = document.createElement("ul");
+        d.pending.forEach((x) => { const li = document.createElement("li"); li.textContent = x; ul.append(li); });
+        p.append(h, ul);
+      }
+    });
+  </script>
+</body>
+</html>

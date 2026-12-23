@@ -15,6 +15,8 @@ from services.asr.segments import SAMPLE_RATE, TimedText, group_words, is_silent
 APP_NAME = "clinical-scribe-asr"
 WHISPER_REPO, WHISPER_REV = "Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478"
 
+STYLE_PROMPT = "Hello, how can I help you today? I've had a cough for three days, and a bit of a fever."
+
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("clinical-scribe-hf-cache", create_if_missing=True)
 CACHE = "/root/.cache/huggingface"
@@ -59,7 +61,11 @@ class Whisper:
             beam_size=5,
             word_timestamps=True,
             vad_filter=True,
-            condition_on_previous_text=False,  # stops repetition loops on long audio
+            # Whisper copies the style of the text it is conditioned on. A punctuated prompt and
+            # conditioning on previous text keep output in sentence case; VAD guards against the
+            # repetition loops that conditioning can cause on silence.
+            initial_prompt=STYLE_PROMPT,
+            condition_on_previous_text=True,
         )
         words = [
             TimedText(float(w.start), float(w.end), str(w.word)) for s in segments for w in (s.words or [])
