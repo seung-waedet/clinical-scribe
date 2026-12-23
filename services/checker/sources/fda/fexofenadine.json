@@ -1,0 +1,39 @@
+{
+ "ask_doctor": [
+  "Ask a doctor before use if you have \uf06e kidney disease. Your doctor should determine if you need a different dose. \uf06e hives that are an unusual color, look bruised or blistered \uf06e hives that do not itch"
+ ],
+ "do_not_use": [
+  "Do not use \uf06e to prevent hives from any known cause such as: \uf06e foods \uf06e insect stings \uf06e medicines \uf06e latex or rubber gloves because this product will not stop hives from occurring. Avoiding the cause of your hives is the only way to prevent them. Hives can sometimes be serious. If you do not know the cause of your hives, see your doctor for a medical exam. Your doctor may be able to help you find a cause. \uf06e if you have ever had an allergic reaction to this product or any of its ingredients"
+ ],
+ "dosage_and_administration": [
+  "Directions adults and children 12 years of age and over: take one 180 mg tablet with water every once a day; do not take more than 1 tablet in 24 hours children under 12 years of age: do not use adults 65 years of age and older: ask a doctor consumers with kidney disease: ask a doctor"
+ ],
+ "effective_time": "20261214",
+ "id": "629e0fc2-adc2-c709-e063-6294a90a2f73",
+ "openfda": {
+  "brand_name": [
+   "Fexofenadine HCL"
+  ],
+  "generic_name": [
+   "FEXOFENADINE HCL"
+  ],
+  "product_type": [
+   "HUMAN OTC DRUG"
+  ],
+  "route": [
+   "ORAL"
+  ],
+  "substance_name": [
+   "FEXOFENADINE HYDROCHLORIDE"
+  ]
+ },
+ "set_id": "00ef8467-30a0-7579-e063-6294a90a75af",
+ "stop_use": [
+  "Stop use and ask a doctor if \uf06e an allergic reaction to this product occurs. Seek medical help right away. \uf06e symptoms do not improve after 3 days of treatment \uf06e the hives have lasted more than 6 weeks"
+ ],
+ "version": "6",
+ "warnings": [
+  "Severe Allergy Warning: Get emergency help immediately if you have hives along with any of the following symptoms: \uf06e trouble swallowing \uf06e dizziness or loss of consciousness \uf06e swelling of tongue \uf06e swelling in or around mouth \uf06e trouble speaking \uf06e wheezing or problems breathing \uf06e drooling These symptoms may be signs of anaphylactic shock. This condition can be life threatening if not treated by a health professional immediately . Symptoms of anaphylactic shock may occur when hives first appear or up to a few hours later",
+  "Not a Substitute for Epinephrine. If your doctor has prescribed an epinephrine injector for \u201canaphylaxis\u201d or severe allergy symptoms that could occur with your hives, never use this product as a substitute for the epinephrine injector. If you have been prescribed an epinephrine injector, you should carry it with you at all times."
+ ]
+}

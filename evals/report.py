@@ -1,0 +1,176 @@
+"""Score every saved eval output and write the results page data plus a markdown summary.
+
+    uv run python -m evals.report
+
+Inputs: evals/results/{asr/*.json, notes__*.json, checker.json}. Missing inputs are skipped and
+listed as pending, never invented. Outputs: services/web/static/results.json, evals/results/RESULTS.md
+"""
+
+import json
+import re
+from datetime import UTC, datetime
+from pathlib import Path
+from statistics import mean
+
+from contracts import CheckResult, Note, Section, SupportStatus
+from evals.datasets import primock_channel_reference, primock_ids, primock_note, primock_reference
+from evals.scoring import mean_rouge, rouge, score_checker
+from evals.wer import corpus_wer
+from services.scribe.linker import DraftSentence, link, unsupported_share
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+META = ROOT / "data"
+PAGE_DATA = ROOT.parent / "services" / "web" / "static" / "results.json"
+SYSTEM_NAMES = {"whisper": "Whisper large-v3", "medasr": "MedASR", "medgemma": "MedGemma 2 E4B (audio)"}
+DATASET_NAMES = {
+    "afrispeech200": "AfriSpeech-200, clinical clips, Nigerian speakers",
+    "afrispeech_dialog": "AfriSpeech-Dialog, medical conversations, Nigerian speakers",
+    "primock57": "PriMock57, UK primary-care consultations",
+}
+
+
+def _refs(dataset: str) -> dict[str, str]:
+    if dataset == "primock57":
+        return {
+            f"{cid}_{spk}": primock_channel_reference(cid, spk)
+            for cid in primock_ids()
+            for spk in ("doctor", "patient")
+        }
+    meta = json.loads((META / f"{dataset}.json").read_text())
+    return {m["id"]: m["transcript"] for m in meta}
+
+
+def asr_table() -> list[dict]:
+    rows = []
+    for path in sorted((RESULTS / "asr").glob("*__*.json")):
+        dataset, system = path.stem.split("__")
+        hyps = json.loads(path.read_text())
+        refs = _refs(dataset)
+        keys = sorted(k for k in refs if k in hyps)
+        res = corpus_wer([refs[k] for k in keys], [" ".join(s["text"] for s in hyps[k]) for k in keys])
+        rows.append({"dataset": dataset, "dataset_name": DATASET_NAMES.get(dataset, dataset), "system": system,
+                     "system_name": SYSTEM_NAMES.get(system, system), "missing": len(refs) - len(keys), **res.as_dict()})  # fmt: skip
+    return rows
+
+
+def notes_table() -> list[dict]:
+    rows = []
+    for path in sorted(RESULTS.glob("notes__*.json")):
+        dataset = path.stem.split("__")[1]
+        out = json.loads(path.read_text())
+        ok = {k: v for k, v in out.items() if "note" in v}
+        notes = {k: Note.model_validate(v["note"]) for k, v in ok.items()}
+        if not notes:
+            continue
+        sentences = [s for n in notes.values() for s in n.sentences]
+        rows.append({
+            "dataset": dataset,
+            "n": len(out),
+            "errors": len(out) - len(ok),
+            "rouge": mean_rouge([rouge(notes[k].as_text(), ok[k]["reference"]) for k in notes]),
+            "sentences": len(sentences),
+            "unsupported_share": round(mean(unsupported_share(n) for n in notes.values()), 4),
+            "unsupported_sentences": sum(s.status == SupportStatus.UNSUPPORTED for s in sentences),
+            "weak_sentences": sum(s.status == SupportStatus.WEAK for s in sentences),
+            "plan_sentences": sum(s.section == Section.PLAN for s in sentences),
+            "mean_seconds": round(mean(v["seconds"] for v in ok.values()), 1),
+        })  # fmt: skip
+    return rows
+
+
+def _reference_sentences(note: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+|\n+", note)
+    return [p.strip(" -•\t") for p in parts if len(p.strip()) > 12 and not p.strip().endswith(":")]
+
+
+def detector_check() -> dict:
+    """Does the source check tell real from invented? Doctor-written PriMock57 notes are scored
+    against their own consultation and against a different consultation. No model involved."""
+    ids = primock_ids()
+    own, other = [], []
+    for i, cid in enumerate(ids):
+        sents = _reference_sentences(primock_note(cid))
+        drafts = [DraftSentence(Section.SUBJECTIVE, s, ()) for s in sents]
+        if not drafts:
+            continue
+        own.append(unsupported_share(link(drafts, primock_reference(cid), "reference")))
+        foreign = ids[(i + len(ids) // 2) % len(ids)]
+        other.append(unsupported_share(link(drafts, primock_reference(foreign), "reference")))
+    return {"n_notes": len(own), "own_transcript_unsupported": round(mean(own), 4),
+            "other_transcript_unsupported": round(mean(other), 4)}  # fmt: skip
+
+
+def checker_table() -> dict | None:
+    path = RESULTS / "checker.json"
+    if not path.exists():
+        return None
+    cases = json.loads((ROOT / "checker_cases.json").read_text())
+    raw = json.loads(path.read_text())
+    errors = [k for k, v in raw.items() if "error" in v]
+    results = {k: CheckResult.model_validate(v) if "error" not in v else CheckResult(flags=[], model="error")
+               for k, v in raw.items()}  # fmt: skip
+    return {**score_checker(cases, results), "errors": errors}
+
+
+def _md(data: dict) -> str:
+    lines = [
+        f"# Results\n\nGenerated {data['generated']}. Regenerate with `uv run python -m evals.report`.\n"
+    ]
+    lines.append("## Speech-to-text word error rate (lower is better)\n")
+    lines.append("| Dataset | System | WER | 95% CI | Items | Reference words |\n|---|---|---|---|---|---|")
+    for r in data["asr"]:
+        lines.append(f"| {r['dataset_name']} | {r['system_name']} | {r['wer']:.1%} | {r['ci_low']:.1%} to {r['ci_high']:.1%} "
+                     f"| {r['n_items']} | {r['ref_words']:,} |")  # fmt: skip
+    lines.append("\n## Note quality and source linking\n")
+    lines.append(
+        "| Dataset | Notes | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |\n|---|---|---|---|---|---|---|---|"
+    )
+    for r in data["notes"]:
+        rg = r["rouge"]
+        lines.append(f"| {r['dataset']} | {r['n'] - r['errors']}/{r['n']} | {rg['rouge1']:.3f} | {rg['rouge2']:.3f} | {rg['rougeLsum']:.3f} "
+                     f"| {r['unsupported_share']:.1%} ({r['unsupported_sentences']}/{r['sentences']}) | {r['weak_sentences']} | {r['mean_seconds']} |")  # fmt: skip
+    d = data["detector"]
+    lines.append(f"\nSource-check sanity test ({d['n_notes']} doctor-written PriMock57 notes): "
+                 f"{d['own_transcript_unsupported']:.1%} of lines unsupported against their own consultation, "
+                 f"{d['other_transcript_unsupported']:.1%} against a different one.\n")  # fmt: skip
+    c = data.get("checker")
+    if c:
+        lines.append("## Plan checker (hand-made plans with known problems)\n")
+        lines.append(
+            f"- Precision: {c['precision']} ({c['flags_correct']}/{c['flags_raised']} flags correct)"
+        )
+        lines.append(
+            f"- Recall: {c['recall']} ({c['issues_found']}/{c['expected_issues']} known problems found)"
+        )
+        lines.append(f"- Clean plans with no false flag: {c['clean_plans_without_flags']}/{c['clean_plans']}")
+        lines.append(f"- Uncited flags rejected by the citation rule: {c['dropped_uncited']}")
+        for k, v in c["per_kind"].items():
+            lines.append(f"- {k}: {v['found']}/{v['expected']} found")
+    if data["pending"]:
+        lines.append("\n## Pending\n\n" + "\n".join(f"- {p}" for p in data["pending"]))
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    data = {
+        "generated": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
+        "asr": asr_table(),
+        "notes": notes_table(),
+        "detector": detector_check(),
+        "checker": checker_table(),
+    }
+    have = {(r["dataset"], r["system"]) for r in data["asr"]}
+    pending = [f"WER: {DATASET_NAMES[d]} with {SYSTEM_NAMES[s]}"
+               for d in DATASET_NAMES for s in SYSTEM_NAMES if (d, s) not in have]  # fmt: skip
+    pending += [f"Notes: {d}" for d in ("primock57", "aci") if d not in {r["dataset"] for r in data["notes"]}]
+    if not data["checker"]:
+        pending.append("Plan checker eval")
+    data["pending"] = pending
+    PAGE_DATA.write_text(json.dumps(data, indent=1))
+    (RESULTS / "RESULTS.md").write_text(_md(data))
+    print(_md(data))
+
+
+if __name__ == "__main__":
+    main()

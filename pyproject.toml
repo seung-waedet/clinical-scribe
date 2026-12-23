@@ -1,0 +1,44 @@
+[project]
+name = "clinical-scribe"
+version = "0.1.0"
+description = "Clinical scribe with source-linked SOAP notes and a cited plan checker (demo, not for clinical use)"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.9",
+  "httpx>=0.27",
+  "snowballstemmer>=2.2",
+  "rank-bm25>=0.2.2",
+  "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115", "python-multipart>=0.0.12"]
+eval = ["jiwer>=4.0", "rouge-score>=0.1.2", "whisper-normalizer>=0.1.12"]
+deploy = ["modal>=1.7"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "pre-commit>=4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -m 'not network'"
+markers = ["network: needs internet (openFDA); not part of the gate lane"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # the formatter owns line length
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["contracts", "services", "evals"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Form"]

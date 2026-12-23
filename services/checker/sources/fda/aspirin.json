@@ -1,0 +1,48 @@
+{
+ "ask_doctor": [
+  "Ask a doctor before use if \u25a0 stomach bleeding warning applies to you \u25a0 you have a history of stomach problems, such as heartburn \u25a0 you have high blood pressure, heart disease, liver cirrhosis, or kidney disease \u25a0 you are taking a diuretic \u25a0 you have asthma \u25a0 you have a sodium-restricted diet"
+ ],
+ "ask_doctor_or_pharmacist": [
+  "Ask a doctor or pharmacist before use if you are Ask a doctor or pharmacist before use if you are taking a prescription drug for \u25a0 diabetes \u25a0 gout \u25a0 arthritis"
+ ],
+ "do_not_use": [
+  "Do not use Do not use \u25a0 if you are allergic to aspirin or any other pain reliever/fever reducer \u25a0 if you have ever had an allergic reaction to this product or any of its ingredients"
+ ],
+ "dosage_and_administration": [
+  "Directions \u25a0 do not exceed recommended dosage \u25a0 to avoid serious injury, completely dissolve tablets in 4 oz. of water before taking adults and children 12 years and over: 2 tablets every 4 hours, or as directed by a doctor - do not exceed 8 tablets in 24 hours 60 years and over: 2 tablets every 4 hours, or as directed by a doctor - do not exceed 4 tablets in 24 hours children under 12 years: consult a doctor Take this product any time \u2013 morning, noon or night \u2013 when you need relief from headaches, backaches, body aches or muscle pain. Place two (2) tablets in 4 oz. of water. Dissolve tablets completely. You do not have to drink any of the residue that may be on the bottom of the glass. The medicines are in the water."
+ ],
+ "effective_time": "20261211",
+ "id": "625f794f-0a28-d3a3-e063-6294a90a1e34",
+ "openfda": {
+  "brand_name": [
+   "Family Wellness Pain Reliever"
+  ],
+  "generic_name": [
+   "ASPIRIN"
+  ],
+  "pharm_class_epc": [
+   "Nonsteroidal Anti-inflammatory Drug [EPC]",
+   "Platelet Aggregation Inhibitor [EPC]"
+  ],
+  "pharm_class_moa": [
+   "Cyclooxygenase Inhibitors [MoA]"
+  ],
+  "product_type": [
+   "HUMAN OTC DRUG"
+  ],
+  "route": [
+   "ORAL"
+  ],
+  "substance_name": [
+   "ASPIRIN"
+  ]
+ },
+ "set_id": "075e19f4-1a58-aedd-e063-6294a90af708",
+ "stop_use": [
+  "Stop use and ask a doctor if Stop use and ask a doctor if \u25a0 you experience any of the following signs of stomach bleeding \u25a0 feel faint \u25a0 vomit blood \u25a0 have bloody or black stools \u25a0 have stomach pain that does not get better \u25a0 an allergic reaction occurs. Seek medical help right away. \u25a0 pain lasts for more than 10 days or gets worse \u25a0 fever gets worse or lasts more than 3 days \u25a0 new symptoms occur \u25a0 redness or swelling is present \u25a0 ringing in the ears or a loss of hearing occurs"
+ ],
+ "version": "3",
+ "warnings": [
+  "Warnings Reye\u2019s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye\u2019s syndrome, a rare but serious illness. Allergy alert: Aspirin may cause a severe allergic reaction which may include: \u25a0 hives \u25a0 facial swelling \u25a0 asthma (wheezing) \u25a0 shock Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you \u25a0 are age 60 or older \u25a0 have had stomach ulcers or bleeding problems \u25a0 take a blood thinning (anticoagulant) or steroid drug \u25a0 take other drugs containing prescription or nonprescription NSAIDs (aspirin, ibuprofen, naproxen, or others) \u25a0 have 3 or more alcoholic drinks every day while using this product \u25a0 take more or for a longer time than directed"
+ ]
+}

@@ -1,0 +1,142 @@
+import json
+
+from contracts import Note, NoteSentence, Section, SupportStatus
+from services.checker.agent import check_plan
+from services.checker.fda import get_label, interaction_passages
+from services.checker.guidelines import search
+from services.checker.tools import Evidence, check_dose, lookup_interactions, report_flag
+from services.llm.client import ScriptedChatClient, text_response, tool_call_response
+
+
+def _ev_with_warfarin_ibuprofen():
+    ev = Evidence()
+    res = lookup_interactions(ev, "warfarin", "ibuprofen")
+    assert res["passages"], res
+    return ev, res["passages"][0]
+
+
+def test_known_interactions_are_found_in_labels():
+    for a, b in [
+        ("warfarin", "ibuprofen"),
+        ("simvastatin", "clarithromycin"),
+        ("sildenafil", "isosorbide mononitrate"),
+        ("lisinopril", "spironolactone"),
+    ]:
+        assert interaction_passages(get_label(a, False), get_label(b, False)), (a, b)
+
+
+def test_unrelated_pair_returns_no_passages():
+    assert lookup_interactions(Evidence(), "amoxicillin", "paracetamol")["passages"] == []
+
+
+def test_flag_needs_citation_verbatim():
+    ev, p = _ev_with_warfarin_ibuprofen()
+    quote = " ".join(p["text"].split()[:10])
+    ok = report_flag(ev, "interaction", "warning", "Bleeding risk", "ibuprofen", p["passage_id"], quote)
+    assert ok["accepted"] and len(ev.flags) == 1
+    assert ev.flags[0].citation.quote == quote
+
+
+def test_flag_rejected_without_real_quote_or_seen_passage():
+    ev, p = _ev_with_warfarin_ibuprofen()
+    r1 = report_flag(
+        ev,
+        "interaction",
+        "warning",
+        "x",
+        "y",
+        p["passage_id"],
+        "warfarin is completely safe with ibuprofen always",
+    )
+    r2 = report_flag(
+        ev, "interaction", "warning", "x", "y", "fda:deadbeef:drug_interactions:0", p["text"][:80]
+    )
+    r3 = report_flag(ev, "interaction", "warning", "x", "y", p["passage_id"], "short quote")
+    assert not any(r["accepted"] for r in (r1, r2, r3))
+    assert ev.flags == [] and len(ev.dropped) == 3
+
+
+def test_dose_flag_requires_code_calculation_over_max():
+    ev = Evidence()
+    within = check_dose(ev, "ibuprofen", 400, 3)
+    quote = "Do not exceed 3200 mg total daily dose."
+    assert not report_flag(ev, "dose", "warning", "x", "y", within["passage"]["passage_id"], quote)[
+        "accepted"
+    ]
+    over = check_dose(ev, "ibuprofen", 800, 6)
+    assert report_flag(ev, "dose", "warning", "4.8 g/day", "y", over["passage"]["passage_id"], quote)[
+        "accepted"
+    ]
+    assert ev.flags[0].calculation["total_daily_mg"] == 4800
+
+
+def test_guideline_search_finds_uti_chapter():
+    hits = search("lower urinary tract infection nitrofurantoin")
+    assert any("urinary" in h.section.lower() for h in hits)
+
+
+def _note(plan: list[str], subjective: list[str] = ()) -> Note:
+    sents = [
+        NoteSentence(id=f"N{i}", section=Section.SUBJECTIVE, text=t, status=SupportStatus.SUPPORTED)
+        for i, t in enumerate(subjective)
+    ]
+    sents += [
+        NoteSentence(id=f"P{i}", section=Section.PLAN, text=t, status=SupportStatus.SUPPORTED)
+        for i, t in enumerate(plan)
+    ]
+    return Note(sentences=sents, model="t")
+
+
+def test_agent_loop_keeps_cited_flag_and_drops_invented_one():
+    real_quote = {}
+
+    def respond(req):
+        msgs = req["messages"]
+        tool_msgs = [m for m in msgs if m["role"] == "tool"]
+        if not tool_msgs:
+            return tool_call_response(
+                [("lookup_interactions", {"drug_a": "warfarin", "drug_b": "ibuprofen"})]
+            )
+        if len(tool_msgs) == 1:
+            p = json.loads(tool_msgs[0]["content"])["passages"][0]
+            real_quote["q"] = " ".join(p["text"].split()[:12])
+            return tool_call_response(
+                [
+                    (
+                        "report_flag",
+                        {
+                            "kind": "interaction",
+                            "severity": "warning",
+                            "message": "bleeding",
+                            "plan_text": "ibuprofen",
+                            "passage_id": p["passage_id"],
+                            "quote": real_quote["q"],
+                        },
+                    ),
+                    (
+                        "report_flag",
+                        {
+                            "kind": "interaction",
+                            "severity": "warning",
+                            "message": "made up",
+                            "plan_text": "ibuprofen",
+                            "passage_id": p["passage_id"],
+                            "quote": "ibuprofen doubles the INR in every single patient",
+                        },
+                    ),
+                ]
+            )
+        return text_response("DONE")
+
+    result = check_plan(
+        _note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]), ScriptedChatClient(respond)
+    )
+    assert len(result.flags) == 1
+    assert result.flags[0].citation.quote == real_quote["q"]
+    assert len(result.dropped) == 1
+    assert [t.name for t in result.trace] == ["lookup_interactions", "report_flag", "report_flag"]
+
+
+def test_agent_skips_note_without_plan():
+    client = ScriptedChatClient(lambda r: text_response("DONE"))
+    assert check_plan(_note([]), client).flags == [] and client.requests == []

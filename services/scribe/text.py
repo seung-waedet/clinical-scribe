@@ -1,0 +1,314 @@
+"""Deterministic text normalisation shared by the linker and the evals."""
+
+import re
+import unicodedata
+from functools import lru_cache
+
+import snowballstemmer
+
+_STEMMER = snowballstemmer.stemmer("english")
+
+NUMBER_WORDS = {
+    "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+    "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12",
+    "thirteen": "13", "fourteen": "14", "fifteen": "15", "sixteen": "16", "seventeen": "17",
+    "eighteen": "18", "nineteen": "19", "twenty": "20", "thirty": "30", "forty": "40",
+    "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80", "ninety": "90",
+    "hundred": "100", "once": "1", "twice": "2", "single": "1", "couple": "2",
+}  # fmt: skip
+
+# Function words and conversational filler. Kept small on purpose: clinical words must survive.
+STOPWORDS = frozenset(
+    [
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "if",
+        "so",
+        "of",
+        "to",
+        "in",
+        "on",
+        "at",
+        "by",
+        "for",
+        "with",
+        "from",
+        "as",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "am",
+        "do",
+        "does",
+        "did",
+        "done",
+        "have",
+        "has",
+        "had",
+        "having",
+        "i",
+        "me",
+        "my",
+        "we",
+        "our",
+        "you",
+        "your",
+        "he",
+        "him",
+        "his",
+        "she",
+        "her",
+        "they",
+        "them",
+        "their",
+        "it",
+        "its",
+        "this",
+        "that",
+        "these",
+        "those",
+        "there",
+        "here",
+        "what",
+        "which",
+        "who",
+        "whom",
+        "when",
+        "where",
+        "why",
+        "how",
+        "all",
+        "any",
+        "some",
+        "no",
+        "not",
+        "nor",
+        "than",
+        "then",
+        "too",
+        "very",
+        "just",
+        "also",
+        "only",
+        "own",
+        "same",
+        "such",
+        "can",
+        "could",
+        "will",
+        "would",
+        "shall",
+        "should",
+        "may",
+        "might",
+        "must",
+        "about",
+        "into",
+        "over",
+        "under",
+        "again",
+        "further",
+        "once",
+        "up",
+        "down",
+        "out",
+        "off",
+        "per",
+        "okay",
+        "ok",
+        "yeah",
+        "yes",
+        "um",
+        "uh",
+        "erm",
+        "hmm",
+        "mm",
+        "right",
+        "well",
+        "like",
+        "really",
+        "actually",
+        "basically",
+        "so",
+        "get",
+        "got",
+        "patient",
+        "pt",
+        "reports",
+        "report",
+        "reported",
+        "states",
+        "stated",
+        "says",
+        "said",
+        "describes",
+        "described",
+        "mentions",
+        "mentioned",
+        "notes",
+        "noted",
+        "denies",
+        "denied",
+        "advised",
+        "advise",
+        "discussed",
+        "discuss",
+    ]
+)
+
+# Clinical shorthand in notes -> stems a patient or doctor would say aloud.
+# Values are stems (the Snowball output) so they compare directly with tokens.
+LEXICON: dict[str, tuple[str, ...]] = {
+    "dysuria": ("pee", "urin", "burn", "sting", "wee", "hurt"),
+    "diarrhoea": ("loo", "toilet", "stool", "poo", "runni", "diarrhea", "watery"),
+    "diarrhea": ("loo", "toilet", "stool", "poo", "runni", "diarrhoea", "watery"),
+    "pyrexia": ("fever", "temperatur", "hot"),
+    "febril": ("fever", "temperatur", "hot"),
+    "analgesia": ("painkil", "paracetamol", "ibuprofen"),
+    "analges": ("painkil", "paracetamol", "ibuprofen"),
+    "hx": ("histori",),
+    "sx": ("symptom",),
+    "abx": ("antibiot",),
+    "sob": ("breath", "breathless"),
+    "dyspnoea": ("breath", "breathless"),
+    "dyspnea": ("breath", "breathless"),
+    "emesi": ("vomit", "sick"),
+    "nausea": ("sick", "queasi"),
+    "pmh": ("histori", "condit"),
+    "dh": ("medic", "tablet", "take"),
+    "nkda": ("allerg",),
+    "etoh": ("alcohol", "drink"),
+    "lethargi": ("tire", "energi", "exhaust"),
+    "fatigu": ("tire", "energi", "exhaust"),
+    "cephalgia": ("headach", "head"),
+    "abdomin": ("tummi", "stomach", "belli"),
+    "abdo": ("tummi", "stomach", "belli", "abdomin"),
+    "rhinorrhoea": ("runni", "nose"),
+    "rhinorrhea": ("runni", "nose"),
+    "pruritus": ("itch", "itchi"),
+    "erythema": ("red",),
+    "bd": ("twice",),
+    "tds": ("three",),
+    "qds": ("four",),
+    "otc": ("counter", "pharmaci", "chemist"),
+    "review": ("back", "call", "see", "follow"),
+    "safeti": ("wors", "back", "call", "seek"),
+}
+
+_WORD_RE = re.compile(r"[a-z]+|\d+(?:\.\d+)?")
+
+# UK clinical duration shorthand: 3/7 = 3 days, 2/52 = 2 weeks, 6/12 = 6 months.
+_DURATION_RE = re.compile(r"\b(\d{1,2})/(7|52|12)\b")
+_DURATION_UNIT = {"7": "days", "52": "weeks", "12": "months"}
+
+
+def normalise(text: str) -> str:
+    """Lowercase, fold accents and curly quotes, collapse whitespace. Used for verbatim checks."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = text.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"')
+    text = text.replace("\u201d", '"').replace("\u2013", "-").replace("\u2014", "-")
+    return re.sub(r"\s+", " ", text.lower()).strip()
+
+
+def expand_shorthand(text: str) -> str:
+    return _DURATION_RE.sub(lambda m: f"{m.group(1)} {_DURATION_UNIT[m.group(2)]}", text)
+
+
+@lru_cache(maxsize=65536)
+def _stem(word: str) -> str:
+    return _STEMMER.stemWord(word)
+
+
+def words(text: str) -> list[str]:
+    return _WORD_RE.findall(normalise(expand_shorthand(text)))
+
+
+def content_tokens(text: str) -> list[str]:
+    """Stemmed content words with number words mapped to digits."""
+    out = []
+    for w in words(text):
+        w = NUMBER_WORDS.get(w, w)
+        if w in STOPWORDS or (len(w) < 2 and not w.isdigit()):
+            continue
+        out.append(w if w[0].isdigit() else _stem(w))
+    return out
+
+
+def numbers(text: str) -> set[str]:
+    """Every number in the text, digits or words, as canonical digit strings ('3', '0.5')."""
+    found = set()
+    for w in words(text):
+        w = NUMBER_WORDS.get(w, w)
+        if w[0].isdigit():
+            found.add(w.rstrip("0").rstrip(".") if "." in w else w)
+    return found
+
+
+def is_covered(token: str, source_tokens: set[str]) -> bool:
+    """A note token is covered if the source has it, or a lay equivalent of it."""
+    return token in source_tokens or any(lay in source_tokens for lay in LEXICON.get(token, ()))
+
+
+def contains_verbatim(haystack: str, needle: str) -> bool:
+    """True if needle appears in haystack after normalisation, ignoring punctuation differences."""
+
+    def squash(s: str) -> str:
+        return " ".join(words(s))
+
+    n = squash(needle)
+    return bool(n) and n in squash(haystack)
+
+
+# Negation, NegEx-style but minimal: a negator negates the rest of its clause.
+NEGATORS = frozenset({"no", "not", "nil", "denies", "denied", "deny", "without", "never", "negative",
+                      "none", "nor", "t", "nothing", "absent"})  # fmt: skip
+_CLAUSE_SPLIT = re.compile(r"(?<=[.,;!?])|\bbut\b|\bhowever\b")
+
+
+def polarity(text: str, skip_questions: bool = False) -> dict[str, set[bool]]:
+    """Map each content token to the polarities it appears with (True = negated).
+
+    Questions ("Any fever?") assert nothing, so evidence can skip them.
+    """
+    out: dict[str, set[bool]] = {}
+    for clause in _CLAUSE_SPLIT.split(expand_shorthand(text)):
+        if not clause or not clause.strip():
+            continue
+        if skip_questions and clause.strip().endswith("?"):
+            continue
+        negated = False
+        for w in words(clause):
+            if w in NEGATORS:
+                negated = True
+                continue
+            for tok in content_tokens(w):
+                out.setdefault(tok, set()).add(negated)
+    return out
+
+
+def negation_conflicts(sentence: str, source: str) -> list[str]:
+    """Tokens the sentence asserts with one polarity while the source only states the other."""
+    sent = polarity(sentence)
+    src = polarity(source, skip_questions=True)
+    conflicts = []
+    for tok, pols in sent.items():
+        if len(pols) != 1 or tok not in src:
+            continue
+        (p,) = pols
+        if src[tok] == {not p}:
+            conflicts.append(tok)
+    return sorted(conflicts)
+
+
+def drop_questions(text: str) -> str:
+    """Remove question clauses: "Any fever?" is not evidence that there was a fever."""
+    return " ".join(c for c in _CLAUSE_SPLIT.split(text) if c and c.strip() and not c.strip().endswith("?"))

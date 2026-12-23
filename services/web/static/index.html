@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical scribe</title>
+  <meta name="description" content="Source-linked consultation notes with a cited plan check. Demo only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner" role="note">
+    <i data-lucide="shield-alert" aria-hidden="true"></i>
+    <strong>Supports documentation. Not for diagnosis or treatment decisions.</strong>
+    <span>Demo built on public mock consultations only.</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">Clinical scribe<small>Every note line links to what was said. Every plan flag cites its source.</small></div>
+    <div class="controls">
+      <label class="visually-hidden" for="demo-select">Saved consultation</label>
+      <select id="demo-select" class="btn"></select>
+      <button id="play-btn" class="btn" type="button" hidden><i data-lucide="play" aria-hidden="true"></i>Play recording</button>
+      <audio id="player" preload="none" hidden></audio>
+      <label class="visually-hidden" for="asr-select">Speech-to-text model</label>
+      <select id="asr-select" class="btn">
+        <option value="whisper">Whisper large-v3</option>
+        <option value="medasr">MedASR</option>
+      </select>
+      <button id="record-btn" class="btn" type="button" aria-pressed="false"><i data-lucide="mic" aria-hidden="true"></i><span>Record</span></button>
+      <label class="btn btn-primary" for="file-input"><i data-lucide="upload" aria-hidden="true"></i>Upload audio</label>
+      <input id="file-input" class="visually-hidden" type="file" accept="audio/*">
+      <a class="btn" href="/results"><i data-lucide="bar-chart-3" aria-hidden="true"></i>Results</a>
+    </div>
+  </header>
+
+  <p id="status" class="status-line" role="status" aria-live="polite"></p>
+
+  <main>
+    <section class="panel" aria-labelledby="t-head">
+      <div class="panel-head"><h2 id="t-head">Transcript</h2><span id="t-meta" class="meta"></span></div>
+      <div id="transcript" class="panel-body"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="n-head">
+      <div class="panel-head"><h2 id="n-head">SOAP note</h2><span id="n-meta" class="meta"></span></div>
+      <div class="panel-body">
+        <div class="legend" aria-label="Line colours">
+          <span>Backed by the transcript</span><span class="l-weak">Partly backed, check it</span><span class="l-bad">No source found</span>
+        </div>
+        <div id="note" class="note"></div>
+        <div id="review" class="review"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
