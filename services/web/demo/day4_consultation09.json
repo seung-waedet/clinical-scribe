@@ -1,0 +1,1214 @@
+{
+ "id": "day4_consultation09",
+ "title": "Wheeze, salbutamol and prednisolone (UK mock consultation)",
+ "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
+ "has_audio": true,
+ "result": {
+  "transcript": {
+   "segments": [
+    {
+     "id": "S1",
+     "speaker": "patient",
+     "start": 0.0,
+     "end": 1.18,
+     "text": "well yeah"
+    },
+    {
+     "id": "S2",
+     "speaker": "doctor",
+     "start": 1.04,
+     "end": 1.68,
+     "text": "Oh, hello."
+    },
+    {
+     "id": "S3",
+     "speaker": "doctor",
+     "start": 3.3,
+     "end": 10.9,
+     "text": "Hi, how are you doing? My name is Joe. I'm one of the doctors here at Babylon. Can I confirm your name, please? Yes, sir."
+    },
+    {
+     "id": "S4",
+     "speaker": "patient",
+     "start": 10.43,
+     "end": 13.25,
+     "text": "sure daniel rap yeah"
+    },
+    {
+     "id": "S5",
+     "speaker": "doctor",
+     "start": 13.04,
+     "end": 15.04,
+     "text": "Hi, Daniel. And your date of birth?"
+    },
+    {
+     "id": "S6",
+     "speaker": "doctor",
+     "start": 15.94,
+     "end": 16.32,
+     "text": "Daniel."
+    },
+    {
+     "id": "S7",
+     "speaker": "patient",
+     "start": 15.97,
+     "end": 17.75,
+     "text": "mail 1992."
+    },
+    {
+     "id": "S8",
+     "speaker": "doctor",
+     "start": 19.91,
+     "end": 28.99,
+     "text": "Okay, Daniel. And are you in a comfortable and confidential place at all? Yes, sir. Happy to go ahead. Great. How can I help?"
+    },
+    {
+     "id": "S9",
+     "speaker": "patient",
+     "start": 25.24,
+     "end": 27.36,
+     "text": "yeah totally um"
+    },
+    {
+     "id": "S10",
+     "speaker": "patient",
+     "start": 30.36,
+     "end": 34.34,
+     "text": "yeah i just my chest has been feeling really tight uh"
+    },
+    {
+     "id": "S11",
+     "speaker": "doctor",
+     "start": 36.04,
+     "end": 38.32,
+     "text": "And how long has this been going on for, Daniel? and"
+    },
+    {
+     "id": "S12",
+     "speaker": "patient",
+     "start": 38.79,
+     "end": 42.35,
+     "text": "for about three hours now 26"
+    },
+    {
+     "id": "S13",
+     "speaker": "doctor",
+     "start": 45.29,
+     "end": 51.09,
+     "text": "so tight chest three hours and and so you're born in 92 so it makes you 26"
+    },
+    {
+     "id": "S14",
+     "speaker": "patient",
+     "start": 52.94,
+     "end": 54.28,
+     "text": "yeah yeah"
+    },
+    {
+     "id": "S15",
+     "speaker": "doctor",
+     "start": 53.45,
+     "end": 59.43,
+     "text": "and you are any shortness of breath at all with that any"
+    },
+    {
+     "id": "S16",
+     "speaker": "patient",
+     "start": 61.04,
+     "end": 66.6,
+     "text": "like a little bit um yeah a little bit short of breath not too bad yeah"
+    },
+    {
+     "id": "S17",
+     "speaker": "doctor",
+     "start": 67.08,
+     "end": 69.18,
+     "text": "cough wheeze like"
+    },
+    {
+     "id": "S18",
+     "speaker": "patient",
+     "start": 70.08,
+     "end": 75.24,
+     "text": "i'm feeling a bit wheezy as well there's coffee coughing yeah yeah"
+    },
+    {
+     "id": "S19",
+     "speaker": "doctor",
+     "start": 74.78,
+     "end": 79.98,
+     "text": "cough yeah sore throat runny nose sore ears you're"
+    },
+    {
+     "id": "S20",
+     "speaker": "patient",
+     "start": 76.52,
+     "end": 76.62,
+     "text": "Yeah."
+    },
+    {
+     "id": "S21",
+     "speaker": "patient",
+     "start": 79.3,
+     "end": 86.8,
+     "text": "You know, I had a cold last week and it's not as bad as it was, but yeah, I had a sore throat. I had a runny nose, just feeling under the weather."
+    },
+    {
+     "id": "S22",
+     "speaker": "doctor",
+     "start": 88.94,
+     "end": 91.48,
+     "text": "feeling better now on the tight chest okay"
+    },
+    {
+     "id": "S23",
+     "speaker": "patient",
+     "start": 90.84,
+     "end": 94.84,
+     "text": "I mean, I feel worse, but the runny nose isn't as bad anymore."
+    },
+    {
+     "id": "S24",
+     "speaker": "doctor",
+     "start": 96.73,
+     "end": 102.33,
+     "text": "okay but you know you've got this this so you've still got still got symptoms of a cold essentially."
+    },
+    {
+     "id": "S25",
+     "speaker": "patient",
+     "start": 102.73,
+     "end": 104.43,
+     "text": "Yeah, the cough's kind of stuck around."
+    },
+    {
+     "id": "S26",
+     "speaker": "doctor",
+     "start": 109.74,
+     "end": 112.12,
+     "text": "Are you coughing up anything and"
+    },
+    {
+     "id": "S27",
+     "speaker": "patient",
+     "start": 112.23,
+     "end": 112.63,
+     "text": "No."
+    },
+    {
+     "id": "S28",
+     "speaker": "doctor",
+     "start": 115.41,
+     "end": 118.93,
+     "text": "do you have any other medical problems like asthma?"
+    },
+    {
+     "id": "S29",
+     "speaker": "patient",
+     "start": 119.75,
+     "end": 122.41,
+     "text": "Yeah, yeah, I have asthma. I've had it for a while now."
+    },
+    {
+     "id": "S30",
+     "speaker": "patient",
+     "start": 123.71,
+     "end": 129.63,
+     "text": "And then I have like a hay fever, you know, some allergies to dust and stuff like that."
+    },
+    {
+     "id": "S31",
+     "speaker": "doctor",
+     "start": 131.9,
+     "end": 134.82,
+     "text": "Do you have any inhalers or any medications?"
+    },
+    {
+     "id": "S32",
+     "speaker": "patient",
+     "start": 137.01,
+     "end": 149.39,
+     "text": "Yeah, so, you know, the Ventolin, it's called salbutamol, I got that one, and then I have a steroid, Clenil, Clenil inhaler, yeah,"
+    },
+    {
+     "id": "S33",
+     "speaker": "doctor",
+     "start": 143.37,
+     "end": 144.49,
+     "text": "Yeah then"
+    },
+    {
+     "id": "S34",
+     "speaker": "doctor",
+     "start": 149.36,
+     "end": 159.14,
+     "text": "I'll modulate yeah okay and have you been using Clenil and the Ventolin and how often you've been using them?"
+    },
+    {
+     "id": "S35",
+     "speaker": "patient",
+     "start": 151.43,
+     "end": 152.83,
+     "text": "well,"
+    },
+    {
+     "id": "S36",
+     "speaker": "patient",
+     "start": 161.22,
+     "end": 169.98,
+     "text": "to be honest, I was away at uni last week, and I forgot to bring it with me, so I haven't really in the past week, because,"
+    },
+    {
+     "id": "S37",
+     "speaker": "doctor",
+     "start": 168.28,
+     "end": 169.2,
+     "text": "Both of them."
+    },
+    {
+     "id": "S38",
+     "speaker": "patient",
+     "start": 171.38,
+     "end": 178.38,
+     "text": "sorry, they ran out, and I forgot to go and grab the next one about a week ago. yeah not"
+    },
+    {
+     "id": "S39",
+     "speaker": "doctor",
+     "start": 174.7,
+     "end": 183.66,
+     "text": "Yeah sure okay all right All right, so you haven't got any Clenil or any Ventolin at the moment, okay,"
+    },
+    {
+     "id": "S40",
+     "speaker": "patient",
+     "start": 183.63,
+     "end": 186.15,
+     "text": "with me right now no i ran out no"
+    },
+    {
+     "id": "S41",
+     "speaker": "doctor",
+     "start": 186.11,
+     "end": 186.87,
+     "text": "all right."
+    },
+    {
+     "id": "S42",
+     "speaker": "doctor",
+     "start": 188.73,
+     "end": 192.37,
+     "text": "Any drug allergies that you know of, okay"
+    },
+    {
+     "id": "S43",
+     "speaker": "patient",
+     "start": 192.58,
+     "end": 199.46,
+     "text": "no not allergic to anything just like just the dust and stuff but nothing no drugs um"
+    },
+    {
+     "id": "S44",
+     "speaker": "doctor",
+     "start": 199.19,
+     "end": 204.77,
+     "text": "great. Now do anyone in your family have any medical problems that you know of?"
+    },
+    {
+     "id": "S45",
+     "speaker": "patient",
+     "start": 205.54,
+     "end": 216.82,
+     "text": "yeah my mom has eczema and my dad has asthma oh when i was young i also had eczema and i had a milk protein allergy when i was young too um"
+    },
+    {
+     "id": "S46",
+     "speaker": "doctor",
+     "start": 222.37,
+     "end": 231.99,
+     "text": "So just do you have any other sort of concerns or ideas about what might be going on or hopes for this consultation?"
+    },
+    {
+     "id": "S47",
+     "speaker": "patient",
+     "start": 232.37,
+     "end": 240.73,
+     "text": "not Not really. Like, I feel like asthma is probably a part of it and probably getting my inhalers would be helpful."
+    },
+    {
+     "id": "S48",
+     "speaker": "patient",
+     "start": 243.61,
+     "end": 251.07,
+     "text": "It's just kind of scary because I haven't had a time like this where I've been so tight in a long time. I"
+    },
+    {
+     "id": "S49",
+     "speaker": "doctor",
+     "start": 251.05,
+     "end": 253.87,
+     "text": "Yeah, absolutely. Yeah, absolutely. I can imagine."
+    },
+    {
+     "id": "S50",
+     "speaker": "doctor",
+     "start": 254.95,
+     "end": 267.83,
+     "text": "Well, it certainly sounds like you've had this cold, you've got wheezy with a cough, and it's non -productive cough, and you're short of breath. Is the cough worse at night time? You've"
+    },
+    {
+     "id": "S51",
+     "speaker": "patient",
+     "start": 269.09,
+     "end": 274.03,
+     "text": "mean, it gets a little bit worse at night, but basically just pretty consistent. It hasn't gone away."
+    },
+    {
+     "id": "S52",
+     "speaker": "doctor",
+     "start": 277.17,
+     "end": 282.47,
+     "text": "got this tight chest. You can tell you've got chest pain, there's more of a tight chest, is there? Yeah,"
+    },
+    {
+     "id": "S53",
+     "speaker": "patient",
+     "start": 281.79,
+     "end": 284.41,
+     "text": "No, not really pain. It's more like tight."
+    },
+    {
+     "id": "S54",
+     "speaker": "patient",
+     "start": 285.59,
+     "end": 289.53,
+     "text": "It just feels like sometimes i can't get a full breath in you know not"
+    },
+    {
+     "id": "S55",
+     "speaker": "doctor",
+     "start": 289.54,
+     "end": 289.76,
+     "text": "sure."
+    },
+    {
+     "id": "S56",
+     "speaker": "doctor",
+     "start": 291.28,
+     "end": 301.6,
+     "text": "Okay, well, I would quite like to certainly get you some Ventolin, Clinol, Modulate. Have you had asthma exacerbations in the past?"
+    },
+    {
+     "id": "S57",
+     "speaker": "patient",
+     "start": 302.72,
+     "end": 314.36,
+     "text": "in a long time when i was young a little bit more like back in high school um but i've been pretty good at taking my my inhalers so not not so much anymore yeah"
+    },
+    {
+     "id": "S58",
+     "speaker": "doctor",
+     "start": 308.41,
+     "end": 309.63,
+     "text": "Yeah. Have"
+    },
+    {
+     "id": "S59",
+     "speaker": "doctor",
+     "start": 313.92,
+     "end": 319.68,
+     "text": "you ever been to hospital as an inpatient as in you know stayed in there overnight for asthma? Oh"
+    },
+    {
+     "id": "S60",
+     "speaker": "patient",
+     "start": 319.86,
+     "end": 322.7,
+     "text": "when i was in high school i had to have a tube put down my throat"
+    },
+    {
+     "id": "S61",
+     "speaker": "doctor",
+     "start": 323.68,
+     "end": 325.06,
+     "text": "okay so you"
+    },
+    {
+     "id": "S62",
+     "speaker": "doctor",
+     "start": 326.52,
+     "end": 334.32,
+     "text": "went to hospital and had a, so you stayed in hospital for a few days did you with an asthma exacerbation?"
+    },
+    {
+     "id": "S63",
+     "speaker": "patient",
+     "start": 334.66,
+     "end": 336.6,
+     "text": "yeah i did yeah i'd"
+    },
+    {
+     "id": "S64",
+     "speaker": "doctor",
+     "start": 335.68,
+     "end": 339.6,
+     "text": "Okay but currently you're just on Ventolin and clinole and you haven't got any of those"
+    },
+    {
+     "id": "S65",
+     "speaker": "doctor",
+     "start": 340.52,
+     "end": 341.28,
+     "text": "inhalers at the moment."
+    },
+    {
+     "id": "S66",
+     "speaker": "patient",
+     "start": 342.4,
+     "end": 346.14,
+     "text": "be pretty good i'd be pretty good just on the clonal and the salbutamol uh"
+    },
+    {
+     "id": "S67",
+     "speaker": "doctor",
+     "start": 347.33,
+     "end": 350.45,
+     "text": "How old were you when you had that severe asthmatic dissipation?"
+    },
+    {
+     "id": "S68",
+     "speaker": "patient",
+     "start": 351.48,
+     "end": 355.62,
+     "text": "i I think I was, like, 17, 16 maybe?"
+    },
+    {
+     "id": "S69",
+     "speaker": "doctor",
+     "start": 363.11,
+     "end": 369.55,
+     "text": "Just to quantify how short of breath you are, I don't suppose you've got a peak flow with you? No you won't have will you?"
+    },
+    {
+     "id": "S70",
+     "speaker": "patient",
+     "start": 369.34,
+     "end": 369.7,
+     "text": "Yeah."
+    },
+    {
+     "id": "S71",
+     "speaker": "doctor",
+     "start": 370.61,
+     "end": 371.87,
+     "text": "Are you able to"
+    },
+    {
+     "id": "S72",
+     "speaker": "doctor",
+     "start": 373.35,
+     "end": 381.69,
+     "text": "like walk up flight of stairs okay, walk on the flat okay without getting too short breath or are you short of breath at rest? Okay,"
+    },
+    {
+     "id": "S73",
+     "speaker": "patient",
+     "start": 382.13,
+     "end": 392.15,
+     "text": "I'm definitely not short of breath at rest, like, except for that feeling I was describing. It does, when I'm walking upstairs, I do feel like I have a little bit more short of breath than I would normally be."
+    },
+    {
+     "id": "S74",
+     "speaker": "doctor",
+     "start": 394.86,
+     "end": 396.3,
+     "text": "but you're not sure of breath at rest at the moment."
+    },
+    {
+     "id": "S75",
+     "speaker": "patient",
+     "start": 396.54,
+     "end": 397.68,
+     "text": "No, no, no, I'm not."
+    },
+    {
+     "id": "S76",
+     "speaker": "doctor",
+     "start": 398.04,
+     "end": 410.02,
+     "text": "Okay, fine. So what I think, and just to go over, is there anything you had hoped about getting other than a prescription for your inhalers? Was there anything else that you'd hoped about getting from this?"
+    },
+    {
+     "id": "S77",
+     "speaker": "patient",
+     "start": 409.93,
+     "end": 417.03,
+     "text": "Well, I just want to know that I'm okay to just, like, keep, I just don't want to have to get that intubation again."
+    },
+    {
+     "id": "S78",
+     "speaker": "doctor",
+     "start": 417.63,
+     "end": 419.61,
+     "text": "Sure. Yeah. Absolutely."
+    },
+    {
+     "id": "S79",
+     "speaker": "patient",
+     "start": 419.17,
+     "end": 420.31,
+     "text": "I just want to know I'm okay."
+    },
+    {
+     "id": "S80",
+     "speaker": "doctor",
+     "start": 420.53,
+     "end": 440.39,
+     "text": "Well, I'm really glad you've talked to me today. I think what we can do is give you a prescription for some more of the inhalers. we can get that to you within the hour I would hope and I think what the other thing I'd like to do is just give you a dose of steroids so this is these are tablets which you"
+    },
+    {
+     "id": "S81",
+     "speaker": "doctor",
+     "start": 440.39,
+     "end": 460.07,
+     "text": "can take for five days two tablets in the morning and that should just dampen down your asthmatic response okay now there are some side effects to the steroids which I should really tell you about but please read read the label that's associated with it. Don't be too worried about the side effects. They're,"
+    },
+    {
+     "id": "S82",
+     "speaker": "patient",
+     "start": 448.88,
+     "end": 449.24,
+     "text": "Okay."
+    },
+    {
+     "id": "S83",
+     "speaker": "doctor",
+     "start": 460.11,
+     "end": 468.17,
+     "text": "most of the time, the steroids are very well tolerated. And you probably, have you had them in the past? Do you know of?"
+    },
+    {
+     "id": "S84",
+     "speaker": "patient",
+     "start": 468.89,
+     "end": 471.91,
+     "text": "Sorry, sorry. You were cutting in and out a little bit there. What were you saying?"
+    },
+    {
+     "id": "S85",
+     "speaker": "doctor",
+     "start": 471.97,
+     "end": 473.71,
+     "text": "Have you had steroids in the past?"
+    },
+    {
+     "id": "S86",
+     "speaker": "patient",
+     "start": 475.19,
+     "end": 477.17,
+     "text": "Um, I can't remember. Probably."
+    },
+    {
+     "id": "S87",
+     "speaker": "doctor",
+     "start": 477.55,
+     "end": 497.47,
+     "text": "Probably, yeah, I would probably be too. So they can come, they can make your mood change. It can be slightly low or slightly high. Can give you a high blood sugar. and they can also cause rash, nausea, headaches, but mostly it's"
+    },
+    {
+     "id": "S88",
+     "speaker": "patient",
+     "start": 478.43,
+     "end": 478.79,
+     "text": "Oh."
+    },
+    {
+     "id": "S89",
+     "speaker": "doctor",
+     "start": 497.47,
+     "end": 499.97,
+     "text": "well tolerated and it should help your asthma an awful lot."
+    },
+    {
+     "id": "S90",
+     "speaker": "patient",
+     "start": 500.9,
+     "end": 501.26,
+     "text": "Okay."
+    },
+    {
+     "id": "S91",
+     "speaker": "doctor",
+     "start": 501.91,
+     "end": 506.53,
+     "text": "What I like to do is send you some prescriptions for your"
+    },
+    {
+     "id": "S92",
+     "speaker": "doctor",
+     "start": 507.41,
+     "end": 526.45,
+     "text": "inhalers are ongoing, so once you get better from this asthma attack, you can use the Clinomodulate in the morning with Ventolin as a PRN, so a Ventolin when you need to, when you're getting dizzy. If you should start to use the Ventolin more than"
+    },
+    {
+     "id": "S93",
+     "speaker": "patient",
+     "start": 522.5,
+     "end": 522.86,
+     "text": "Okay."
+    },
+    {
+     "id": "S94",
+     "speaker": "doctor",
+     "start": 526.45,
+     "end": 537.67,
+     "text": "every three hours at any time it's a good idea to seek medical attention, so see a doctor in some capacity."
+    },
+    {
+     "id": "S95",
+     "speaker": "doctor",
+     "start": 540.17,
+     "end": 550.09,
+     "text": "And the other thing I'd like to send you is a spacer which would allow the medication to actually go into your lungs better have you do you know what spacer is have you used one before have"
+    },
+    {
+     "id": "S96",
+     "speaker": "patient",
+     "start": 549.82,
+     "end": 556.12,
+     "text": "Yeah, yeah. Somebody told me how to use it a while ago. I don't really use it, to be honest. But, I"
+    },
+    {
+     "id": "S97",
+     "speaker": "doctor",
+     "start": 556.04,
+     "end": 557.62,
+     "text": "you got one okay"
+    },
+    {
+     "id": "S98",
+     "speaker": "patient",
+     "start": 558.52,
+     "end": 559.78,
+     "text": "think I do. I have one somewhere."
+    },
+    {
+     "id": "S99",
+     "speaker": "doctor",
+     "start": 560.6,
+     "end": 575.22,
+     "text": "all right well I'll send you another one and it has some instructions about how to use it but essentially a couple of puffs to prime it inside breathing in and out for five or ten breaths and"
+    },
+    {
+     "id": "S100",
+     "speaker": "patient",
+     "start": 575.56,
+     "end": 575.92,
+     "text": "Okay."
+    },
+    {
+     "id": "S101",
+     "speaker": "doctor",
+     "start": 576.53,
+     "end": 585.55,
+     "text": "yeah so was there anything else that was on your mind or you're concerned about at this stage okay"
+    },
+    {
+     "id": "S102",
+     "speaker": "patient",
+     "start": 584.96,
+     "end": 586.28,
+     "text": "I think you got me covered."
+    },
+    {
+     "id": "S103",
+     "speaker": "doctor",
+     "start": 587.41,
+     "end": 604.67,
+     "text": "and and uh i might give you some time off work as well you can self -certify for seven days but uh i think i would advise you just to rest a little bit until you're feeling a bit better if you're okay yeah all right no"
+    },
+    {
+     "id": "S104",
+     "speaker": "patient",
+     "start": 605.76,
+     "end": 607.08,
+     "text": "Alrighty. Well, thank you very much."
+    },
+    {
+     "id": "S105",
+     "speaker": "doctor",
+     "start": 607.9,
+     "end": 623.2,
+     "text": "worries any deterioration your symptoms like worsening shortness of breath um or just generally really concerning symptoms pain in your chest tightness feeling lightheaded then seek further medical attention and it's okay okay"
+    },
+    {
+     "id": "S106",
+     "speaker": "patient",
+     "start": 622.78,
+     "end": 623.62,
+     "text": "Alright, sounds good."
+    },
+    {
+     "id": "S107",
+     "speaker": "doctor",
+     "start": 624.61,
+     "end": 625.17,
+     "text": "thank you"
+    },
+    {
+     "id": "S108",
+     "speaker": "patient",
+     "start": 625.65,
+     "end": 626.65,
+     "text": "Okay, thank you. Bye -bye."
+    }
+   ],
+   "asr_model": "Whisper large-v3",
+   "audio_seconds": 0.0
+  },
+  "note": {
+   "sentences": [
+    {
+     "id": "N1",
+     "section": "subjective",
+     "text": "The patient reports chest tightness for about three hours.",
+     "segment_ids": [
+      "S10",
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N2",
+     "section": "subjective",
+     "text": "The patient feels a little bit short of breath.",
+     "segment_ids": [
+      "S16"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N3",
+     "section": "subjective",
+     "text": "The patient reports feeling wheezy and has a coffee cough.",
+     "segment_ids": [
+      "S18"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N4",
+     "section": "subjective",
+     "text": "The patient had a cold last week with a sore throat and runny nose.",
+     "segment_ids": [
+      "S21"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N5",
+     "section": "subjective",
+     "text": "The patient reports feeling worse despite the runny nose improving.",
+     "segment_ids": [
+      "S23"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N6",
+     "section": "subjective",
+     "text": "The patient has asthma and hay fever.",
+     "segment_ids": [
+      "S29",
+      "S30"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N7",
+     "section": "subjective",
+     "text": "The patient uses Ventolin (salbutamol) and Clenil inhalers.",
+     "segment_ids": [
+      "S32"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N8",
+     "section": "subjective",
+     "text": "The patient has not used their inhalers in the past week because they ran out.",
+     "segment_ids": [
+      "S36",
+      "S38",
+      "S40"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "becaus"
+     ]
+    },
+    {
+     "id": "N9",
+     "section": "subjective",
+     "text": "The patient has no known drug allergies.",
+     "segment_ids": [
+      "S43"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "allergi"
+     ]
+    },
+    {
+     "id": "N10",
+     "section": "subjective",
+     "text": "The patient's mother has eczema and father has asthma.",
+     "segment_ids": [
+      "S45"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N11",
+     "section": "subjective",
+     "text": "The patient has a history of asthma exacerbations in high school including intubation.",
+     "segment_ids": [
+      "S50",
+      "S60",
+      "S63"
+     ],
+     "link_method": "model",
+     "support": 0.571,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N12",
+     "section": "subjective",
+     "text": "The patient denies any chest pain, stating the tightness is more like a feeling of not getting a full breath.",
+     "segment_ids": [
+      "S53",
+      "S54"
+     ],
+     "link_method": "model",
+     "support": 0.778,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "chest"
+     ]
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "The patient's shortness of breath is not present at rest but occurs when walking up stairs.",
+     "segment_ids": [
+      "S62",
+      "S72"
+     ],
+     "link_method": "model",
+     "support": 0.714,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N14",
+     "section": "objective",
+     "text": "The patient is 26 years old, born in 1992.",
+     "segment_ids": [
+      "S13"
+     ],
+     "link_method": "model",
+     "support": 0.4,
+     "status": "weak",
+     "missing_numbers": [
+      "1992"
+     ],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N15",
+     "section": "assessment",
+     "text": "The patient presents with symptoms of a cold and asthma exacerbation.",
+     "segment_ids": [
+      "S11",
+      "S24",
+      "S50",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 0.4,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
+     "section": "assessment",
+     "text": "The patient has a non-productive cough and shortness of breath.",
+     "segment_ids": [
+      "S18",
+      "S50",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "plan",
+     "text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
+     "segment_ids": [
+      "S51",
+      "S56",
+      "S81",
+      "S91"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "plan",
+     "text": "The doctor will prescribe a five-day course of oral steroids.",
+     "segment_ids": [
+      "S80",
+      "S81"
+     ],
+     "link_method": "model",
+     "support": 0.429,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N19",
+     "section": "plan",
+     "text": "The patient should take two tablets of the steroid in the morning for five days.",
+     "segment_ids": [
+      "S81"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N20",
+     "section": "plan",
+     "text": "The patient should use a spacer with the inhalers.",
+     "segment_ids": [
+      "S90",
+      "S95",
+      "S99"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N21",
+     "section": "plan",
+     "text": "The patient is advised to use Ventolin as needed (PRN).",
+     "segment_ids": [
+      "S91",
+      "S92"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N22",
+     "section": "plan",
+     "text": "The patient should seek medical attention if they use Ventolin more than every three hours.",
+     "segment_ids": [
+      "S94"
+     ],
+     "link_method": "model",
+     "support": 0.778,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N23",
+     "section": "plan",
+     "text": "The patient may be self-certified for seven days off work.",
+     "segment_ids": [
+      "S103"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N24",
+     "section": "plan",
+     "text": "The patient was advised to seek further medical attention if symptoms worsen.",
+     "segment_ids": [
+      "S105"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it",
+   "attempts": 1
+  },
+  "check": {
+   "flags": [
+    {
+     "kind": "interaction",
+     "severity": "caution",
+     "message": "Albuterol use may be a marker of asthma destabilization requiring anti-inflammatory treatment like corticosteroids.",
+     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+     "citation": {
+      "source_id": "fda:230d66fc:warnings:1",
+      "source_title": "FDA label: Albuterol (albuterol)",
+      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
+      "quote": "If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and requires re-evaluation of the patient and the treatment regimen, giving special consideration to the possible need for anti-inflammatory treatment, e.g., corticosteroids."
+     },
+     "calculation": null
+    },
+    {
+     "kind": "guideline",
+     "severity": "info",
+     "message": "Systemic steroids are recommended for asthma exacerbation to improve lung function and shorten time to recovery.",
+     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+     "citation": {
+      "source_id": "who-aware:p183:0",
+      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183",
+      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+      "url": "https://iris.who.int/handle/10665/365237",
+      "quote": "Most guidelines currently recommend using systemic steroids because they help improve lung function and shorten time to recovery."
+     },
+     "calculation": null
+    }
+   ],
+   "dropped": [],
+   "trace": [
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "Ventolin",
+      "drug_b": "Clenil"
+     },
+     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
+    },
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "Ventolin",
+      "drug_b": "prednisone"
+     },
+     "result_summary": "{\"drug_a\": \"albuterol\", \"drug_b\": \"prednisone\", \"passages\": [{\"passage_id\": \"fda:230d66fc:warnings:1\", \"source\": \"FDA label: Albuterol (albuterol)\", \"section\": \"warnings\", \"text\": \"If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and ..."
+    },
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "Clenil",
+      "drug_b": "prednisone"
+     },
+     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
+    },
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "asthma exacerbation oral steroid treatment"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" No antibiotic care The co..."
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "Albuterol use may be a marker of asthma destabilization requiring anti-inflammatory treatment like corticosteroids.",
+      "passage_id": "fda:230d66fc:warnings:1",
+      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+      "quote": "If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and requires re-evaluation of the patient and the treatment regimen, giving special consideration to the possible need for anti-inflammatory treatment, e.g., corticosteroids.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "Systemic steroids are recommended for asthma exacerbation to improve lung function and shorten time to recovery.",
+      "passage_id": "who-aware:p183:0",
+      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+      "quote": "Most guidelines currently recommend using systemic steroids because they help improve lung function and shorten time to recovery.",
+      "severity": "info"
+     },
+     "result_summary": "{\"accepted\": true}"
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it"
+  },
+  "metrics": {
+   "sentences": 24,
+   "unsupported_share": 0.0,
+   "flags": 2,
+   "dropped_uncited_flags": 0
+  }
+ },
+ "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n"
+}

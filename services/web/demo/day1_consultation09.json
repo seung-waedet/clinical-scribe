@@ -1,0 +1,1302 @@
+{
+ "id": "day1_consultation09",
+ "title": "Burning when passing urine, 19-year-old (UK mock consultation)",
+ "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
+ "has_audio": true,
+ "result": {
+  "transcript": {
+   "segments": [
+    {
+     "id": "S1",
+     "speaker": "patient",
+     "start": 0.0,
+     "end": 1.14,
+     "text": "hello can"
+    },
+    {
+     "id": "S2",
+     "speaker": "doctor",
+     "start": 0.72,
+     "end": 1.26,
+     "text": "Hello."
+    },
+    {
+     "id": "S3",
+     "speaker": "doctor",
+     "start": 4.2,
+     "end": 4.56,
+     "text": "Hello."
+    },
+    {
+     "id": "S4",
+     "speaker": "patient",
+     "start": 5.49,
+     "end": 9.49,
+     "text": "you hear me yeah i can hear you now oh"
+    },
+    {
+     "id": "S5",
+     "speaker": "doctor",
+     "start": 5.78,
+     "end": 7.08,
+     "text": "I can hear you. Can you hear me?"
+    },
+    {
+     "id": "S6",
+     "speaker": "doctor",
+     "start": 8.62,
+     "end": 12.62,
+     "text": "Excellent. Just before I go any further, can you confirm your name and your age, please?"
+    },
+    {
+     "id": "S7",
+     "speaker": "patient",
+     "start": 14.04,
+     "end": 17.16,
+     "text": "yeah my name is jessica smith and i'm 19 years old"
+    },
+    {
+     "id": "S8",
+     "speaker": "doctor",
+     "start": 17.48,
+     "end": 19.44,
+     "text": "Okay. And how can I help you, Mrs. Smith?"
+    },
+    {
+     "id": "S9",
+     "speaker": "patient",
+     "start": 21.49,
+     "end": 35.65,
+     "text": "um yeah so uh i mean this is this is a bit embarrassing but it's kind of uh hurting when i when i use the bathroom when i pee and um it's been going on for a few days so i'm a little bit worried about it i'm not sure what to do um"
+    },
+    {
+     "id": "S10",
+     "speaker": "doctor",
+     "start": 35.32,
+     "end": 40.88,
+     "text": "Right. Well, thank you for coming in. So hopefully we can help with your symptoms. As you mentioned, it started a few days ago."
+    },
+    {
+     "id": "S11",
+     "speaker": "doctor",
+     "start": 42.22,
+     "end": 47.58,
+     "text": "So can you tell me a bit more about what kind of pain it is that you're experiencing okay"
+    },
+    {
+     "id": "S12",
+     "speaker": "patient",
+     "start": 48.26,
+     "end": 67.98,
+     "text": "it's it's not too bad it's sort of like a stinging kind of pain um it's not like unbearable but uh it's it's definitely uh it definitely bothers me when i pee um and uh yeah i also maybe sometimes get some like pain kind of lowered down in my tummy when i when i go to the bathroom uh yeah"
+    },
+    {
+     "id": "S13",
+     "speaker": "doctor",
+     "start": 66.87,
+     "end": 76.47,
+     "text": "and and uh the pain in your tummy is it can describe the fear the pain to me is it cramping burning sharp right"
+    },
+    {
+     "id": "S14",
+     "speaker": "patient",
+     "start": 67.98,
+     "end": 68.76,
+     "text": "i"
+    },
+    {
+     "id": "S15",
+     "speaker": "patient",
+     "start": 77.49,
+     "end": 88.77,
+     "text": "don't know yeah i don't know maybe uh sort of sort of cramping i'm not really sure but it's not like it's not like cramping like when i get when i have a period or something it's like i don't know yeah not"
+    },
+    {
+     "id": "S16",
+     "speaker": "doctor",
+     "start": 86.26,
+     "end": 93.56,
+     "text": "okay okay um fine and have you found yourself going to the toilet more often than normal no"
+    },
+    {
+     "id": "S17",
+     "speaker": "patient",
+     "start": 95.2,
+     "end": 97.2,
+     "text": "i don't think so i haven't noticed it um"
+    },
+    {
+     "id": "S18",
+     "speaker": "doctor",
+     "start": 97.34,
+     "end": 106.14,
+     "text": "okay fine have you noticed any any funny color to your urine so has it been uh any blood in your urine have you noticed any other a darkening of urine."
+    },
+    {
+     "id": "S19",
+     "speaker": "patient",
+     "start": 107.54,
+     "end": 125.4,
+     "text": "there was a little bit of blood earlier today um but besides that not at all no um it does kind of it it kind of like doesn't smell very it smells a bit weird i guess um but no not really anything uh anything drastic no"
+    },
+    {
+     "id": "S20",
+     "speaker": "doctor",
+     "start": 124.76,
+     "end": 126.22,
+     "text": "Okay, fine, okay."
+    },
+    {
+     "id": "S21",
+     "speaker": "doctor",
+     "start": 127.26,
+     "end": 129.62,
+     "text": "Right, let me just write a few notes down as well."
+    },
+    {
+     "id": "S22",
+     "speaker": "doctor",
+     "start": 131.54,
+     "end": 140.54,
+     "text": "Fine, and you mentioned the tummy pain, that also started a few days ago. Does the pain move anywhere else? Does it move towards the back or towards your flank, the sides?"
+    },
+    {
+     "id": "S23",
+     "speaker": "patient",
+     "start": 142.68,
+     "end": 144.38,
+     "text": "not really no uh"
+    },
+    {
+     "id": "S24",
+     "speaker": "doctor",
+     "start": 143.8,
+     "end": 149.08,
+     "text": "No, okay, fine. Would the symptoms, have you noticed any other symptoms like nausea, vomiting?"
+    },
+    {
+     "id": "S25",
+     "speaker": "patient",
+     "start": 151.39,
+     "end": 153.75,
+     "text": "no not not at all no"
+    },
+    {
+     "id": "S26",
+     "speaker": "doctor",
+     "start": 153.07,
+     "end": 154.87,
+     "text": "Okay, any fevers or temperatures?"
+    },
+    {
+     "id": "S27",
+     "speaker": "doctor",
+     "start": 163.17,
+     "end": 167.29,
+     "text": "Sorry, any fevers or temperatures? Sorry, didn't hear you no"
+    },
+    {
+     "id": "S28",
+     "speaker": "patient",
+     "start": 167.41,
+     "end": 168.23,
+     "text": "no no fever"
+    },
+    {
+     "id": "S29",
+     "speaker": "doctor",
+     "start": 168.6,
+     "end": 174.6,
+     "text": "people okay fine sorry um okay um in terms of your bowel are your bowels making okay so"
+    },
+    {
+     "id": "S30",
+     "speaker": "patient",
+     "start": 175.83,
+     "end": 179.29,
+     "text": "Um, I think so? Yeah, it seems - Uh,"
+    },
+    {
+     "id": "S31",
+     "speaker": "doctor",
+     "start": 176.62,
+     "end": 182.46,
+     "text": "well i mean you know um any any diarrhea loose stool okay"
+    },
+    {
+     "id": "S32",
+     "speaker": "patient",
+     "start": 182.4,
+     "end": 185.36,
+     "text": "no, not that I've noticed at all. Uh,"
+    },
+    {
+     "id": "S33",
+     "speaker": "doctor",
+     "start": 185.21,
+     "end": 195.75,
+     "text": "all right and um jessica sometimes we have to ask very private sensitive questions uh just to go get a full history um hoping that mommy are you currently sexually active okay"
+    },
+    {
+     "id": "S34",
+     "speaker": "patient",
+     "start": 196.43,
+     "end": 197.17,
+     "text": "yeah, I am."
+    },
+    {
+     "id": "S35",
+     "speaker": "doctor",
+     "start": 197.86,
+     "end": 200.22,
+     "text": "is that with a regular partner fine"
+    },
+    {
+     "id": "S36",
+     "speaker": "patient",
+     "start": 201.04,
+     "end": 205.74,
+     "text": "Um, yeah, so I've had a boyfriend for about a couple months now, yeah. I"
+    },
+    {
+     "id": "S37",
+     "speaker": "doctor",
+     "start": 206.43,
+     "end": 206.75,
+     "text": "Okay."
+    },
+    {
+     "id": "S38",
+     "speaker": "doctor",
+     "start": 207.63,
+     "end": 210.85,
+     "text": "Have you noticed any other discharge from down below?"
+    },
+    {
+     "id": "S39",
+     "speaker": "patient",
+     "start": 214.74,
+     "end": 215.66,
+     "text": "haven't noticed anything, no."
+    },
+    {
+     "id": "S40",
+     "speaker": "doctor",
+     "start": 215.94,
+     "end": 222.64,
+     "text": "No. Okay. When was your last STD screen? If ever."
+    },
+    {
+     "id": "S41",
+     "speaker": "patient",
+     "start": 223.83,
+     "end": 228.11,
+     "text": "Uh, don't think I've ever - I don't think I've ever had one."
+    },
+    {
+     "id": "S42",
+     "speaker": "doctor",
+     "start": 228.58,
+     "end": 229.72,
+     "text": "Okay. Fine."
+    },
+    {
+     "id": "S43",
+     "speaker": "doctor",
+     "start": 231.48,
+     "end": 236.04,
+     "text": "And do you use any form of contraception at all?"
+    },
+    {
+     "id": "S44",
+     "speaker": "patient",
+     "start": 237.54,
+     "end": 238.78,
+     "text": "Uh, yeah, we use condoms."
+    },
+    {
+     "id": "S45",
+     "speaker": "doctor",
+     "start": 238.69,
+     "end": 242.37,
+     "text": "You use condoms. Okay. When was your last period?"
+    },
+    {
+     "id": "S46",
+     "speaker": "patient",
+     "start": 243.72,
+     "end": 244.98,
+     "text": "A couple weeks ago."
+    },
+    {
+     "id": "S47",
+     "speaker": "doctor",
+     "start": 246.36,
+     "end": 249.02,
+     "text": "Is there any chance you could be pregnant perhaps?"
+    },
+    {
+     "id": "S48",
+     "speaker": "patient",
+     "start": 250.58,
+     "end": 251.14,
+     "text": "Say again?"
+    },
+    {
+     "id": "S49",
+     "speaker": "doctor",
+     "start": 251.04,
+     "end": 253.12,
+     "text": "Is there any chance you could be pregnant?"
+    },
+    {
+     "id": "S50",
+     "speaker": "patient",
+     "start": 254.92,
+     "end": 256.3,
+     "text": "Uh, I don't think so?"
+    },
+    {
+     "id": "S51",
+     "speaker": "doctor",
+     "start": 257.33,
+     "end": 259.69,
+     "text": "It's always worth asking young females like yourself."
+    },
+    {
+     "id": "S52",
+     "speaker": "patient",
+     "start": 257.44,
+     "end": 257.84,
+     "text": "Um,"
+    },
+    {
+     "id": "S53",
+     "speaker": "patient",
+     "start": 260.69,
+     "end": 261.85,
+     "text": "yeah. yeah yeah"
+    },
+    {
+     "id": "S54",
+     "speaker": "doctor",
+     "start": 261.29,
+     "end": 270.15,
+     "text": "So obviously if you are worried about the pain, not getting any better, then I would always advise you doing a pregnancy test to rule out pregnancy."
+    },
+    {
+     "id": "S55",
+     "speaker": "doctor",
+     "start": 272.19,
+     "end": 277.71,
+     "text": "So just moving on, are you otherwise why it's fitting well and"
+    },
+    {
+     "id": "S56",
+     "speaker": "patient",
+     "start": 279.13,
+     "end": 281.87,
+     "text": "I think I'm feeling okay otherwise yeah um"
+    },
+    {
+     "id": "S57",
+     "speaker": "doctor",
+     "start": 281.62,
+     "end": 286.3,
+     "text": "so by that i mean do you have any other medical problems medical medical history okay"
+    },
+    {
+     "id": "S58",
+     "speaker": "patient",
+     "start": 287.15,
+     "end": 297.91,
+     "text": "so in the past I've had some some IBS um but other than that I think no like serious medical problems that seem yeah oh"
+    },
+    {
+     "id": "S59",
+     "speaker": "doctor",
+     "start": 297.4,
+     "end": 300.62,
+     "text": "do you take any regular medications okay"
+    },
+    {
+     "id": "S60",
+     "speaker": "patient",
+     "start": 301.46,
+     "end": 312.14,
+     "text": "no I did a I did a little bit ago or a couple days ago try some over -the -counter bicarbonate to try and help with the pain but it wasn't it wasn't really helping oh"
+    },
+    {
+     "id": "S61",
+     "speaker": "doctor",
+     "start": 311.88,
+     "end": 317.48,
+     "text": "so you've tried that and don't help okay all right um do you have any allergies to any medications and"
+    },
+    {
+     "id": "S62",
+     "speaker": "patient",
+     "start": 318.51,
+     "end": 321.83,
+     "text": "yeah I'm allergic to clindamycin um"
+    },
+    {
+     "id": "S63",
+     "speaker": "doctor",
+     "start": 322.25,
+     "end": 324.35,
+     "text": "what happens when you take clindamycin but"
+    },
+    {
+     "id": "S64",
+     "speaker": "patient",
+     "start": 326.12,
+     "end": 330.32,
+     "text": "I I get some like a a swelling basically yeah"
+    },
+    {
+     "id": "S65",
+     "speaker": "doctor",
+     "start": 329.92,
+     "end": 343.88,
+     "text": "it's quite it seems like a quite severe allergy to it is that right um okay fine in terms of your family history is anything i should be aware of um related to kidneys bladder bowels gut all"
+    },
+    {
+     "id": "S66",
+     "speaker": "patient",
+     "start": 334.93,
+     "end": 335.55,
+     "text": "uh"
+    },
+    {
+     "id": "S67",
+     "speaker": "patient",
+     "start": 344.92,
+     "end": 348.02,
+     "text": "no i don't think so not that i not anything i know about"
+    },
+    {
+     "id": "S68",
+     "speaker": "doctor",
+     "start": 349.03,
+     "end": 353.61,
+     "text": "right and tell me a bit more about your home situation who's at home with you okay"
+    },
+    {
+     "id": "S69",
+     "speaker": "patient",
+     "start": 354.01,
+     "end": 366.79,
+     "text": "um so i live in a live in a flat near my college with uh a couple like friends of mine uh so i'm i'm not like living at home or anything um is that what you're asking about sorry"
+    },
+    {
+     "id": "S70",
+     "speaker": "doctor",
+     "start": 364.84,
+     "end": 365.28,
+     "text": "okay"
+    },
+    {
+     "id": "S71",
+     "speaker": "doctor",
+     "start": 366.72,
+     "end": 370.48,
+     "text": "and are you are you working alone or are you a student"
+    },
+    {
+     "id": "S72",
+     "speaker": "patient",
+     "start": 371.2,
+     "end": 373.22,
+     "text": "i'm a student i'm"
+    },
+    {
+     "id": "S73",
+     "speaker": "doctor",
+     "start": 372.28,
+     "end": 374.36,
+     "text": "okay and what are you studying and"
+    },
+    {
+     "id": "S74",
+     "speaker": "patient",
+     "start": 374.91,
+     "end": 376.85,
+     "text": "studying biology um"
+    },
+    {
+     "id": "S75",
+     "speaker": "doctor",
+     "start": 376.6,
+     "end": 378.24,
+     "text": "how's that going great"
+    },
+    {
+     "id": "S76",
+     "speaker": "patient",
+     "start": 379.0,
+     "end": 385.42,
+     "text": "it's good yeah it's really it's really interesting uh learning about learning about how how the world works yeah"
+    },
+    {
+     "id": "S77",
+     "speaker": "doctor",
+     "start": 386.12,
+     "end": 389.16,
+     "text": "do you have any aspirations for the future in terms of careers i"
+    },
+    {
+     "id": "S78",
+     "speaker": "patient",
+     "start": 389.45,
+     "end": 395.71,
+     "text": "I don't know maybe a doctor someday you never know I"
+    },
+    {
+     "id": "S79",
+     "speaker": "doctor",
+     "start": 394.82,
+     "end": 403.38,
+     "text": "commend it we need doctors um what about smoking and alcohol do you drink much in a way of as a gg smoker do you drink much away of alcohol socially"
+    },
+    {
+     "id": "S80",
+     "speaker": "patient",
+     "start": 403.52,
+     "end": 408.44,
+     "text": "don't I don't smoke I do drink yeah yeah"
+    },
+    {
+     "id": "S81",
+     "speaker": "doctor",
+     "start": 407.96,
+     "end": 410.5,
+     "text": "okay all right um"
+    },
+    {
+     "id": "S82",
+     "speaker": "patient",
+     "start": 409.94,
+     "end": 410.84,
+     "text": "okay"
+    },
+    {
+     "id": "S83",
+     "speaker": "doctor",
+     "start": 411.8,
+     "end": 431.5,
+     "text": "right excellent so um at this stage i'll proceed examination but um based on your story um just to summarize really it's the last three days you've been having a bit of burning pain or passing urine a bit of crampy tummy pain lower down um essentially but no other fevers or back pain"
+    },
+    {
+     "id": "S84",
+     "speaker": "doctor",
+     "start": 431.5,
+     "end": 451.28,
+     "text": "if I understand correctly. I probably do have what we call a simple UTI or a urinary tract infection bladder infection which can be readily treated so I'll give you a course of antibiotics today something called either nitrofurantoin or trimethoprine and it's normally a three -day"
+    },
+    {
+     "id": "S85",
+     "speaker": "doctor",
+     "start": 451.28,
+     "end": 471.12,
+     "text": "course so one tablet twice a day for three days and that should help your symptoms but I also advise you to drink plenty of fluids let's try and flush that you know that infection out your body if we can you can try cranberry juice that can sometimes help with your symptoms and if you're still not better by the end of this"
+    },
+    {
+     "id": "S86",
+     "speaker": "doctor",
+     "start": 471.12,
+     "end": 478.52,
+     "text": "week I want to give me a call or come back and see me and we can have another look at your symptoms okay yeah"
+    },
+    {
+     "id": "S87",
+     "speaker": "patient",
+     "start": 477.59,
+     "end": 484.45,
+     "text": "so three days of the medication and then wait a little bit if it still doesn't go away call back okay"
+    },
+    {
+     "id": "S88",
+     "speaker": "doctor",
+     "start": 483.86,
+     "end": 502.54,
+     "text": "absolutely and things to look out for would be you know if you are having kind of high temperatures back pain just generally generally feeling more unwell, you know, do give me a call back because then we do worry whether your infection may be spreading up towards your kidneys, which is something we want to avoid. So do give me a call if you have any concerns, okay?"
+    },
+    {
+     "id": "S89",
+     "speaker": "patient",
+     "start": 493.38,
+     "end": 494.7,
+     "text": "okay"
+    },
+    {
+     "id": "S90",
+     "speaker": "patient",
+     "start": 503.47,
+     "end": 509.83,
+     "text": "is there is there anything like like should I be worried about like like not having sex or anything within the next week or anything like this?"
+    },
+    {
+     "id": "S91",
+     "speaker": "doctor",
+     "start": 509.88,
+     "end": 512.6,
+     "text": "I mean, if you can try and avoid it, I think that'd be sensible."
+    },
+    {
+     "id": "S92",
+     "speaker": "doctor",
+     "start": 514.12,
+     "end": 528.7,
+     "text": "It's great using barrier contraception. I recommend you to continue using barrier contraception, but if you can avoid it while your symptoms clear up that would be the best for you new boyfriend all right great"
+    },
+    {
+     "id": "S93",
+     "speaker": "patient",
+     "start": 525.61,
+     "end": 528.17,
+     "text": "Okay, that makes sense."
+    },
+    {
+     "id": "S94",
+     "speaker": "patient",
+     "start": 529.55,
+     "end": 530.79,
+     "text": "Okay, thank you so much."
+    },
+    {
+     "id": "S95",
+     "speaker": "doctor",
+     "start": 530.74,
+     "end": 531.76,
+     "text": "wish you all the best"
+    },
+    {
+     "id": "S96",
+     "speaker": "patient",
+     "start": 532.45,
+     "end": 533.19,
+     "text": "Yeah, thank you."
+    }
+   ],
+   "asr_model": "Whisper large-v3",
+   "audio_seconds": 0.0
+  },
+  "note": {
+   "sentences": [
+    {
+     "id": "N1",
+     "section": "subjective",
+     "text": "Patient is a 19-year-old female named Jessica Smith.",
+     "segment_ids": [
+      "S7",
+      "S17"
+     ],
+     "link_method": "model",
+     "support": 0.857,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N2",
+     "section": "subjective",
+     "text": "The patient reports pain during urination for a few days.",
+     "segment_ids": [
+      "S9",
+      "S10"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N3",
+     "section": "subjective",
+     "text": "The pain is described as stinging.",
+     "segment_ids": [
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "sting"
+     ]
+    },
+    {
+     "id": "N4",
+     "section": "subjective",
+     "text": "The patient also reports lower abdominal pain when going to the bathroom.",
+     "segment_ids": [
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N5",
+     "section": "subjective",
+     "text": "The patient does not describe the pain as cramping like a period.",
+     "segment_ids": [
+      "S15"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N6",
+     "section": "subjective",
+     "text": "The patient has noticed a small amount of blood in her urine earlier today.",
+     "segment_ids": [
+      "S19"
+     ],
+     "link_method": "model",
+     "support": 0.714,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N7",
+     "section": "subjective",
+     "text": "The patient reports that the urine smells a bit weird.",
+     "segment_ids": [
+      "S19"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "smell",
+      "weird"
+     ]
+    },
+    {
+     "id": "N8",
+     "section": "subjective",
+     "text": "The patient denies nausea or vomiting.",
+     "segment_ids": [
+      "S25"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "nausea"
+     ]
+    },
+    {
+     "id": "N9",
+     "section": "subjective",
+     "text": "The patient denies fever.",
+     "segment_ids": [
+      "S28"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N10",
+     "section": "subjective",
+     "text": "The patient reports her bowel movements seem normal.",
+     "segment_ids": [
+      "S30"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N11",
+     "section": "subjective",
+     "text": "The patient denies diarrhea or loose stools.",
+     "segment_ids": [
+      "S32"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "diarrhea",
+      "loos",
+      "stool"
+     ]
+    },
+    {
+     "id": "N12",
+     "section": "subjective",
+     "text": "The patient is currently sexually active with a boyfriend for about two months.",
+     "segment_ids": [
+      "S34",
+      "S36"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "The patient denies vaginal discharge.",
+     "segment_ids": [
+      "S39"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "The patient has never had an STD screen.",
+     "segment_ids": [
+      "S41"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N15",
+     "section": "subjective",
+     "text": "The patient uses condoms for contraception.",
+     "segment_ids": [
+      "S44"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
+     "section": "subjective",
+     "text": "The patient's last period was a couple of weeks ago.",
+     "segment_ids": [
+      "S46"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "subjective",
+     "text": "The patient reports a history of IBS.",
+     "segment_ids": [
+      "S56",
+      "S57",
+      "S58"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "subjective",
+     "text": "The patient has an allergy to clindamycin.",
+     "segment_ids": [
+      "S62"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "allergi",
+      "clindamycin"
+     ]
+    },
+    {
+     "id": "N19",
+     "section": "subjective",
+     "text": "The patient experiences swelling when taking clindamycin.",
+     "segment_ids": [
+      "S64"
+     ],
+     "link_method": "model",
+     "support": 0.75,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N20",
+     "section": "subjective",
+     "text": "The patient lives in a flat near college with friends.",
+     "segment_ids": [
+      "S69"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N21",
+     "section": "subjective",
+     "text": "The patient is a biology student.",
+     "segment_ids": [
+      "S72",
+      "S74"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N22",
+     "section": "subjective",
+     "text": "The patient does not smoke.",
+     "segment_ids": [
+      "S80"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N23",
+     "section": "subjective",
+     "text": "The patient drinks alcohol socially.",
+     "segment_ids": [
+      "S80"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N24",
+     "section": "subjective",
+     "text": "The patient tried over-the-counter bicarbonate for the pain.",
+     "segment_ids": [
+      "S60"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "bicarbon",
+      "counter",
+      "pain",
+      "tri"
+     ]
+    },
+    {
+     "id": "N25",
+     "section": "assessment",
+     "text": "The patient has symptoms suggestive of a simple urinary tract infection (UTI).",
+     "segment_ids": [
+      "S83",
+      "S84",
+      "S85"
+     ],
+     "link_method": "matcher",
+     "support": 0.857,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N26",
+     "section": "plan",
+     "text": "A course of antibiotics (nitrofurantoin or trimethoprim) is prescribed.",
+     "segment_ids": [
+      "S84"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N27",
+     "section": "plan",
+     "text": "The antibiotic course is for three days, one tablet twice daily.",
+     "segment_ids": [
+      "S84"
+     ],
+     "link_method": "model",
+     "support": 0.875,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N28",
+     "section": "plan",
+     "text": "The patient is advised to drink plenty of fluids.",
+     "segment_ids": [
+      "S85"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N29",
+     "section": "plan",
+     "text": "The patient can try cranberry juice.",
+     "segment_ids": [
+      "S85"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N30",
+     "section": "plan",
+     "text": "The patient should call the office or return if symptoms do not improve by the end of the week.",
+     "segment_ids": [
+      "S86",
+      "S87"
+     ],
+     "link_method": "model",
+     "support": 0.571,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N31",
+     "section": "plan",
+     "text": "The patient should seek care if they develop high temperatures or back pain.",
+     "segment_ids": [
+      "S88"
+     ],
+     "link_method": "model",
+     "support": 0.571,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "high",
+      "pain",
+      "temperatur"
+     ]
+    },
+    {
+     "id": "N32",
+     "section": "plan",
+     "text": "The patient should avoid sexual intercourse for the next week.",
+     "segment_ids": [
+      "S91",
+      "S92"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N33",
+     "section": "plan",
+     "text": "The patient is advised to continue using barrier contraception.",
+     "segment_ids": [
+      "S92"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it",
+   "attempts": 1
+  },
+  "check": {
+   "flags": [
+    {
+     "kind": "dose",
+     "severity": "caution",
+     "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
+     "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+     "citation": {
+      "source_id": "fda:249e938d:dosage_and_administration:0",
+      "source_title": "FDA label: Trimethoprim (trimethoprim)",
+      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=249e938d-f181-47c4-a082-372d65462f33",
+      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days."
+     },
+     "calculation": {
+      "name": "check_daily_dose",
+      "drug": "trimethoprim",
+      "inputs": {
+       "dose_mg": 160.0,
+       "times_per_day": 2.0
+      },
+      "total_daily_mg": 320.0,
+      "formula": "dose_mg x times_per_day",
+      "max_daily_mg": 200,
+      "status": "exceeds_max",
+      "passage": {
+       "passage_id": "fda:249e938d:dosage_and_administration:0",
+       "source": "FDA label: Trimethoprim (trimethoprim)",
+       "section": "dosage_and_administration",
+       "text": "DOSAGE & ADMINISTRATION The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days. The use of trimethoprim in patients with a creatinine clearance of less than 15 mL/min is not recommended. For patients with a creatinine clearance of 15 to 30 mL/min, the dose should be 50 mg every 12 hours."
+      }
+     }
+    },
+    {
+     "kind": "guideline",
+     "severity": "caution",
+     "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
+     "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+     "citation": {
+      "source_id": "who-aware:p294:1",
+      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 294",
+      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+      "url": "https://iris.who.int/handle/10665/365237",
+      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs."
+     },
+     "calculation": null
+    }
+   ],
+   "dropped": [],
+   "trace": [
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "simple urinary tract infection nitrofurantoin trimethoprim duration"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p297:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 297\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Lower urinary tract infection Urinary tract infection • Page 2 of 2 Treat..."
+    },
+    {
+     "name": "check_dose",
+     "arguments": {
+      "dose_mg": 100,
+      "drug": "nitrofurantoin",
+      "times_per_day": 2
+     },
+     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"nitrofurantoin\", \"inputs\": {\"dose_mg\": 100.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 400, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0819be0b:dosage_and_administration:0\", \"source\": \"FDA ..."
+    },
+    {
+     "name": "check_dose",
+     "arguments": {
+      "dose_mg": 160,
+      "drug": "trimethoprim",
+      "times_per_day": 2
+     },
+     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"trimethoprim\", \"inputs\": {\"dose_mg\": 160.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 320.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 200, \"status\": \"exceeds_max\", \"passage\": {\"passage_id\": \"fda:249e938d:dosage_and_administration:0\", \"source\": \"FDA l..."
+    },
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "nitrofurantoin",
+      "drug_b": "trimethoprim"
+     },
+     "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"trimethoprim\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "dose",
+      "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
+      "passage_id": "fda:249e938d:dosage_and_administration:0",
+      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "nitrofurantoin duration for simple UTI"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p305:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 305\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"Nitrofurantoin still has activity against most isolates producing ESBL (231..."
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "dose",
+      "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
+      "passage_id": "fda:249e938d:dosage_and_administration:0",
+      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
+      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it"
+  },
+  "metrics": {
+   "sentences": 33,
+   "unsupported_share": 0.0,
+   "flags": 2,
+   "dropped_uncited_flags": 0
+  }
+ },
+ "reference_note": "3/7 hx of dysuria and suprapubic pain. Nil frequency. Brief episode of haematuria, now resolved. Foul smelling.\nAbdo pain - cramping, nil radiating \nNil nausea/vomiting. Nil fever. Nil bowel sx\nCurrently sexually active - with regular partner for 2/12. No previous STD screen. Nil PV discharge. LMP 2/52 ago. \n\nPMH: IBS\nDH: Nil regular \nAllergic to clindamycin \nFH: Nil regular \nSH: lives in a flat with friends, student in Biology, nil smoking, social EtOH at weekends\n\nImp: UTI/cystitis \n\nPlan:\n1.\tNitrofurantoin abx for 3/7\n2.\tPush fluids\n3.\tTrial cranberry juice \n4.\tPregnancy test to exclude pregnancy \n5.\tReview in 3d if no better, or earlier if worsening sx (fevers, back pain, vomiting, more unwell)\n"
+}

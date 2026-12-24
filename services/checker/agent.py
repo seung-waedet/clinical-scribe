@@ -18,9 +18,12 @@ Check three things:
 3. Guideline fit: for antibiotics or infections, call search_guideline with the condition and \
 treatment.
 
-Then, for each real problem a tool result supports, call report_flag. Copy the quote word for \
-word from the passage text. Do not flag anything a tool did not show you. If nothing is wrong, \
-report nothing. When finished, reply with the single word DONE."""
+Then, for each real problem a tool result supports, call report_flag. A problem means the Plan \
+conflicts with the source, or the source warns against what the Plan does. If a passage agrees \
+with the Plan, do not flag it. A guideline passage must be about the patient's condition. Only \
+check a dose that the Plan states in mg; never assume a tablet strength. Copy plan_text from one \
+Plan sentence and the quote word for word from the passage. Do not flag anything a tool did not \
+show you. If nothing is wrong, report nothing. When finished, reply with the single word DONE."""
 
 
 def _note_for_review(note: Note) -> str:
@@ -37,7 +40,7 @@ def _summarise(result: dict) -> str:
 
 
 def check_plan(note: Note, client: ChatClient) -> CheckResult:
-    ev = Evidence()
+    ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)])
     trace: list[ToolCallRecord] = []
     if not note.section(Section.PLAN):
         return CheckResult(flags=[], model=client.model)

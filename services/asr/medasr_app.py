@@ -5,11 +5,9 @@ Whisper does not. Same contract: audio bytes in, [{start, end, text}] out.
 Deploy: modal deploy -m services.asr.medasr_app
 """
 
-from dataclasses import asdict
-
 import modal
 
-from services.asr.segments import TimedText, group_words, is_silent
+from services.asr.segments import SAMPLE_RATE, is_silent, silence_chunks
 
 APP_NAME = "clinical-scribe-medasr"
 MEDASR_REPO, MEDASR_REV = "google/medasr", "ae1e4845b4b07479735d93e1e591e566435b7104"
@@ -66,10 +64,14 @@ class MedASR:
         pcm = decode(audio)
         if is_silent(pcm):
             return []
-        out = self.pipe(pcm, chunk_length_s=20, stride_length_s=2, return_timestamps="word")
-        words = [
-            TimedText(float(c["timestamp"][0]), float(c["timestamp"][1]), c["text"])
-            for c in out.get("chunks", [])
-            if c.get("timestamp") and c["timestamp"][0] is not None
-        ]
-        return [asdict(t) for t in group_words(words)]
+        # Segment-level timing, same splitter as MedGemma audio: transformers' word timestamps need
+        # tokenizer char offsets, which MedASR's tokenizer does not provide (TypeError in
+        # pipelines/automatic_speech_recognition.py postprocess, transformers 5.27.1).
+        segments = []
+        for a, b in silence_chunks(pcm):
+            if is_silent(pcm[a:b]):
+                continue
+            text = self.pipe(pcm[a:b])["text"].strip()
+            if text:
+                segments.append({"start": a / SAMPLE_RATE, "end": b / SAMPLE_RATE, "text": text})
+        return segments

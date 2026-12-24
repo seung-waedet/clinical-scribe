@@ -1,0 +1,611 @@
+{
+ "id": "afd_007",
+ "title": "Yellow eyes and tiredness (Nigerian conversation, AfriSpeech-Dialog)",
+ "summary": "Source: AfriSpeech-Dialog (Intron Health), CC BY-NC-SA 4.0. Simulated consultation.",
+ "has_audio": true,
+ "result": {
+  "transcript": {
+   "segments": [
+    {
+     "id": "S1",
+     "speaker": "speaker",
+     "start": 0.08,
+     "end": 5.4,
+     "text": "all right welcome to the clinic today so what's brought you to the hospital today"
+    },
+    {
+     "id": "S2",
+     "speaker": "speaker",
+     "start": 8.18,
+     "end": 11.48,
+     "text": "fasting and my"
+    },
+    {
+     "id": "S3",
+     "speaker": "speaker",
+     "start": 12.88,
+     "end": 16.36,
+     "text": "skin and i have been getting yellow for the past two weeks"
+    },
+    {
+     "id": "S4",
+     "speaker": "speaker",
+     "start": 17.54,
+     "end": 36.98,
+     "text": "all right so this fatigue you're persistently getting tired right yes yes how long has it been for for two weeks okay did it happen did it start suddenly or you were noticing it starting gradually"
+    },
+    {
+     "id": "S5",
+     "speaker": "speaker",
+     "start": 36.98,
+     "end": 43.84,
+     "text": "it was gradual okay so is it present at all times of the day is it constant"
+    },
+    {
+     "id": "S6",
+     "speaker": "speaker",
+     "start": 45.28,
+     "end": 65.26,
+     "text": "yes it is okay have you noticed that maybe it gets better when you rest or when you take a nap or something no not at all okay then the yellowing of your skin and eyes was it noticed by you first or it was noticed by others so i was told by others okay has"
+    },
+    {
+     "id": "S7",
+     "speaker": "speaker",
+     "start": 65.26,
+     "end": 84.26,
+     "text": "it been coming and going or you've noticed it's been constant it has always been constant okay have you noticed any change in your appetite so far no you've noticed any change in your appetite okay yeah i do I noticed what's change fever"
+    },
+    {
+     "id": "S8",
+     "speaker": "speaker",
+     "start": 86.09,
+     "end": 104.11,
+     "text": "have you had any loss of appetite as what I mean okay how about any weight loss yes notice weight loss yes okay have you said you've noticed fever so you had fever"
+    },
+    {
+     "id": "S9",
+     "speaker": "speaker",
+     "start": 104.11,
+     "end": 123.69,
+     "text": "no fever about cough no have you had um have you been vomiting no any chest pain no abdominal pain no have there been any changes in your stool have you noticed change in yours so maybe the frequency or"
+    },
+    {
+     "id": "S10",
+     "speaker": "speaker",
+     "start": 123.69,
+     "end": 134.81,
+     "text": "the color of your stool no i did i've noticed any change how about your urine no also have you had any blood transfusion"
+    },
+    {
+     "id": "S11",
+     "speaker": "speaker",
+     "start": 135.71,
+     "end": 155.51,
+     "text": "recently or have you used any intravenous drugs any drug that was administered via your veins no okay have you had have you come in contact with anyone that has this type of symptoms like yellowing of the eyes and being"
+    },
+    {
+     "id": "S12",
+     "speaker": "speaker",
+     "start": 155.51,
+     "end": 175.23,
+     "text": "persistently fatigued no i've not okay so have you been admitted in the past before I'm not have you had any surgeries before okay so do you have hypertension do you have epilepsy"
+    },
+    {
+     "id": "S13",
+     "speaker": "speaker",
+     "start": 175.23,
+     "end": 195.09,
+     "text": "asthma diabetes sickle cell or peptic ulcer disease I don't have you had any surgeries in the past I've not I have not had any surgeries in the past, doctor. Okay. How about in your family? These diseases I mentioned, is there"
+    },
+    {
+     "id": "S14",
+     "speaker": "speaker",
+     "start": 195.09,
+     "end": 197.45,
+     "text": "anyone in your family that has them?"
+    },
+    {
+     "id": "S15",
+     "speaker": "speaker",
+     "start": 198.27,
+     "end": 203.55,
+     "text": "No. Okay. But, father has liver disease."
+    },
+    {
+     "id": "S16",
+     "speaker": "speaker",
+     "start": 204.49,
+     "end": 224.27,
+     "text": "Okay. So, do you drink alcohol? hole yes i drink alcohol on a regular basis like five to six beers every day for like 20 years now okay you take five to six bottles yes but i do not smoke oh i"
+    },
+    {
+     "id": "S17",
+     "speaker": "speaker",
+     "start": 224.27,
+     "end": 244.05,
+     "text": "haven't even gotten to that table okay that's fine you don't smoke all right um are you on any drugs currently that you have to take regularly like every day I was prescribed by a doctor no I'm not an agent okay so is there any drug you take that you notice you have an"
+    },
+    {
+     "id": "S18",
+     "speaker": "speaker",
+     "start": 244.05,
+     "end": 253.43,
+     "text": "adverse reaction to the drug no okay what about any food that you take and then you have"
+    },
+    {
+     "id": "S19",
+     "speaker": "speaker",
+     "start": 254.63,
+     "end": 274.23,
+     "text": "adverse reaction there is no any food okay so basically you're telling me you don't have any allergies whatsoever all right no problem it's a good thing you've come to the hospital so haven't taking your"
+    },
+    {
+     "id": "S20",
+     "speaker": "speaker",
+     "start": 274.23,
+     "end": 293.65,
+     "text": "history would examine you and then after that we're going to run some investigations that would guide us in our diagnosis and then we'll know what to do from there okay doctor thank you all right"
+    },
+    {
+     "id": "S21",
+     "speaker": "speaker",
+     "start": 293.65,
+     "end": 295.05,
+     "text": "thank you"
+    }
+   ],
+   "asr_model": "Whisper large-v3",
+   "audio_seconds": 0.0
+  },
+  "note": {
+   "sentences": [
+    {
+     "id": "N1",
+     "section": "subjective",
+     "text": "Patient reports fatigue for the past two weeks.",
+     "segment_ids": [
+      "S3",
+      "S4"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N2",
+     "section": "subjective",
+     "text": "Patient reports persistent tiredness.",
+     "segment_ids": [
+      "S4"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N3",
+     "section": "subjective",
+     "text": "Fatigue began gradually over two weeks.",
+     "segment_ids": [
+      "S5"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N4",
+     "section": "subjective",
+     "text": "Fatigue is present at all times of the day.",
+     "segment_ids": [
+      "S6"
+     ],
+     "link_method": "model",
+     "support": 0.75,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N5",
+     "section": "subjective",
+     "text": "Yellowing of skin and eyes was noticed by others.",
+     "segment_ids": [
+      "S6",
+      "S7"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "eye",
+      "other",
+      "skin",
+      "yellow"
+     ]
+    },
+    {
+     "id": "N6",
+     "section": "subjective",
+     "text": "Yellowing has been constant.",
+     "segment_ids": [
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N7",
+     "section": "subjective",
+     "text": "Patient noticed a change in appetite.",
+     "segment_ids": [
+      "S7"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "appetit",
+      "chang"
+     ]
+    },
+    {
+     "id": "N8",
+     "section": "subjective",
+     "text": "Patient noticed weight loss.",
+     "segment_ids": [
+      "S8"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "loss",
+      "weight"
+     ]
+    },
+    {
+     "id": "N9",
+     "section": "subjective",
+     "text": "Patient denied fever.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N10",
+     "section": "subjective",
+     "text": "Patient denied cough.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N11",
+     "section": "subjective",
+     "text": "Patient denied chest pain.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N12",
+     "section": "subjective",
+     "text": "Patient denied abdominal pain.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "Patient denied changes in stool frequency or color.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "Patient denied changes in urine.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N15",
+     "section": "subjective",
+     "text": "Patient denied recent blood transfusion.",
+     "segment_ids": [
+      "S10"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
+     "section": "subjective",
+     "text": "Patient denied intravenous drug use.",
+     "segment_ids": [
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "subjective",
+     "text": "Patient denied exposure to similar symptoms.",
+     "segment_ids": [
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 0.333,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "subjective",
+     "text": "Patient has no history of hospital admissions.",
+     "segment_ids": [],
+     "link_method": "none",
+     "support": 0.0,
+     "status": "unsupported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N19",
+     "section": "subjective",
+     "text": "Patient has no history of surgeries.",
+     "segment_ids": [
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N20",
+     "section": "subjective",
+     "text": "Patient denies hypertension, epilepsy, asthma, diabetes, sickle cell, or peptic ulcer disease.",
+     "segment_ids": [
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "asthma",
+      "cell",
+      "diabet",
+      "epilepsi",
+      "peptic",
+      "sickl",
+      "ulcer"
+     ]
+    },
+    {
+     "id": "N21",
+     "section": "subjective",
+     "text": "Father has liver disease.",
+     "segment_ids": [
+      "S15"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N22",
+     "section": "subjective",
+     "text": "Patient drinks alcohol on a regular basis.",
+     "segment_ids": [
+      "S16"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N23",
+     "section": "subjective",
+     "text": "Patient drinks five to six beers every day.",
+     "segment_ids": [
+      "S16"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N24",
+     "section": "subjective",
+     "text": "Patient does not smoke.",
+     "segment_ids": [
+      "S16"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N25",
+     "section": "subjective",
+     "text": "Patient is not currently taking any regularly prescribed medications.",
+     "segment_ids": [
+      "S17"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N26",
+     "section": "subjective",
+     "text": "Patient denies any drug adverse reactions.",
+     "segment_ids": [
+      "S18"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N27",
+     "section": "subjective",
+     "text": "Patient denies any food allergies.",
+     "segment_ids": [
+      "S18"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N28",
+     "section": "subjective",
+     "text": "Patient denies any known allergies.",
+     "segment_ids": [
+      "S19"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N29",
+     "section": "assessment",
+     "text": "Yellowing of skin and eyes.",
+     "segment_ids": [
+      "S3",
+      "S4"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N30",
+     "section": "plan",
+     "text": "The physician will examine the patient.",
+     "segment_ids": [
+      "S20"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "examin"
+     ]
+    },
+    {
+     "id": "N31",
+     "section": "plan",
+     "text": "Investigations will be run to guide diagnosis.",
+     "segment_ids": [
+      "S20"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "diagnosi",
+      "guid",
+      "investig",
+      "run"
+     ]
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it",
+   "attempts": 1
+  },
+  "check": {
+   "flags": [],
+   "dropped": [],
+   "trace": [],
+   "model": "google/medgemma-2-E4B-it"
+  },
+  "metrics": {
+   "sentences": 31,
+   "unsupported_share": 0.032,
+   "flags": 0,
+   "dropped_uncited_flags": 0
+  }
+ }
+}

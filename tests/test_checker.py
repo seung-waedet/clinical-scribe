@@ -64,9 +64,15 @@ def test_dose_flag_requires_code_calculation_over_max():
         "accepted"
     ]
     over = check_dose(ev, "ibuprofen", 800, 6)
-    assert report_flag(ev, "dose", "warning", "4.8 g/day", "y", over["passage"]["passage_id"], quote)[
-        "accepted"
-    ]
+    assert report_flag(
+        ev,
+        "dose",
+        "warning",
+        "4.8 g/day",
+        "Ibuprofen 800 mg six times a day.",
+        over["passage"]["passage_id"],
+        quote,
+    )["accepted"]
     assert ev.flags[0].calculation["total_daily_mg"] == 4800
 
 
@@ -157,3 +163,31 @@ def test_agent_sends_reasoning_back_on_tool_turns_and_uses_recommended_sampling(
     assert tool_turn["reasoning"] == "Check warfarin with ibuprofen first."
     assert (second["temperature"], second["top_p"], second["top_k"]) == (1.0, 0.95, 64)
     assert second["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+def test_dose_flag_rejected_when_strength_was_assumed():
+    """PriMock57 day1_consultation09: plan said "one tablet twice daily"; model assumed 160 mg."""
+    plan = "The antibiotic course is for three days, one tablet twice daily."
+    ev = Evidence(plan=[plan])
+    over = check_dose(ev, "trimethoprim", 160, 2)
+    quote = "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours"
+    out = report_flag(ev, "dose", "caution", "320 mg/day", plan, over["passage"]["passage_id"], quote)
+    assert not out["accepted"] and "stated" in out["reason"]
+
+
+def test_info_flags_are_rejected_as_not_a_problem():
+    ev = Evidence()
+    shown = lookup_interactions(ev, "warfarin", "ibuprofen")["passages"][0]
+    quote = " ".join(ev.passages[shown["passage_id"]].text.split()[:10])
+    out = report_flag(ev, "interaction", "info", "fine", "Start ibuprofen.", shown["passage_id"], quote)
+    assert not out["accepted"] and "problems only" in out["reason"]
+
+
+def test_plan_text_must_come_from_the_plan():
+    ev = Evidence(plan=["Start ibuprofen 400 mg three times daily."])
+    shown = lookup_interactions(ev, "warfarin", "ibuprofen")["passages"][0]
+    quote = " ".join(ev.passages[shown["passage_id"]].text.split()[:10])
+    bad = report_flag(ev, "interaction", "warning", "bleeding", "Start aspirin.", shown["passage_id"], quote)
+    good = report_flag(ev, "interaction", "warning", "bleeding", "Start ibuprofen 400 mg three times daily.",
+                       shown["passage_id"], quote)  # fmt: skip
+    assert not bad["accepted"] and good["accepted"]

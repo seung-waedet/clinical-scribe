@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clinical scribe results</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,7 @@
     <h2>1. How accurately is speech turned into text?</h2>
     <p>Word error rate is the share of words the system got wrong (swapped, missed or added), compared with a human transcript. Lower is better. The range is a 95% confidence interval from resampling recordings.</p>
     <div class="table-wrap"><table id="asr"><thead><tr><th>Recordings</th><th>System</th><th class="num">Word error rate</th><th class="num">95% range</th><th class="num">Recordings</th><th class="num">Words</th></tr></thead><tbody></tbody></table></div>
+    <p id="asr-note"></p>
 
     <h2>2. Does the note say only what was said?</h2>
     <p>Each note line must link to the transcript lines it came from. Code checks the link: the quoted words must really be there, most of the line's words must appear, every number must match, and a symptom the patient denied cannot be written as present. Lines that fail are shown in red, never hidden. ROUGE measures word overlap with the doctor-written reference note (higher means closer; reference notes differ in style, so this is a rough guide).</p>
@@ -29,7 +31,7 @@
     <p id="detector"></p>
 
     <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
-    <p>Thirty hand-written plans: eleven with a known drug interaction, six with a dose above the FDA label maximum, three that go against WHO antibiotic guidance, and ten with nothing wrong. A flag only counts if its quote matches the cited source word for word.</p>
+    <p id="checker-intro">Hand-written plans with known problems, and plans with nothing wrong. A flag only counts if its quote matches the cited source word for word.</p>
     <div class="table-wrap"><table id="checker"><tbody></tbody></table></div>
 
     <div id="pending"></div>
@@ -53,6 +55,16 @@
       const asr = document.querySelector("#asr tbody");
       d.asr.forEach((r) => asr.append(row([[r.dataset_name], [r.system_name], [pct(r.wer), 1],
         [`${pct(r.ci_low)} to ${pct(r.ci_high)}`, 1], [r.n_items, 1], [r.ref_words.toLocaleString(), 1]])));
+      const medasr = d.asr.filter((r) => r.system === "medasr");
+      if (medasr.length) {
+        const del = medasr.reduce((a, r) => a + r.deletions, 0);
+        const err = medasr.reduce((a, r) => a + r.substitutions + r.deletions + r.insertions, 0);
+        document.getElementById("asr-note").textContent =
+          `MedASR is trained for single-speaker medical dictation (its model card reports 4.6 to 6.6% on dictation). ` +
+          `On two-person consultations it mostly drops words: ${pct(del / err)} of its errors are missed words. ` +
+          "Following the model card's chunking exactly gives the same result, so this is the model's fit to conversation, not the setup. " +
+          "The demo uses Whisper large-v3.";
+      }
       const notes = document.querySelector("#notes tbody");
       d.notes.forEach((r) => notes.append(row([[NOTE_NAMES[r.dataset] || r.dataset], [`${r.n - r.errors} of ${r.n}`, 1],
         [r.rouge.rouge1.toFixed(3), 1], [r.rouge.rougeLsum.toFixed(3), 1],
@@ -65,6 +77,11 @@
       const c = d.checker;
       const ck = document.querySelector("#checker tbody");
       if (c) {
+        const kinds = { interaction: "a known drug interaction", dose: "a dose above the FDA label maximum", guideline: "a choice against WHO antibiotic guidance" };
+        const parts = Object.entries(c.per_kind).map(([k, v]) => `${v.expected} with ${kinds[k] || k}`);
+        document.getElementById("checker-intro").textContent =
+          `${c.n_cases} hand-written plans: ${parts.join(", ")}, and ${c.clean_plans} with nothing wrong. ` +
+          "A flag only counts if its quote matches the cited source word for word.";
         [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised})`],
          ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues})`],
          ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans}`],

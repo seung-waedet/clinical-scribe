@@ -190,7 +190,10 @@ def main() -> None:
     }
     have = {(r["dataset"], r["system"]) for r in data["asr"]}
     pending = [f"WER: {DATASET_NAMES[d]} with {SYSTEM_NAMES[s]}"
-               for d in DATASET_NAMES for s in SYSTEM_NAMES if (d, s) not in have]  # fmt: skip
+               for d in DATASET_NAMES for s in SYSTEM_NAMES if (d, s) not in have and d != "afrispeech200"]  # fmt: skip
+    if not any(d == "afrispeech200" for d, _ in have):
+        pending.append(f"WER: {DATASET_NAMES['afrispeech200']} (dataset is gated; waiting for access approval "
+                       "on Hugging Face, so AfriSpeech-Dialog is the Nigerian-accent headline)")  # fmt: skip
     pending += [f"Notes: {d}" for d in ("primock57", "aci") if d not in {r["dataset"] for r in data["notes"]}]
     if not data["checker"]:
         pending.append("Plan checker eval")

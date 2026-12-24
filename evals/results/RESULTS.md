@@ -1,12 +1,16 @@
 # Results
 
-Generated 2026-12-24 11:16 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 11:39 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
 | Dataset | System | WER | 95% CI | Items | Reference words |
 |---|---|---|---|---|---|
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | MedASR | 59.5% | 49.3% to 69.5% | 20 | 15,547 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | MedGemma 2 E4B (audio) | 24.2% | 18.8% to 31.4% | 20 | 15,547 |
 | AfriSpeech-Dialog, medical conversations, Nigerian speakers | Whisper large-v3 | 15.1% | 12.0% to 18.5% | 20 | 15,547 |
+| PriMock57, UK primary-care consultations | MedASR | 54.9% | 51.7% to 58.5% | 114 | 85,180 |
+| PriMock57, UK primary-care consultations | MedGemma 2 E4B (audio) | 22.3% | 20.3% to 24.6% | 114 | 85,180 |
 | PriMock57, UK primary-care consultations | Whisper large-v3 | 12.9% | 12.1% to 13.8% | 114 | 85,180 |
 
 ### Whisper decode settings compared on the same audio
@@ -46,7 +50,3 @@ Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines uns
 - WER: AfriSpeech-200, clinical clips, Nigerian speakers with Whisper large-v3
 - WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedASR
 - WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedGemma 2 E4B (audio)
-- WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedASR
-- WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedGemma 2 E4B (audio)
-- WER: PriMock57, UK primary-care consultations with MedASR
-- WER: PriMock57, UK primary-care consultations with MedGemma 2 E4B (audio)

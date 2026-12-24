@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-24 11:16 UTC",
+ "generated": "2026-12-24 11:39 UTC",
  "asr": [
+  {
+   "dataset": "afrispeech_dialog",
+   "dataset_name": "AfriSpeech-Dialog, medical conversations, Nigerian speakers",
+   "missing": 0,
+   "loops": 0,
+   "wer": 0.5950987328745095,
+   "ci_low": 0.49275062137531067,
+   "ci_high": 0.6953719296208118,
+   "n_items": 20,
+   "ref_words": 15547,
+   "substitutions": 1460,
+   "deletions": 7589,
+   "insertions": 203,
+   "system": "medasr",
+   "system_name": "MedASR"
+  },
+  {
+   "dataset": "afrispeech_dialog",
+   "dataset_name": "AfriSpeech-Dialog, medical conversations, Nigerian speakers",
+   "missing": 0,
+   "loops": 0,
+   "wer": 0.24191162282112305,
+   "ci_low": 0.18774397878765559,
+   "ci_high": 0.31422245528171067,
+   "n_items": 20,
+   "ref_words": 15547,
+   "substitutions": 2234,
+   "deletions": 658,
+   "insertions": 869,
+   "system": "medgemma",
+   "system_name": "MedGemma 2 E4B (audio)"
+  },
   {
    "dataset": "afrispeech_dialog",
    "dataset_name": "AfriSpeech-Dialog, medical conversations, Nigerian speakers",
@@ -16,6 +48,38 @@
    "insertions": 646,
    "system": "whisper",
    "system_name": "Whisper large-v3"
+  },
+  {
+   "dataset": "primock57",
+   "dataset_name": "PriMock57, UK primary-care consultations",
+   "missing": 0,
+   "loops": 0,
+   "wer": 0.5493190889880254,
+   "ci_low": 0.5168298401253549,
+   "ci_high": 0.5848184520109844,
+   "n_items": 114,
+   "ref_words": 85180,
+   "substitutions": 9613,
+   "deletions": 36040,
+   "insertions": 1138,
+   "system": "medasr",
+   "system_name": "MedASR"
+  },
+  {
+   "dataset": "primock57",
+   "dataset_name": "PriMock57, UK primary-care consultations",
+   "missing": 0,
+   "loops": 3,
+   "wer": 0.22346795022305704,
+   "ci_low": 0.20318150580760003,
+   "ci_high": 0.24615959104312332,
+   "n_items": 114,
+   "ref_words": 85180,
+   "substitutions": 9868,
+   "deletions": 4100,
+   "insertions": 5067,
+   "system": "medgemma",
+   "system_name": "MedGemma 2 E4B (audio)"
   },
   {
    "dataset": "primock57",
@@ -477,10 +541,6 @@
  "pending": [
   "WER: AfriSpeech-200, clinical clips, Nigerian speakers with Whisper large-v3",
   "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedASR",
-  "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedGemma 2 E4B (audio)",
-  "WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedASR",
-  "WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedGemma 2 E4B (audio)",
-  "WER: PriMock57, UK primary-care consultations with MedASR",
-  "WER: PriMock57, UK primary-care consultations with MedGemma 2 E4B (audio)"
+  "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedGemma 2 E4B (audio)"
  ]
 }

@@ -191,13 +191,16 @@ async function loadCase(id) {
 
 /* Live runs */
 async function poll(jobId) {
+  const started = Date.now();
   for (;;) {
     const res = await fetch(`/api/jobs/${jobId}`);
     if (!res.ok) throw new Error("lost track of the job");
     const job = await res.json();
     if (job.status === "done") return job.result;
     if (job.status === "error") throw new Error(job.error);
-    setStatus(`Working: ${job.stage}. The first run after a quiet spell takes 2 to 3 minutes while the GPU starts.`);
+    const elapsed = mmss((Date.now() - started) / 1000);
+    // Measured 24 Dec 2026: MedGemma cold start 2 to 5.5 min; a warm run takes about 1 min.
+    setStatus(`Working: ${job.stage} (${elapsed}). After an idle spell the first run can take up to 5 minutes while the GPUs start.`);
     await new Promise((r) => setTimeout(r, POLL_MS));
   }
 }

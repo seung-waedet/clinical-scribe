@@ -1,0 +1,1398 @@
+{
+ "id": "day1_consultation06",
+ "title": "Breathless, on furosemide (UK mock consultation)",
+ "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
+ "has_audio": true,
+ "result": {
+  "transcript": {
+   "segments": [
+    {
+     "id": "S1",
+     "speaker": "patient",
+     "start": 5.14,
+     "end": 6.42,
+     "text": "Hello there, are"
+    },
+    {
+     "id": "S2",
+     "speaker": "doctor",
+     "start": 6.84,
+     "end": 8.14,
+     "text": "Hello. Hello, can you hear me okay?"
+    },
+    {
+     "id": "S3",
+     "speaker": "patient",
+     "start": 10.64,
+     "end": 12.86,
+     "text": "you the doctor?"
+    },
+    {
+     "id": "S4",
+     "speaker": "doctor",
+     "start": 11.25,
+     "end": 11.95,
+     "text": "Okay, great."
+    },
+    {
+     "id": "S5",
+     "speaker": "doctor",
+     "start": 12.99,
+     "end": 15.11,
+     "text": "I am, yes. Dr. Seed here, Oscar."
+    },
+    {
+     "id": "S6",
+     "speaker": "doctor",
+     "start": 17.21,
+     "end": 18.61,
+     "text": "How can I help you this afternoon?"
+    },
+    {
+     "id": "S7",
+     "speaker": "patient",
+     "start": 21.08,
+     "end": 24.54,
+     "text": "I'm contacting you because I've been quite short of breath lately."
+    },
+    {
+     "id": "S8",
+     "speaker": "doctor",
+     "start": 25.19,
+     "end": 28.25,
+     "text": "Okay. Do you want to tell me a bit more about it? When did it all start?"
+    },
+    {
+     "id": "S9",
+     "speaker": "patient",
+     "start": 30.4,
+     "end": 34.34,
+     "text": "Well, it seems to have been slowly getting worse over the last couple of weeks."
+    },
+    {
+     "id": "S10",
+     "speaker": "patient",
+     "start": 35.92,
+     "end": 38.74,
+     "text": "It's become quite troublesome in the last few days."
+    },
+    {
+     "id": "S11",
+     "speaker": "patient",
+     "start": 40.98,
+     "end": 50.82,
+     "text": "Normally I can walk to the shops without a problem, but now I'm having to sort of sit down and catch my breath and I'm even starting to get a bit breathless just about the house."
+    },
+    {
+     "id": "S12",
+     "speaker": "doctor",
+     "start": 51.46,
+     "end": 51.82,
+     "text": "Okay."
+    },
+    {
+     "id": "S13",
+     "speaker": "patient",
+     "start": 52.04,
+     "end": 54.86,
+     "text": "it's got me worried don't you know what's going on"
+    },
+    {
+     "id": "S14",
+     "speaker": "doctor",
+     "start": 55.26,
+     "end": 57.78,
+     "text": "Okay. Okay. Is there anything you're particularly worried about?"
+    },
+    {
+     "id": "S15",
+     "speaker": "patient",
+     "start": 59.5,
+     "end": 64.82,
+     "text": "well I've I've got um"
+    },
+    {
+     "id": "S16",
+     "speaker": "patient",
+     "start": 65.62,
+     "end": 69.82,
+     "text": "heart failure I was told that a"
+    },
+    {
+     "id": "S17",
+     "speaker": "doctor",
+     "start": 66.9,
+     "end": 67.26,
+     "text": "Okay."
+    },
+    {
+     "id": "S18",
+     "speaker": "patient",
+     "start": 71.32,
+     "end": 82.32,
+     "text": "while ago and I got a bit breathless when I was first diagnosed and put on some that that helped but I'm a bit worried it's just getting worse no"
+    },
+    {
+     "id": "S19",
+     "speaker": "doctor",
+     "start": 75.2,
+     "end": 75.56,
+     "text": "Right."
+    },
+    {
+     "id": "S20",
+     "speaker": "doctor",
+     "start": 79.38,
+     "end": 79.74,
+     "text": "Right."
+    },
+    {
+     "id": "S21",
+     "speaker": "doctor",
+     "start": 81.77,
+     "end": 86.99,
+     "text": "Okay. Okay, so you mentioned you've been feeling short of breath for the last couple of weeks, but mainly the last couple of days it's got a bit worse,"
+    },
+    {
+     "id": "S22",
+     "speaker": "doctor",
+     "start": 88.41,
+     "end": 98.55,
+     "text": "and you're now feeling more breathless, or kind of minimal exertion, you mentioned. Have you noticed any other symptoms at all with your breath? So, for example, any pain in your chest?"
+    },
+    {
+     "id": "S23",
+     "speaker": "patient",
+     "start": 101.01,
+     "end": 101.77,
+     "text": "pain in my chest"
+    },
+    {
+     "id": "S24",
+     "speaker": "doctor",
+     "start": 102.19,
+     "end": 105.29,
+     "text": "Okay. Have you found yourself coughing at all?"
+    },
+    {
+     "id": "S25",
+     "speaker": "patient",
+     "start": 103.43,
+     "end": 104.95,
+     "text": "I've"
+    },
+    {
+     "id": "S26",
+     "speaker": "patient",
+     "start": 108.12,
+     "end": 110.94,
+     "text": "got a bit of a dry cough but it's not too troublesome um"
+    },
+    {
+     "id": "S27",
+     "speaker": "doctor",
+     "start": 110.59,
+     "end": 110.95,
+     "text": "Okay."
+    },
+    {
+     "id": "S28",
+     "speaker": "doctor",
+     "start": 111.91,
+     "end": 116.89,
+     "text": "And how's your general health otherwise? Are you feeling weak, lethargic?"
+    },
+    {
+     "id": "S29",
+     "speaker": "patient",
+     "start": 119.36,
+     "end": 127.92,
+     "text": "i'm feeling a little run down um but otherwise otherwise pretty normal i've noticed my ankles have gotten bigger uh"
+    },
+    {
+     "id": "S30",
+     "speaker": "doctor",
+     "start": 125.05,
+     "end": 125.41,
+     "text": "Okay."
+    },
+    {
+     "id": "S31",
+     "speaker": "doctor",
+     "start": 127.49,
+     "end": 128.75,
+     "text": "Okay, and what do you mean by that?"
+    },
+    {
+     "id": "S32",
+     "speaker": "patient",
+     "start": 131.02,
+     "end": 135.2,
+     "text": "it's just like they've sort of swollen up a bit it's"
+    },
+    {
+     "id": "S33",
+     "speaker": "doctor",
+     "start": 135.16,
+     "end": 137.54,
+     "text": "Okay, is that both ankles?"
+    },
+    {
+     "id": "S34",
+     "speaker": "patient",
+     "start": 137.31,
+     "end": 138.43,
+     "text": "kind of yeah"
+    },
+    {
+     "id": "S35",
+     "speaker": "doctor",
+     "start": 139.9,
+     "end": 140.3,
+     "text": "Okay,"
+    },
+    {
+     "id": "S36",
+     "speaker": "patient",
+     "start": 141.06,
+     "end": 144.0,
+     "text": "both ankles yeah it's a bit embarrassing um"
+    },
+    {
+     "id": "S37",
+     "speaker": "doctor",
+     "start": 144.07,
+     "end": 148.95,
+     "text": "I can imagine, yeah. And again, over how long have you noticed this for?"
+    },
+    {
+     "id": "S38",
+     "speaker": "patient",
+     "start": 150.94,
+     "end": 154.0,
+     "text": "i kind of noticed it the last few days uh"
+    },
+    {
+     "id": "S39",
+     "speaker": "doctor",
+     "start": 153.1,
+     "end": 156.56,
+     "text": "The last few days, okay. And is this something that you've had before in the past?"
+    },
+    {
+     "id": "S40",
+     "speaker": "patient",
+     "start": 158.83,
+     "end": 165.71,
+     "text": "i think my ankles did swell up a bit last time the heart failure was a problem no"
+    },
+    {
+     "id": "S41",
+     "speaker": "doctor",
+     "start": 165.2,
+     "end": 185.2,
+     "text": "Okay, okay, fine. Okay, so just to really recap, so really the last couple of weeks you've been feeling breathless, but worse in the last couple of days. You mentioned you had a bit of a dry cough um and some swelling in your ankles um but importantly no chest pain um and and have you any have you noticed your heartbeat"
+    },
+    {
+     "id": "S42",
+     "speaker": "doctor",
+     "start": 185.2,
+     "end": 189.52,
+     "text": "racing at all so palpitations or skipped heartbeat okay"
+    },
+    {
+     "id": "S43",
+     "speaker": "patient",
+     "start": 190.0,
+     "end": 190.64,
+     "text": "not Not really."
+    },
+    {
+     "id": "S44",
+     "speaker": "doctor",
+     "start": 191.22,
+     "end": 194.16,
+     "text": "and any temperatures or fevers okay"
+    },
+    {
+     "id": "S45",
+     "speaker": "patient",
+     "start": 194.56,
+     "end": 195.08,
+     "text": "No."
+    },
+    {
+     "id": "S46",
+     "speaker": "doctor",
+     "start": 195.82,
+     "end": 199.38,
+     "text": "and how about your appetite are you eating and drinking okay okay"
+    },
+    {
+     "id": "S47",
+     "speaker": "patient",
+     "start": 199.57,
+     "end": 201.41,
+     "text": "Yeah, that's fine."
+    },
+    {
+     "id": "S48",
+     "speaker": "doctor",
+     "start": 202.04,
+     "end": 205.7,
+     "text": "and your water works are you passing urine okay yeah"
+    },
+    {
+     "id": "S49",
+     "speaker": "patient",
+     "start": 206.53,
+     "end": 209.41,
+     "text": "Yeah, I usually pee a lot."
+    },
+    {
+     "id": "S50",
+     "speaker": "doctor",
+     "start": 210.02,
+     "end": 211.42,
+     "text": "with a"
+    },
+    {
+     "id": "S51",
+     "speaker": "patient",
+     "start": 210.83,
+     "end": 212.19,
+     "text": "Ever since the drugs."
+    },
+    {
+     "id": "S52",
+     "speaker": "doctor",
+     "start": 212.88,
+     "end": 223.4,
+     "text": "sure okay all right um fine so moving on to your past medical history you mentioned heart failure any any other medical history i should be aware of okay"
+    },
+    {
+     "id": "S53",
+     "speaker": "patient",
+     "start": 223.94,
+     "end": 229.56,
+     "text": "Well, I was told I had like, they called it like a small heart attack about five years ago."
+    },
+    {
+     "id": "S54",
+     "speaker": "patient",
+     "start": 230.98,
+     "end": 243.3,
+     "text": "I had like chest pain and they took me to hospital and they, but then I just got got better I can't"
+    },
+    {
+     "id": "S55",
+     "speaker": "doctor",
+     "start": 236.71,
+     "end": 237.69,
+     "text": "okay"
+    },
+    {
+     "id": "S56",
+     "speaker": "doctor",
+     "start": 241.27,
+     "end": 247.87,
+     "text": "and when you say small heart attack did they give you a name for what happened and a name of a diagnosis it's"
+    },
+    {
+     "id": "S57",
+     "speaker": "patient",
+     "start": 250.89,
+     "end": 255.43,
+     "text": "remember they just called it something like that a small heart attack I"
+    },
+    {
+     "id": "S58",
+     "speaker": "doctor",
+     "start": 255.14,
+     "end": 260.06,
+     "text": "more hard saying okay was it like angina or um okay"
+    },
+    {
+     "id": "S59",
+     "speaker": "patient",
+     "start": 262.18,
+     "end": 278.94,
+     "text": "know they said they it seemed it was like more than angina but um I didn't but I only had to stay in hospital for a few days and and yeah I've been okay since then"
+    },
+    {
+     "id": "S60",
+     "speaker": "doctor",
+     "start": 266.2,
+     "end": 267.24,
+     "text": "okay"
+    },
+    {
+     "id": "S61",
+     "speaker": "doctor",
+     "start": 274.82,
+     "end": 276.12,
+     "text": "okay"
+    },
+    {
+     "id": "S62",
+     "speaker": "doctor",
+     "start": 277.44,
+     "end": 285.14,
+     "text": "you've been okay since then okay all right so apart from the uh the heart the heart problems the heart failure any other problems i should be aware of"
+    },
+    {
+     "id": "S63",
+     "speaker": "patient",
+     "start": 286.04,
+     "end": 290.06,
+     "text": "no I think I'm otherwise I'm okay yeah"
+    },
+    {
+     "id": "S64",
+     "speaker": "doctor",
+     "start": 289.82,
+     "end": 297.1,
+     "text": "okay um do you take any regular medications apart from your diuretics that you're taking do you know which ones you"
+    },
+    {
+     "id": "S65",
+     "speaker": "patient",
+     "start": 297.23,
+     "end": 299.49,
+     "text": "I take something called furosemide i"
+    },
+    {
+     "id": "S66",
+     "speaker": "doctor",
+     "start": 299.46,
+     "end": 301.68,
+     "text": "know which dose you're taking that's"
+    },
+    {
+     "id": "S67",
+     "speaker": "patient",
+     "start": 302.15,
+     "end": 305.97,
+     "text": "can't remember i'm sorry doctor i'd have to check uh"
+    },
+    {
+     "id": "S68",
+     "speaker": "doctor",
+     "start": 304.85,
+     "end": 307.53,
+     "text": "okay no problems um"
+    },
+    {
+     "id": "S69",
+     "speaker": "doctor",
+     "start": 308.45,
+     "end": 310.79,
+     "text": "any other medications okay"
+    },
+    {
+     "id": "S70",
+     "speaker": "patient",
+     "start": 311.82,
+     "end": 313.96,
+     "text": "yeah i take aspirin"
+    },
+    {
+     "id": "S71",
+     "speaker": "doctor",
+     "start": 314.6,
+     "end": 315.64,
+     "text": "that"
+    },
+    {
+     "id": "S72",
+     "speaker": "patient",
+     "start": 315.66,
+     "end": 317.22,
+     "text": "and uh no"
+    },
+    {
+     "id": "S73",
+     "speaker": "doctor",
+     "start": 319.45,
+     "end": 326.35,
+     "text": "metoprolol was it or sorry the connection is not very good okay thank you yep great"
+    },
+    {
+     "id": "S74",
+     "speaker": "patient",
+     "start": 320.74,
+     "end": 325.84,
+     "text": "no"
+    },
+    {
+     "id": "S75",
+     "speaker": "doctor",
+     "start": 327.79,
+     "end": 328.69,
+     "text": "okay"
+    },
+    {
+     "id": "S76",
+     "speaker": "doctor",
+     "start": 330.67,
+     "end": 345.69,
+     "text": "all right any allergies at all so any medications no okay anything in the family that's that's uh that's important for me to know any family history of medical problems heart problems, lung problems."
+    },
+    {
+     "id": "S77",
+     "speaker": "patient",
+     "start": 334.93,
+     "end": 337.77,
+     "text": "allergies uh"
+    },
+    {
+     "id": "S78",
+     "speaker": "patient",
+     "start": 347.66,
+     "end": 352.3,
+     "text": "my my father died of a of a heart attack uh"
+    },
+    {
+     "id": "S79",
+     "speaker": "doctor",
+     "start": 351.98,
+     "end": 353.06,
+     "text": "I'm sorry to hear that one."
+    },
+    {
+     "id": "S80",
+     "speaker": "doctor",
+     "start": 354.04,
+     "end": 356.52,
+     "text": "How old was your father when he passed away? He"
+    },
+    {
+     "id": "S81",
+     "speaker": "patient",
+     "start": 357.64,
+     "end": 361.64,
+     "text": "he was um early 60s um"
+    },
+    {
+     "id": "S82",
+     "speaker": "doctor",
+     "start": 360.8,
+     "end": 361.78,
+     "text": "was 60, so okay."
+    },
+    {
+     "id": "S83",
+     "speaker": "doctor",
+     "start": 362.8,
+     "end": 364.2,
+     "text": "Anything else I should be aware of?"
+    },
+    {
+     "id": "S84",
+     "speaker": "patient",
+     "start": 366.28,
+     "end": 369.48,
+     "text": "my mother mother had osteoporosis uh"
+    },
+    {
+     "id": "S85",
+     "speaker": "doctor",
+     "start": 369.1,
+     "end": 369.46,
+     "text": "Okay."
+    },
+    {
+     "id": "S86",
+     "speaker": "doctor",
+     "start": 370.96,
+     "end": 372.9,
+     "text": "Is your mother still with us? All"
+    },
+    {
+     "id": "S87",
+     "speaker": "patient",
+     "start": 374.25,
+     "end": 375.97,
+     "text": "yeah she's still living uh"
+    },
+    {
+     "id": "S88",
+     "speaker": "doctor",
+     "start": 376.7,
+     "end": 376.9,
+     "text": "right."
+    },
+    {
+     "id": "S89",
+     "speaker": "doctor",
+     "start": 377.84,
+     "end": 382.02,
+     "text": "And socially, sir, just tell me a bit more about your situation at home. Who lives at home with you?"
+    },
+    {
+     "id": "S90",
+     "speaker": "patient",
+     "start": 383.78,
+     "end": 387.26,
+     "text": "i live on my own and i got two cats"
+    },
+    {
+     "id": "S91",
+     "speaker": "doctor",
+     "start": 387.64,
+     "end": 389.82,
+     "text": "You've got two cats. Okay, great. Do you have names?"
+    },
+    {
+     "id": "S92",
+     "speaker": "patient",
+     "start": 391.41,
+     "end": 400.15,
+     "text": "they're my family uh they're they're called um they're called holly and tim uh"
+    },
+    {
+     "id": "S93",
+     "speaker": "doctor",
+     "start": 399.73,
+     "end": 400.09,
+     "text": "Okay."
+    },
+    {
+     "id": "S94",
+     "speaker": "doctor",
+     "start": 401.75,
+     "end": 408.35,
+     "text": "So it's just you and your cats and in terms of day -to -day are you working at the moment okay"
+    },
+    {
+     "id": "S95",
+     "speaker": "patient",
+     "start": 409.53,
+     "end": 415.43,
+     "text": "i work part -time as a uh lorry driver it's"
+    },
+    {
+     "id": "S96",
+     "speaker": "doctor",
+     "start": 415.87,
+     "end": 419.55,
+     "text": "and how is that quite stressful long hours mmm"
+    },
+    {
+     "id": "S97",
+     "speaker": "patient",
+     "start": 421.0,
+     "end": 433.66,
+     "text": "okay um i uh yeah like when i'm working it's pretty exhausting um I guess I'm a bit worried that if I get sick, I won't, if I get more sick, then I won't be able to work properly."
+    },
+    {
+     "id": "S98",
+     "speaker": "doctor",
+     "start": 427.65,
+     "end": 428.67,
+     "text": "yeah"
+    },
+    {
+     "id": "S99",
+     "speaker": "doctor",
+     "start": 434.52,
+     "end": 451.12,
+     "text": "there's certainly a consideration isn't there so let's let's try and get better soon so it doesn't have any impact on your on your job and do you find yourself doing a lot of antisocial hours that you saw you do you know night driving weekend driving was it okay"
+    },
+    {
+     "id": "S100",
+     "speaker": "patient",
+     "start": 449.8,
+     "end": 454.6,
+     "text": "Oh, no, I only take shifts during the day. I don't like working at night."
+    },
+    {
+     "id": "S101",
+     "speaker": "doctor",
+     "start": 453.56,
+     "end": 453.72,
+     "text": "Okay."
+    },
+    {
+     "id": "S102",
+     "speaker": "doctor",
+     "start": 454.72,
+     "end": 461.3,
+     "text": "Okay. All right. And what about smoking and alcohol, though? Because they can sometimes be very important when it comes to heart problems. Do you smoke at all?"
+    },
+    {
+     "id": "S103",
+     "speaker": "patient",
+     "start": 463.04,
+     "end": 463.72,
+     "text": "Not anymore."
+    },
+    {
+     "id": "S104",
+     "speaker": "doctor",
+     "start": 464.3,
+     "end": 465.56,
+     "text": "So you used to smoke."
+    },
+    {
+     "id": "S105",
+     "speaker": "patient",
+     "start": 467.24,
+     "end": 468.34,
+     "text": "Yeah. Oh,"
+    },
+    {
+     "id": "S106",
+     "speaker": "doctor",
+     "start": 467.93,
+     "end": 469.69,
+     "text": "How many did you smoke a day on average?"
+    },
+    {
+     "id": "S107",
+     "speaker": "patient",
+     "start": 472.94,
+     "end": 476.56,
+     "text": "it was about a pack a day. Back in the day."
+    },
+    {
+     "id": "S108",
+     "speaker": "doctor",
+     "start": 477.53,
+     "end": 479.61,
+     "text": "And how many years was that for?"
+    },
+    {
+     "id": "S109",
+     "speaker": "patient",
+     "start": 481.55,
+     "end": 484.67,
+     "text": "Oh, that was a good 25 years."
+    },
+    {
+     "id": "S110",
+     "speaker": "doctor",
+     "start": 485.06,
+     "end": 489.16,
+     "text": "Okay. Well done for stopping. It must have been very difficult for you, but well done for stopping."
+    },
+    {
+     "id": "S111",
+     "speaker": "doctor",
+     "start": 490.24,
+     "end": 491.54,
+     "text": "And what about alcohol?"
+    },
+    {
+     "id": "S112",
+     "speaker": "patient",
+     "start": 493.59,
+     "end": 494.67,
+     "text": "I don't drink alcohol."
+    },
+    {
+     "id": "S113",
+     "speaker": "doctor",
+     "start": 495.48,
+     "end": 498.12,
+     "text": "Do you do much in the way of exercise, sir? okay"
+    },
+    {
+     "id": "S114",
+     "speaker": "patient",
+     "start": 499.74,
+     "end": 502.66,
+     "text": "I try and walk to the shops at least once a day."
+    },
+    {
+     "id": "S115",
+     "speaker": "doctor",
+     "start": 503.34,
+     "end": 506.04,
+     "text": "okay right"
+    },
+    {
+     "id": "S116",
+     "speaker": "patient",
+     "start": 505.62,
+     "end": 512.08,
+     "text": "but that's about it yeah I don't I don't get running like I used to when I was young what's"
+    },
+    {
+     "id": "S117",
+     "speaker": "doctor",
+     "start": 511.77,
+     "end": 531.45,
+     "text": "okay and certainly now your symptoms you said you're feeling more breathless even walking to the shop she said um right so um based on your based on your history and having listened to your story i wonder whether you've had a flare -up of your heart failure sir um which can sometimes happen um um"
+    },
+    {
+     "id": "S118",
+     "speaker": "doctor",
+     "start": 531.45,
+     "end": 546.95,
+     "text": "and you know it's so it seems like your heart's not pumping as well as it should be um and obviously having diagnosed with heart failure there's obviously um it's the first thing that comes to my mind um now there's a couple of options to move forward um"
+    },
+    {
+     "id": "S119",
+     "speaker": "patient",
+     "start": 533.77,
+     "end": 534.17,
+     "text": "going on"
+    },
+    {
+     "id": "S120",
+     "speaker": "doctor",
+     "start": 548.01,
+     "end": 561.41,
+     "text": "given that you're otherwise well at the moment and having examined you your chest and your saturations and blood pressure all okay i'm quite happy to increase your dose of frusamide maybe rather than one tablet day we can give you two tablets today for the first few days"
+    },
+    {
+     "id": "S121",
+     "speaker": "doctor",
+     "start": 562.43,
+     "end": 564.85,
+     "text": "and see how you're getting on."
+    },
+    {
+     "id": "S122",
+     "speaker": "patient",
+     "start": 565.72,
+     "end": 569.0,
+     "text": "okay if you think that would be best okay"
+    },
+    {
+     "id": "S123",
+     "speaker": "doctor",
+     "start": 568.13,
+     "end": 579.65,
+     "text": "I think it's definitely worth treating your symptoms but what we should also think about is maybe doing a couple of other tests like a blood test and maybe an echocardiogram of your heart to see how well your heart's pumping."
+    },
+    {
+     "id": "S124",
+     "speaker": "patient",
+     "start": 581.68,
+     "end": 584.52,
+     "text": "what does that always"
+    },
+    {
+     "id": "S125",
+     "speaker": "doctor",
+     "start": 582.26,
+     "end": 594.46,
+     "text": "Is that something you've had before? Yeah so an echo scan, it's a jelly scan of your heart, you may have had this done before when you're diagnosed nose and it's just to get a good sorry okay"
+    },
+    {
+     "id": "S126",
+     "speaker": "patient",
+     "start": 591.24,
+     "end": 591.94,
+     "text": "yeah"
+    },
+    {
+     "id": "S127",
+     "speaker": "patient",
+     "start": 594.24,
+     "end": 596.02,
+     "text": "I remember now"
+    },
+    {
+     "id": "S128",
+     "speaker": "doctor",
+     "start": 596.32,
+     "end": 615.54,
+     "text": "fine that's something i can organize for you today and they may take a week or two weeks for that to be organized but i think certainly in the meantime let's um let's let's get a blood test done we can check your um you know your full blood can look for signs of anemia we can have a check your kidney function um and we can definitely increase increase your um"
+    },
+    {
+     "id": "S129",
+     "speaker": "patient",
+     "start": 597.02,
+     "end": 597.46,
+     "text": "but"
+    },
+    {
+     "id": "S130",
+     "speaker": "doctor",
+     "start": 615.54,
+     "end": 626.34,
+     "text": "your fruismide uh to you know one tablet twice a day but i really like would like you to come back and see me in about a week's time to see how you're getting on does that sound reasonable and"
+    },
+    {
+     "id": "S131",
+     "speaker": "patient",
+     "start": 626.36,
+     "end": 628.96,
+     "text": "I think that sounds like a good plan okay"
+    },
+    {
+     "id": "S132",
+     "speaker": "doctor",
+     "start": 628.8,
+     "end": 634.94,
+     "text": "of course in the meantime if you are getting more unwell so if you're getting more breathless or you're having any other symptoms like chest pain or"
+    },
+    {
+     "id": "S133",
+     "speaker": "doctor",
+     "start": 635.88,
+     "end": 642.82,
+     "text": "palpitations or dizziness then you know send i want you to give me a call sooner than that and we can have a chat on the phone as well okay"
+    },
+    {
+     "id": "S134",
+     "speaker": "patient",
+     "start": 643.36,
+     "end": 644.68,
+     "text": "I'll see how I get"
+    },
+    {
+     "id": "S135",
+     "speaker": "doctor",
+     "start": 645.73,
+     "end": 647.75,
+     "text": "do you have any questions for me great"
+    },
+    {
+     "id": "S136",
+     "speaker": "patient",
+     "start": 648.07,
+     "end": 651.65,
+     "text": "that's all pretty clear thank Thank you very much, Doctor."
+    },
+    {
+     "id": "S137",
+     "speaker": "doctor",
+     "start": 652.2,
+     "end": 656.78,
+     "text": "no i wish you all the best have a good day okay thank you"
+    },
+    {
+     "id": "S138",
+     "speaker": "patient",
+     "start": 654.95,
+     "end": 655.63,
+     "text": "See you soon."
+    }
+   ],
+   "asr_model": "Whisper large-v3",
+   "audio_seconds": 0.0
+  },
+  "note": {
+   "sentences": [
+    {
+     "id": "N1",
+     "section": "subjective",
+     "text": "Patient reports being short of breath lately.",
+     "segment_ids": [
+      "S7",
+      "S9",
+      "S10",
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N2",
+     "section": "subjective",
+     "text": "Shortness of breath has worsened over the last couple of weeks, becoming troublesome in the last few days.",
+     "segment_ids": [
+      "S9",
+      "S10",
+      "S21"
+     ],
+     "link_method": "model",
+     "support": 0.9,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N3",
+     "section": "subjective",
+     "text": "Patient can no longer walk to the shops without catching their breath.",
+     "segment_ids": [
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 0.833,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "breath",
+      "catch",
+      "shop",
+      "walk"
+     ]
+    },
+    {
+     "id": "N4",
+     "section": "subjective",
+     "text": "Patient reports feeling worried about their condition.",
+     "segment_ids": [
+      "S13"
+     ],
+     "link_method": "model",
+     "support": 0.333,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N5",
+     "section": "subjective",
+     "text": "Patient has a history of heart failure.",
+     "segment_ids": [
+      "S50",
+      "S51",
+      "S52"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N6",
+     "section": "subjective",
+     "text": "Patient was first diagnosed with heart failure and started medication.",
+     "segment_ids": [
+      "S18"
+     ],
+     "link_method": "model",
+     "support": 0.333,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N7",
+     "section": "subjective",
+     "text": "Patient reports a dry cough but it is not too troublesome.",
+     "segment_ids": [
+      "S26"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N8",
+     "section": "subjective",
+     "text": "Patient feels a little run down but otherwise normal.",
+     "segment_ids": [
+      "S29"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N9",
+     "section": "subjective",
+     "text": "Patient reports ankle swelling in both ankles over the last few days.",
+     "segment_ids": [
+      "S29",
+      "S34",
+      "S38"
+     ],
+     "link_method": "model",
+     "support": 0.833,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N10",
+     "section": "subjective",
+     "text": "Patient has no chest pain.",
+     "segment_ids": [
+      "S23"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "chest",
+      "pain"
+     ]
+    },
+    {
+     "id": "N11",
+     "section": "subjective",
+     "text": "Patient denies any palpitations, skipped heartbeats, or fevers.",
+     "segment_ids": [
+      "S43",
+      "S45"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "palpit"
+     ]
+    },
+    {
+     "id": "N12",
+     "section": "subjective",
+     "text": "Patient's appetite and drinking are fine.",
+     "segment_ids": [
+      "S47"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "Patient reports passing a lot of urine since starting drugs.",
+     "segment_ids": [
+      "S49",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 0.833,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "Patient had a small heart attack five years ago.",
+     "segment_ids": [
+      "S53",
+      "S54"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N15",
+     "section": "subjective",
+     "text": "Patient's father died of a heart attack in his early 60s.",
+     "segment_ids": [
+      "S78",
+      "S81"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
+     "section": "subjective",
+     "text": "Patient's mother has osteoporosis and is still living.",
+     "segment_ids": [
+      "S84",
+      "S87"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "subjective",
+     "text": "Patient lives alone and has two cats named Holly and Tim.",
+     "segment_ids": [
+      "S90",
+      "S92"
+     ],
+     "link_method": "model",
+     "support": 0.857,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "subjective",
+     "text": "Patient works part-time as a lorry driver.",
+     "segment_ids": [
+      "S95"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N19",
+     "section": "subjective",
+     "text": "Patient used to smoke a pack a day for 25 years but quit.",
+     "segment_ids": [
+      "S103",
+      "S107",
+      "S109"
+     ],
+     "link_method": "model",
+     "support": 0.857,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N20",
+     "section": "subjective",
+     "text": "Patient does not drink alcohol.",
+     "segment_ids": [
+      "S112"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N21",
+     "section": "subjective",
+     "text": "Patient walks to the shops once a day.",
+     "segment_ids": [
+      "S114"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N22",
+     "section": "objective",
+     "text": "Chest and saturation checks were okay.",
+     "segment_ids": [
+      "S120"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N23",
+     "section": "assessment",
+     "text": "Heart failure flare-up.",
+     "segment_ids": [
+      "S117",
+      "S118"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "failur",
+      "flare",
+      "heart"
+     ]
+    },
+    {
+     "id": "N24",
+     "section": "plan",
+     "text": "Increase furosemide dose from one tablet daily to two tablets today for the first few days.",
+     "segment_ids": [
+      "S120"
+     ],
+     "link_method": "model",
+     "support": 0.818,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N25",
+     "section": "plan",
+     "text": "Order blood test to check for anemia and kidney function.",
+     "segment_ids": [
+      "S128"
+     ],
+     "link_method": "model",
+     "support": 0.857,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N26",
+     "section": "plan",
+     "text": "Schedule an echocardiogram to check heart pumping.",
+     "segment_ids": [
+      "S123",
+      "S128"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N27",
+     "section": "plan",
+     "text": "Follow-up appointment in about one week.",
+     "segment_ids": [
+      "S130",
+      "S131"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N28",
+     "section": "plan",
+     "text": "Patient advised to call sooner if symptoms worsen, such as increased breathlessness, chest pain, palpitations, or dizziness.",
+     "segment_ids": [
+      "S132",
+      "S133"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it",
+   "attempts": 1
+  },
+  "check": {
+   "flags": [],
+   "dropped": [],
+   "trace": [],
+   "model": "google/medgemma-2-E4B-it"
+  },
+  "metrics": {
+   "sentences": 28,
+   "unsupported_share": 0.0,
+   "flags": 0,
+   "dropped_uncited_flags": 0
+  }
+ },
+ "reference_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n"
+}

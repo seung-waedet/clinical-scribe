@@ -12,7 +12,7 @@ from services.checker import calculators, guidelines
 from services.checker.calculators import CalculatorError
 from services.checker.fda import get_label, interaction_passages
 from services.checker.passages import Passage
-from services.scribe.text import contains_verbatim, words
+from services.scribe.text import contains_verbatim, numbers, words
 
 MIN_QUOTE_WORDS = 6
 MAX_PASSAGES_PER_CALL = 6
@@ -25,6 +25,7 @@ class Evidence:
     calculations: list[dict] = field(default_factory=list)
     flags: list[Flag] = field(default_factory=list)
     dropped: list[DroppedFlag] = field(default_factory=list)
+    plan: list[str] = field(default_factory=list)  # the note's Plan sentences; flags must quote one
 
     def show(self, passages: list[Passage]) -> list[dict]:
         for p in passages:
@@ -77,6 +78,11 @@ def search_guideline(ev: Evidence, query: str) -> dict:
     return {"passages": ev.show(guidelines.search(query, k=4))}
 
 
+def _num(x: float) -> str:
+    """Canonical digit string, matching services.scribe.text.numbers ('160', '0.5')."""
+    return str(int(x)) if float(x).is_integer() else str(x).rstrip("0").rstrip(".")
+
+
 def report_flag(
     ev: Evidence,
     kind: str,
@@ -95,8 +101,13 @@ def report_flag(
 
     if kind not in ("interaction", "dose", "guideline"):
         return reject("kind must be interaction, dose or guideline")
-    if severity not in ("info", "caution", "warning"):
-        severity = "caution"
+    if severity not in ("caution", "warning"):
+        # Demo review, 24 Dec 2026: "info" flags restated sources that agreed with the plan.
+        return reject("report problems only; if the source supports the plan, do not flag it")
+    if ev.plan and not any(
+        contains_verbatim(p, plan_text) or contains_verbatim(plan_text, p) for p in ev.plan
+    ):
+        return reject("plan_text must be copied from a Plan sentence of the note")
     passage = ev.passages.get(passage_id)
     if passage is None:
         return reject("passage_id was not returned by any tool in this review")
@@ -111,6 +122,11 @@ def report_flag(
             return reject("dose flags need a check_dose result first")
         if calc.get("status") != "exceeds_max":
             return reject("check_dose found the dose within the label maximum; no dose flag")
+        # The dose must be stated, not assumed: on PriMock57 day1_consultation09 the model invented
+        # "160 mg" for "one tablet twice daily" and the calculator duly said it was too high.
+        # Frequency is often words or shorthand ("twice daily", "tds"); the strength is what got made up.
+        if _num(calc["inputs"]["dose_mg"]) not in numbers(plan_text):
+            return reject("the mg dose used in check_dose must be stated in plan_text, not assumed")
     if any(f.citation.source_id == passage_id and f.kind == kind for f in ev.flags):
         return {"accepted": True, "note": "duplicate of an existing flag"}
     ev.flags.append(
@@ -168,7 +184,7 @@ TOOL_SPECS = [
         "returned, and passage_id must be that passage's id. Flags without a valid quote are "
         "rejected.",
         {"kind": {"type": "string", "enum": ["interaction", "dose", "guideline"]},
-         "severity": {"type": "string", "enum": ["info", "caution", "warning"]},
+         "severity": {"type": "string", "enum": ["caution", "warning"]},
          "message": S, "plan_text": S, "passage_id": S, "quote": S},
         ["kind", "severity", "message", "plan_text", "passage_id", "quote"]),
 ]  # fmt: skip
