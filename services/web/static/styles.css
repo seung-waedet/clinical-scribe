@@ -68,7 +68,8 @@ button, select { font: inherit; }
 }
 .brand { font-weight: 600; font-size: var(--step-1); margin-right: auto; }
 .brand small { display: block; font-weight: 400; font-size: var(--step--1); color: var(--ink-2); }
-.controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-width: 0; max-width: 100%; }
+.topbar > * { min-width: 0; }
 
 .btn {
   display: inline-flex;
@@ -222,7 +223,9 @@ td.num, th.num { text-align: right; }
 /* Narrow screens: keep the columns that answer the question, drop the counts. */
 @media (max-width: 600px) {
   #asr th:nth-child(n+5), #asr td:nth-child(n+5),
+  #notes th:nth-child(3), #notes td:nth-child(3),
   #notes th:nth-child(4), #notes td:nth-child(4) { display: none; }
+  #demo-select { flex: 1 1 100%; width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

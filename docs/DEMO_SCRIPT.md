@@ -32,8 +32,10 @@ a public mock consultation with actors.
 3. Point at an amber line and read the reason under it: "Amber means check this: it only partly
    matches, a number is missing, or the transcript may say the opposite. Red would mean no source at
    all. There are none in this note."
-4. Scroll to **Plan review**. Nothing is flagged. Say: "No flag is not a clean bill of health. It
-   only means nothing it could look up raised a problem it could quote. It lists what it checked."
+4. Scroll to **Plan review**. Read the flag: the WHO antibiotic book recommends nitrofurantoin for
+   5 days, and the plan says 3. Say: "It quotes the WHO book word for word, with the page. UK
+   guidance (NICE) says 3 days for women, so this is a prompt to think, not an order. It also lists
+   which drug labels it read, because no flag is not a clean bill of health."
 
 **0:45 – 1:05. The saved warfarin case.**
 Pick *Knee pain, takes warfarin* from the case list. It is a made-up consultation voiced by the Mac's

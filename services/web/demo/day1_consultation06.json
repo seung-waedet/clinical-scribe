@@ -1223,13 +1223,11 @@
      "section": "subjective",
      "text": "Patient reports the small heart attack was more than angina.",
      "segment_ids": [
-      "S56",
-      "S57",
-      "S58"
+      "S59"
      ],
-     "link_method": "matcher",
-     "support": 1.0,
-     "status": "supported",
+     "link_method": "model",
+     "support": 0.4,
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1402,9 +1400,11 @@
      ],
      "link_method": "model",
      "support": 0.75,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": [],
+     "negation_conflicts": [
+      "smoke"
+     ],
      "draft_segment_ids": [
       "S103",
       "S112"

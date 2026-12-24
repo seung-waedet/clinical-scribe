@@ -275,7 +275,9 @@ def contains_verbatim(haystack: str, needle: str) -> bool:
 # ("no fever or chills"), and stops at any other function word or punctuation. Stopping early only
 # turns a line amber (check this); running on too far could turn a wrong line green, so scope is tight.
 NEGATORS = frozenset({"no", "not", "nil", "denies", "denied", "deny", "without", "never", "negative",
-                      "none", "nor", "t", "nothing", "absent"})  # fmt: skip
+                      "none", "nor", "t", "nothing", "absent",
+                      # ConText's historical triggers: "quit smoking" does not back "smokes"
+                      "quit", "stopped", "former", "formerly", "ex"})  # fmt: skip
 _CONJUNCTIONS = frozenset({"or", "and", "nor"})
 MAX_NEGATED_WORDS = 6  # NegEx caps its scope at a few words; a symptom list rarely runs longer
 UTTERANCE_SEP = "\n"  # joins transcript segments; an utterance boundary is a clause boundary

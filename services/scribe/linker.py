@@ -111,7 +111,10 @@ def link(drafts: list[DraftSentence], transcript: Transcript, model: str) -> Not
             cited_text = UTTERANCE_SEP.join(known[sid].text for sid in cited)
             sup = score(d.text, _window(transcript, cited), d.quote, quote_source=cited_text)
             method = "model"
-            if sup.status != SupportStatus.SUPPORTED:
+            # The model's quote, found word for word in the span it cited, is the best pointer we
+            # have; the bag-of-words matcher must not move the link to, say, the doctor's question.
+            quote_found = bool(d.quote) and contains_verbatim(cited_text, d.quote)
+            if sup.status != SupportStatus.SUPPORTED and not quote_found:
                 alt_ids, alt = _best_window(transcript, d.text)
                 if alt.status == SupportStatus.SUPPORTED:
                     cited, sup, method = alt_ids, alt, "matcher"

@@ -81,7 +81,7 @@ def _coverage(evs: list[Evidence]) -> dict[str, list[str]]:
 
 
 def _check_once(note: Note, client: ChatClient, seed: int) -> tuple[CheckResult, Evidence]:
-    ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)])
+    ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)], note_text=note.as_text())
     trace: list[ToolCallRecord] = []
     messages: list[dict] = [
         {"role": "system", "content": SYSTEM_PROMPT},

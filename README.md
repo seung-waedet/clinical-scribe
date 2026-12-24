@@ -141,6 +141,12 @@ guideline and accent data.
 - **The checker knows only what its sources say.** 51 frozen FDA labels (US labelling, so
   some UK doses differ), and only the primary-care antibiotic chapters of the WHO book. A
   drug outside the snapshot is fetched live from openFDA. No flag does not mean no problem.
+- **WHO, not NICE.** Guideline flags come from the WHO AWaRe book. UK practice differs in places
+  (NICE NG109: nitrofurantoin for 3 days in non-pregnant women; WHO says 5), so a guideline flag
+  is a prompt to check local guidance, not a correction.
+- **Speaker roles are not used yet.** A note line can be backed by the doctor's question rather
+  than the patient's answer when the transcript has no question marks. Such lines are usually
+  marked *check this*, but not always.
 - **US labels.** The FDA paracetamol (acetaminophen) label is an over-the-counter label with a
   lower daily cap than UK practice, so paracetamol has no dose limit on file on purpose.
 - **Recorded audio has one channel.** Speakers are not separated for uploads. The saved

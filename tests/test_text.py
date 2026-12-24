@@ -94,3 +94,10 @@ def test_polarity_survives_sentences_that_are_only_split_words():
     from services.scribe.text import polarity
 
     assert polarity("but\nhowever.\nno fever", skip_questions=True) == {"fever": {True}}
+
+
+def test_historical_words_count_against_a_present_claim():
+    from services.scribe.text import negation_conflicts
+
+    assert negation_conflicts("The patient smokes.", "I quit smoking ten years ago") == ["smoke"]
+    assert negation_conflicts("Takes warfarin 5 mg daily.", "I stopped warfarin last year") == ["warfarin"]

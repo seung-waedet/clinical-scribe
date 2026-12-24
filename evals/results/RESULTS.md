@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-24 13:22 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 13:35 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -30,8 +30,8 @@ Generated 2026-12-24 13:22 UTC. Regenerate with `uv run python -m evals.report`.
 
 | Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
 |---|---|---|---|---|---|---|---|---|
-| aci | 39/40 | 2 | 0.516 | 0.226 | 0.482 | 1.0% (13/1277) | 183 | 36.4 |
-| primock57 | 57/57 | 3 | 0.306 | 0.069 | 0.290 | 0.5% (8/1684) | 365 | 56.0 |
+| aci | 39/40 | 2 | 0.516 | 0.226 | 0.482 | 1.0% (13/1277) | 199 | 36.4 |
+| primock57 | 57/57 | 3 | 0.306 | 0.069 | 0.290 | 0.5% (8/1684) | 392 | 56.0 |
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 

@@ -26,7 +26,7 @@
     <p id="asr-note"></p>
 
     <h2>2. Does the note say only what was said?</h2>
-    <p>Each note line must link to the transcript lines it came from. Code checks the link: the quoted words must really be there, most of the line's words must appear, every number must match, and a symptom the patient denied cannot be written as present. Lines that fail are shown in red, never hidden. ROUGE measures word overlap with the doctor-written reference note (higher means closer; reference notes differ in style, so this is a rough guide).</p>
+    <p>Each note line must link to the transcript lines it came from. Code checks the link: the quoted words must really be there, most of the line's words must appear, every number must match, and a line that contradicts a clear yes or no in the transcript is marked for checking. Lines that fail are shown in red, never hidden. ROUGE measures word overlap with the doctor-written reference note (higher means closer; reference notes differ in style, so this is a rough guide).</p>
     <div class="table-wrap"><table id="notes"><thead><tr><th>Consultations</th><th class="num">Notes</th><th class="num">ROUGE-1</th><th class="num">ROUGE-L</th><th class="num">Lines with no source</th><th class="num">Lines to check</th></tr></thead><tbody></tbody></table></div>
     <p id="detector"></p>
 
@@ -86,7 +86,7 @@
         const range = ([a, b]) => (a === b ? "same on every seed" : `${pct(a)} to ${pct(b)} by seed`);
         [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised}; ${range(c.precision_range)})`],
          ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues}; ${range(c.recall_range)})`],
-         ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans}`],
+         ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans} runs (${c.clean_plans / c.n_seeds} plans, ${c.n_seeds} runs each)`],
          ...Object.entries(c.per_kind).map(([k, v]) => [`Found: ${k}`, `${v.found} of ${v.expected}`]),
          ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`]]
           .forEach(([a, b]) => ck.append(row([[a], [b, 1]])));

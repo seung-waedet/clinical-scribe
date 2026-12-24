@@ -270,3 +270,10 @@ def test_result_says_which_drugs_were_and_were_not_checked(monkeypatch):
     assert result.flags == []
     assert result.checked_drugs == ["albuterol", "beclomethasone"]
     assert result.unknown_drugs == ["steroids"]
+
+
+def test_coverage_ignores_names_the_note_never_mentions(monkeypatch):
+    _offline_labels(monkeypatch)
+    ev = Evidence(note_text="Plan: examine the patient. Drinks alcohol socially.")
+    lookup_interactions(ev, "alcohol", "unknown")
+    assert "unknown" not in ev.unknown

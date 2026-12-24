@@ -92,3 +92,11 @@ def test_relink_result_keeps_the_check_and_updates_metrics(uti_transcript):
     saved = _result(uti_transcript, note, CheckResult(flags=[], model="m", checked_drugs=["nitrofurantoin"]))
     again = relink_result(saved)
     assert again == saved
+
+
+def test_a_verified_model_quote_keeps_its_link(uti_transcript):
+    """The matcher may not move a link whose quote the model found word for word in its span."""
+    note = link([DraftSentence(Section.PLAN, "Antibiotic course prescribed for the infection.", ("S10",),
+                               "nitrofurantoin 100 mg twice a day")], uti_transcript, "m")  # fmt: skip
+    assert note.sentences[0].segment_ids[0] == "S10"
+    assert note.sentences[0].link_method == "model"
