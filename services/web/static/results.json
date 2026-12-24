@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 12:16 UTC",
+ "generated": "2026-12-24 12:32 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -270,15 +270,15 @@
   "other_transcript_unsupported": 0.5799
  },
  "checker": {
-  "flags_raised": 82,
-  "flags_correct": 79,
+  "flags_raised": 63,
+  "flags_correct": 60,
   "expected_issues": 60,
-  "issues_found": 60,
+  "issues_found": 58,
   "clean_plans": 30,
   "clean_plans_without_flags": 30,
-  "dropped_uncited": 16,
-  "precision": 0.963,
-  "recall": 1.0,
+  "dropped_uncited": 17,
+  "precision": 0.952,
+  "recall": 0.967,
   "per_kind": {
    "interaction": {
     "expected": 33,
@@ -290,17 +290,17 @@
    },
    "guideline": {
     "expected": 9,
-    "found": 9
+    "found": 7
    }
   },
   "n_cases": 30,
   "n_seeds": 3,
   "precision_range": [
-   0.929,
+   0.905,
    1.0
   ],
   "recall_range": [
-   1.0,
+   0.95,
    1.0
   ],
   "rows": [
@@ -326,11 +326,11 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 1
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-04",
-    "flags": 1,
+    "flags": 2,
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
@@ -342,7 +342,7 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 1
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-06",
@@ -350,7 +350,7 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 1
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-07",
@@ -362,24 +362,24 @@
    },
    {
     "id": "ddi-08",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 3
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-09",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
    },
    {
     "id": "ddi-10",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -394,8 +394,8 @@
    },
    {
     "id": "dose-01",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -526,7 +526,7 @@
     "correct_flags": 0,
     "expected": 0,
     "found": 0,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "clean-09",
@@ -534,7 +534,7 @@
     "correct_flags": 0,
     "expected": 0,
     "found": 0,
-    "dropped_uncited": 1
+    "dropped_uncited": 0
    },
    {
     "id": "clean-10",
@@ -542,7 +542,7 @@
     "correct_flags": 0,
     "expected": 0,
     "found": 0,
-    "dropped_uncited": 2
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-01",
@@ -554,14 +554,6 @@
    },
    {
     "id": "ddi-02",
-    "flags": 3,
-    "correct_flags": 2,
-    "expected": 1,
-    "found": 1,
-    "dropped_uncited": 1
-   },
-   {
-    "id": "ddi-03",
     "flags": 1,
     "correct_flags": 1,
     "expected": 1,
@@ -569,9 +561,17 @@
     "dropped_uncited": 0
    },
    {
+    "id": "ddi-03",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 1
+   },
+   {
     "id": "ddi-04",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 1
@@ -582,15 +582,15 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "ddi-06",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 1
+    "dropped_uncited": 4
    },
    {
     "id": "ddi-07",
@@ -606,7 +606,7 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 2
+    "dropped_uncited": 1
    },
    {
     "id": "ddi-09",
@@ -618,8 +618,8 @@
    },
    {
     "id": "ddi-10",
-    "flags": 3,
-    "correct_flags": 3,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -634,8 +634,8 @@
    },
    {
     "id": "dose-01",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -666,8 +666,8 @@
    },
    {
     "id": "dose-05",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -682,10 +682,10 @@
    },
    {
     "id": "gl-01",
-    "flags": 1,
-    "correct_flags": 1,
+    "flags": 0,
+    "correct_flags": 0,
     "expected": 1,
-    "found": 1,
+    "found": 0,
     "dropped_uncited": 0
    },
    {
@@ -694,7 +694,7 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "gl-03",
@@ -718,7 +718,7 @@
     "correct_flags": 0,
     "expected": 0,
     "found": 0,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "clean-03",
@@ -794,11 +794,11 @@
    },
    {
     "id": "ddi-02",
-    "flags": 3,
-    "correct_flags": 2,
+    "flags": 2,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "ddi-03",
@@ -810,8 +810,8 @@
    },
    {
     "id": "ddi-04",
-    "flags": 3,
-    "correct_flags": 2,
+    "flags": 2,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 1
@@ -822,7 +822,7 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "ddi-06",
@@ -842,11 +842,11 @@
    },
    {
     "id": "ddi-08",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "ddi-09",
@@ -858,8 +858,8 @@
    },
    {
     "id": "ddi-10",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -870,12 +870,12 @@
     "correct_flags": 1,
     "expected": 1,
     "found": 1,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "dose-01",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -914,18 +914,18 @@
    },
    {
     "id": "dose-06",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
    },
    {
     "id": "gl-01",
-    "flags": 1,
-    "correct_flags": 1,
+    "flags": 0,
+    "correct_flags": 0,
     "expected": 1,
-    "found": 1,
+    "found": 0,
     "dropped_uncited": 0
    },
    {

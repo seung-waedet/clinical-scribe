@@ -87,13 +87,15 @@ def prepare_demo_audio(case_id: str, sources: list[str]) -> str:
     import subprocess
     from pathlib import Path
 
+    data.reload()  # a warm container keeps its old view of the volume; the builder may have just uploaded a source
     out = Path("/data/demo_audio") / f"{case_id}.mp3"
     out.parent.mkdir(parents=True, exist_ok=True)
     inputs = [arg for src in sources for arg in ("-i", f"/data/{src}")]
     mix = ["-filter_complex", f"amix=inputs={len(sources)}:normalize=0"] if len(sources) > 1 else []
-    subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", *inputs, *mix, "-ac", "1", "-b:a", "64k", str(out)], check=True
-    )
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, *mix, "-ac", "1", "-b:a", "64k", str(out)]
+    run = subprocess.run(cmd, capture_output=True, text=True)
+    if run.returncode:
+        raise RuntimeError(f"ffmpeg failed for {case_id}: {run.stderr.strip()}")
     data.commit()
     return str(out)
 

@@ -858,13 +858,13 @@
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient denies any discharge from the lower genital area.",
+     "text": "The patient denies vaginal discharge.",
      "segment_ids": [
       "S39"
      ],
      "link_method": "model",
-     "support": 0.25,
-     "status": "weak",
+     "support": 0.5,
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
@@ -910,60 +910,56 @@
     {
      "id": "N17",
      "section": "subjective",
-     "text": "The patient denies any other medical problems.",
+     "text": "The patient reports a history of IBS.",
      "segment_ids": [
-      "S47",
+      "S56",
+      "S57",
       "S58"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "other"
-     ]
-    },
-    {
-     "id": "N18",
-     "section": "subjective",
-     "text": "The patient has a history of IBS.",
-     "segment_ids": [
-      "S58"
-     ],
-     "link_method": "model",
+     "link_method": "matcher",
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N19",
+     "id": "N18",
      "section": "subjective",
-     "text": "The patient recently tried over-the-counter bicarbonate without relief.",
+     "text": "The patient has an allergy to clindamycin.",
      "segment_ids": [
-      "S60"
+      "S62"
      ],
      "link_method": "model",
-     "support": 0.5,
+     "support": 1.0,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "bicarbon",
-      "counter",
-      "tri"
+      "allergi",
+      "clindamycin"
      ]
+    },
+    {
+     "id": "N19",
+     "section": "subjective",
+     "text": "The patient experiences swelling when taking clindamycin.",
+     "segment_ids": [
+      "S64"
+     ],
+     "link_method": "model",
+     "support": 0.75,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
     },
     {
      "id": "N20",
      "section": "subjective",
-     "text": "The patient has an allergy to clindamycin causing swelling.",
+     "text": "The patient lives in a flat near college with friends.",
      "segment_ids": [
-      "S63",
-      "S64",
-      "S65"
+      "S69"
      ],
-     "link_method": "matcher",
-     "support": 0.75,
+     "link_method": "model",
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -971,20 +967,7 @@
     {
      "id": "N21",
      "section": "subjective",
-     "text": "The patient does not have a family history of kidney, bladder, bowel, or gut issues.",
-     "segment_ids": [
-      "S67"
-     ],
-     "link_method": "model",
-     "support": 0.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N22",
-     "section": "subjective",
-     "text": "The patient is a student studying biology.",
+     "text": "The patient is a biology student.",
      "segment_ids": [
       "S72",
       "S74"
@@ -996,7 +979,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N23",
+     "id": "N22",
      "section": "subjective",
      "text": "The patient does not smoke.",
      "segment_ids": [
@@ -1009,7 +992,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N24",
+     "id": "N23",
      "section": "subjective",
      "text": "The patient drinks alcohol socially.",
      "segment_ids": [
@@ -1022,14 +1005,34 @@
      "negation_conflicts": []
     },
     {
-     "id": "N25",
-     "section": "assessment",
-     "text": "The patient likely has a simple urinary tract infection or bladder infection.",
+     "id": "N24",
+     "section": "subjective",
+     "text": "The patient tried over-the-counter bicarbonate for the pain.",
      "segment_ids": [
-      "S83"
+      "S60"
      ],
      "link_method": "model",
-     "support": 0.833,
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "bicarbon",
+      "counter",
+      "pain",
+      "tri"
+     ]
+    },
+    {
+     "id": "N25",
+     "section": "assessment",
+     "text": "The patient has symptoms suggestive of a simple urinary tract infection (UTI).",
+     "segment_ids": [
+      "S83",
+      "S84",
+      "S85"
+     ],
+     "link_method": "matcher",
+     "support": 0.857,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1037,18 +1040,31 @@
     {
      "id": "N26",
      "section": "plan",
-     "text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+     "text": "A course of antibiotics (nitrofurantoin or trimethoprim) is prescribed.",
      "segment_ids": [
       "S84"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 0.6,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
      "id": "N27",
+     "section": "plan",
+     "text": "The antibiotic course is for three days, one tablet twice daily.",
+     "segment_ids": [
+      "S84"
+     ],
+     "link_method": "model",
+     "support": 0.875,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N28",
      "section": "plan",
      "text": "The patient is advised to drink plenty of fluids.",
      "segment_ids": [
@@ -1061,9 +1077,9 @@
      "negation_conflicts": []
     },
     {
-     "id": "N28",
+     "id": "N29",
      "section": "plan",
-     "text": "The patient may try cranberry juice to help flush out the infection.",
+     "text": "The patient can try cranberry juice.",
      "segment_ids": [
       "S85"
      ],
@@ -1074,28 +1090,28 @@
      "negation_conflicts": []
     },
     {
-     "id": "N29",
+     "id": "N30",
      "section": "plan",
-     "text": "The patient should call or return if symptoms do not improve by the end of the week.",
+     "text": "The patient should call the office or return if symptoms do not improve by the end of the week.",
      "segment_ids": [
       "S86",
       "S87"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 0.571,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N30",
+     "id": "N31",
      "section": "plan",
-     "text": "The patient should call if they develop high temperatures or back pain.",
+     "text": "The patient should monitor for high temperatures or back pain.",
      "segment_ids": [
       "S88"
      ],
      "link_method": "model",
-     "support": 0.833,
+     "support": 0.8,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -1105,12 +1121,12 @@
      ]
     },
     {
-     "id": "N31",
+     "id": "N32",
      "section": "plan",
-     "text": "The patient should avoid sexual activity for the next week.",
+     "text": "The patient should avoid sexual intercourse for the next week.",
      "segment_ids": [
-      "S89",
-      "S91"
+      "S91",
+      "S92"
      ],
      "link_method": "model",
      "support": 0.6,
@@ -1119,9 +1135,9 @@
      "negation_conflicts": []
     },
     {
-     "id": "N32",
+     "id": "N33",
      "section": "plan",
-     "text": "The patient should continue using barrier contraception.",
+     "text": "The patient is advised to continue using barrier contraception.",
      "segment_ids": [
       "S92"
      ],
@@ -1140,6 +1156,14 @@
    "dropped": [],
    "trace": [
     {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "nitrofurantoin",
+      "drug_b": "trimethoprim"
+     },
+     "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"trimethoprim\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+    },
+    {
      "name": "search_guideline",
      "arguments": {
       "query": "simple urinary tract infection nitrofurantoin trimethoprim duration"
@@ -1150,7 +1174,7 @@
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
-   "sentences": 32,
+   "sentences": 33,
    "unsupported_share": 0.0,
    "flags": 0,
    "dropped_uncited_flags": 0

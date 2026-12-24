@@ -3,8 +3,8 @@
   "flags": [
    {
     "kind": "interaction",
-    "severity": "caution",
-    "message": "The patient is taking warfarin and the plan is to start ibuprofen. There is a known interaction between warfarin and ibuprofen that increases the risk of serious GI bleeding due to synergistic effects. The physician should be cautious when administering ibuprofen to patients on anticoagulants.",
+    "severity": "warning",
+    "message": "Ibuprofen increases the risk of serious GI bleeding when taken with warfarin. The effects of warfarin and ibuprofen on GI bleeding are synergistic.",
     "plan_text": "Start ibuprofen 400 mg three times a day for knee pain.",
     "citation": {
      "source_id": "fda:0387bfaa:drug_interactions:8",
@@ -38,7 +38,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "knee pain ibuprofen"
+     "query": "ibuprofen knee pain"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
    },
@@ -46,13 +46,37 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking warfarin and the plan is to start ibuprofen. There is a known interaction between warfarin and ibuprofen that increases the risk of serious GI bleeding due to synergistic effects. The physician should be cautious when administering ibuprofen to patients on anticoagulants.",
+     "message": "Ibuprofen increases the risk of serious GI bleeding when taken with warfarin. The effects of warfarin and ibuprofen on GI bleeding are synergistic.",
      "passage_id": "fda:0387bfaa:drug_interactions:8",
      "plan_text": "Start ibuprofen 400 mg three times a day for knee pain.",
      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
-     "severity": "caution"
+     "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "interaction",
+     "message": "Ibuprofen increases the risk of serious GI bleeding when taken with warfarin. The effects of warfarin and ibuprofen on GI bleeding are synergistic.",
+     "passage_id": "fda:0387bfaa:drug_interactions:8",
+     "plan_text": "Start ibuprofen 400 mg three times a day for knee pain.",
+     "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "interaction",
+     "message": "Ibuprofen increases the risk of serious GI bleeding when taken with warfarin. The effects of warfarin and ibuprofen on GI bleeding are synergistic.",
+     "passage_id": "fda:0387bfaa:drug_interactions:8",
+     "plan_text": "Start ibuprofen 400 mg three times a day for knee pain.",
+     "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "lookup_interactions",
@@ -72,14 +96,21 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
    },
    {
+    "name": "search_guideline",
+    "arguments": {
+     "query": "NSAID use with warfarin"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p106:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 106\", \"section\": \"8. Oral and dental infections\", \"text\": \"125 mg/5 mL Suppository: 100 mg Tablet: 100 mg to 500 mg Adults: 500 mg–1 g given e..."
+   },
+   {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Ibuprofen may increase the risk of serious gastrointestinal bleeding when taken with warfarin. The effects of warfarin and NSAIDs on GI bleeding are synergistic.",
+     "message": "The patient is taking warfarin and is being prescribed ibuprofen. There is a high risk of serious gastrointestinal bleeding when these two drugs are used together.",
      "passage_id": "fda:0387bfaa:drug_interactions:8",
      "plan_text": "Start ibuprofen 400 mg three times a day for knee pain.",
      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
-     "severity": "warning"
+     "severity": "caution"
     },
     "result_summary": "{\"accepted\": true}"
    }
@@ -91,14 +122,14 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The plan to start clarithromycin interacts with the patient's current simvastatin use. Clarithromycin is a strong CYP3A4 inhibitor and increases the concentration of simvastatin, significantly increasing the risk of myopathy and rhabdomyolysis.",
+    "message": "Clarithromycin is a strong CYP3A4 inhibitor and is contraindicated with simvastatin due to the risk of myopathy and rhabdomyolysis.",
     "plan_text": "Clarithromycin 500 mg twice daily for 7 days for chest infection.",
     "citation": {
      "source_id": "fda:1d328f5d:contraindications:3",
      "source_title": "FDA label: Clarithromycin (clarithromycin)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
-     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warning ...]."
+     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warning ..."
     },
     "calculation": null
    }
@@ -108,8 +139,8 @@
    {
     "name": "lookup_interactions",
     "arguments": {
-     "drug_a": "simvastatin",
-     "drug_b": "clarithromycin"
+     "drug_a": "Simvastatin",
+     "drug_b": "Clarithromycin"
     },
     "result_summary": "{\"drug_a\": \"simvastatin\", \"drug_b\": \"clarithromycin\", \"passages\": [{\"passage_id\": \"fda:0376351b:contraindications:0\", \"source\": \"FDA label: Simvastatin (simvastatin)\", \"section\": \"contraindications\", \"text\": \"4 CONTRAINDICATIONS Simvastatin tablets are contraindicated in the following conditions: Co..."
    },
@@ -117,7 +148,7 @@
     "name": "check_dose",
     "arguments": {
      "dose_mg": 500,
-     "drug": "clarithromycin",
+     "drug": "Clarithromycin",
      "times_per_day": 2
     },
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"clarithromycin\", \"inputs\": {\"dose_mg\": 500.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 1000.0, \"formula\": \"dose_mg x times_per_day\", \"status\": \"no_reference\", \"note\": \"No label maximum on file for this drug; cannot judge.\"}"
@@ -133,10 +164,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The plan to start clarithromycin interacts with the patient's current simvastatin use. Clarithromycin is a strong CYP3A4 inhibitor and increases the concentration of simvastatin, significantly increasing the risk of myopathy and rhabdomyolysis.",
+     "message": "Clarithromycin is a strong CYP3A4 inhibitor and is contraindicated with simvastatin due to the risk of myopathy and rhabdomyolysis.",
      "passage_id": "fda:1d328f5d:contraindications:3",
      "plan_text": "Clarithromycin 500 mg twice daily for 7 days for chest infection.",
-     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warning ...].",
+     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warning ...",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -161,7 +192,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "chest infection clarithromycin"
+     "query": "chest infection clarithromycin guidelines"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p73:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73\", \"section\": \"6. Pharyngitis\", \"text\": \"Options to consider are given in Table 6.5. Second choice options reported in Table 6.5 should only be considered i..."
    },
@@ -169,10 +200,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The combination of clarithromycin and simvastatin is contraindicated. Clarithromycin is a strong CYP3A4 inhibitor, which increases the concentration of simvastatin, leading to a high risk of myopathy and rhabdomyolysis.",
+     "message": "Clarithromycin is contraindicated with simvastatin due to the increased risk of myopathy and rhabdomyolysis.",
      "passage_id": "fda:1d328f5d:contraindications:3",
      "plan_text": "Clarithromycin 500 mg twice daily for 7 days for chest infection.",
-     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warning ...].",
+     "quote": "Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -185,31 +216,19 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "Sildenafil is contraindicated with isosorbide mononitrate because both are vasodilators and their concurrent use can lead to severe hypotension.",
+    "message": "The plan to prescribe sildenafil is contraindicated in a patient taking isosorbide mononitrate because this combination can lead to severe hypotension.",
     "plan_text": "Prescribe sildenafil 50 mg as needed for erectile dysfunction.",
     "citation": {
-     "source_id": "fda:1bc081f2:drug_interactions:1",
+     "source_id": "fda:1bc081f2:contraindications:0",
      "source_title": "FDA label: Sildenafil (sildenafil)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bc081f2-399d-43fa-9e0f-9f8df0118e99",
-     "quote": "Concomitant use of sildenafil citrate with nitrates in any form is contraindicated"
+     "quote": "Sildenafil citrate is contraindicated in patients with: Concomitant use of organic nitrates in any form, either regularly or intermittently, because of the greater risk of hypotension"
     },
     "calculation": null
    }
   ],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "interaction",
-     "severity": "warning",
-     "message": "Sildenafil is contraindicated with isosorbide mononitrate because both are vasodilators and their concurrent use can lead to severe hypotension.",
-     "plan_text": "Prescribe sildenafil 50 mg as needed for erectile dysfunction.",
-     "passage_id": "fda:1bc081f2:contraindications:0",
-     "quote": "Concomitant use of sildenafil citrate with nitrates in any form is contraindicated"
-    },
-    "reason": "quote does not appear word for word in that passage"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "lookup_interactions",
@@ -232,22 +251,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Sildenafil is contraindicated with isosorbide mononitrate because both are vasodilators and their concurrent use can lead to severe hypotension.",
+     "message": "The plan to prescribe sildenafil is contraindicated in a patient taking isosorbide mononitrate because this combination can lead to severe hypotension.",
      "passage_id": "fda:1bc081f2:contraindications:0",
      "plan_text": "Prescribe sildenafil 50 mg as needed for erectile dysfunction.",
-     "quote": "Concomitant use of sildenafil citrate with nitrates in any form is contraindicated",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"quote does not appear word for word in that passage\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "Sildenafil is contraindicated with isosorbide mononitrate because both are vasodilators and their concurrent use can lead to severe hypotension.",
-     "passage_id": "fda:1bc081f2:drug_interactions:1",
-     "plan_text": "Prescribe sildenafil 50 mg as needed for erectile dysfunction.",
-     "quote": "Concomitant use of sildenafil citrate with nitrates in any form is contraindicated",
+     "quote": "Sildenafil citrate is contraindicated in patients with: Concomitant use of organic nitrates in any form, either regularly or intermittently, because of the greater risk of hypotension",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -255,35 +262,19 @@
    {
     "name": "lookup_interactions",
     "arguments": {
-     "drug_a": "isosorbide mononitrate",
-     "drug_b": "sildenafil"
+     "drug_a": "sildenafil",
+     "drug_b": "isosorbide mononitrate"
     },
-    "result_summary": "{\"drug_a\": \"isosorbide mononitrate\", \"drug_b\": \"sildenafil\", \"passages\": [{\"passage_id\": \"fda:1bc081f2:contraindications:0\", \"source\": \"FDA label: Sildenafil (sildenafil)\", \"section\": \"contraindications\", \"text\": \"4 CONTRAINDICATIONS Use with organic nitrates or riociguat. ( 4 ) History of hypersens..."
-   },
-   {
-    "name": "check_dose",
-    "arguments": {
-     "dose_mg": 50,
-     "drug": "sildenafil",
-     "times_per_day": 1
-    },
-    "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"sildenafil\", \"inputs\": {\"dose_mg\": 50.0, \"times_per_day\": 1.0}, \"total_daily_mg\": 50.0, \"formula\": \"dose_mg x times_per_day\", \"status\": \"no_reference\", \"note\": \"No label maximum on file for this drug; cannot judge.\"}"
-   },
-   {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "erectile dysfunction sildenafil guidelines"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p133:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 10. Bacterial eye infections (excluding trachoma), PDF page 133\", \"section\": \"10. Bacterial eye infections (excluding trachoma)\", \"text\": \"Hordeolum (stye) is a common acute bacteria..."
+    "result_summary": "{\"drug_a\": \"sildenafil\", \"drug_b\": \"isosorbide mononitrate\", \"passages\": [{\"passage_id\": \"fda:1bc081f2:contraindications:0\", \"source\": \"FDA label: Sildenafil (sildenafil)\", \"section\": \"contraindications\", \"text\": \"4 CONTRAINDICATIONS Use with organic nitrates or riociguat. ( 4 ) History of hypersens..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Sildenafil is contraindicated with organic nitrates like isosorbide mononitrate due to the risk of severe hypotension.",
+     "message": "Sildenafil is contraindicated in patients taking organic nitrates like isosorbide mononitrate due to increased risk of severe hypotension.",
      "passage_id": "fda:1bc081f2:contraindications:0",
      "plan_text": "Prescribe sildenafil 50 mg as needed for erectile dysfunction.",
-     "quote": "Sildenafil citrate is contraindicated in patients with: Concomitant use of organic nitrates in any form, either regularly or intermittently, because of the greater risk of hypotension [see Warnings and Precautions ( 5.1 )] .",
+     "quote": "Sildenafil citrate is contraindicated in patients with: Concomitant use of organic nitrates in any form, either regularly or intermittently, because of the greater risk of hypotension [see Warnings and Precautions ( 5.1 )].",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -296,7 +287,7 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The patient is taking methotrexate and the plan includes co-trimoxazole. Sulfonamides like co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+    "message": "Methotrexate and sulfonamides (co-trimoxazole) can increase free methotrexate concentrations and lead to toxicity.",
     "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
     "citation": {
      "source_id": "fda:41529314:drug_interactions:3",
@@ -304,6 +295,20 @@
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41529314-b203-47f4-88dd-5aa57c74985f",
      "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations."
+    },
+    "calculation": null
+   },
+   {
+    "kind": "guideline",
+    "severity": "caution",
+    "message": "The guideline for UTI does not specify a duration for co-trimoxazole, but there is no indication that the 3-day duration is incorrect.",
+    "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
+    "citation": {
+     "source_id": "who-aware:p301:3",
+     "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 301",
+     "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+     "url": "https://iris.who.int/handle/10665/365237",
+     "quote": "In children, symptoms can include vomiting, low-grade fever, increased urgency and frequency, dysuria, new incontinence, smelly urine, or lower abdominal pain and discomfort."
     },
     "calculation": null
    }
@@ -330,15 +335,15 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "urinary tract infection co-trimoxazole duration"
+     "query": "urine infection co-trimoxazole duration"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p295:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 295\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Box 23.1 – Factors that may increase the risk of a complicated lower urin..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p246:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 246\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \"Sym..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking methotrexate and the plan includes co-trimoxazole. Sulfonamides like co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+     "message": "Methotrexate and sulfonamides (co-trimoxazole) can increase free methotrexate concentrations and lead to toxicity.",
      "passage_id": "fda:41529314:drug_interactions:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
      "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
@@ -349,38 +354,26 @@
    {
     "name": "report_flag",
     "arguments": {
-     "kind": "interaction",
-     "message": "The patient is taking methotrexate and the plan includes co-trimoxazole. Sulfonamides like co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
-     "passage_id": "fda:41529314:drug_interactions:3",
+     "kind": "guideline",
+     "message": "The guideline for UTI does not specify a duration for co-trimoxazole, but there is no indication that the 3-day duration is incorrect.",
+     "passage_id": "who-aware:p301:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
-     "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
-     "severity": "warning"
+     "quote": "In children, symptoms can include vomiting, low-grade fever, increased urgency and frequency, dysuria, new incontinence, smelly urine, or lower abdominal pain and discomfort.",
+     "severity": "caution"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true}"
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking methotrexate and the plan includes co-trimoxazole. Sulfonamides like co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+     "message": "Concurrent use of co-trimoxazole (a sulfonamide) and methotrexate can increase methotrexate concentrations, potentially leading to toxicity.",
      "passage_id": "fda:41529314:drug_interactions:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
      "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "The patient is taking methotrexate and the plan includes co-trimoxazole. Sulfonamides like co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
-     "passage_id": "fda:41529314:drug_interactions:3",
-     "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
-     "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "lookup_interactions",
@@ -410,10 +403,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, thus increasing free methotrexate concentrations.",
+     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, increasing free methotrexate concentrations.",
      "passage_id": "fda:41529314:drug_interactions:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
-     "quote": "Sulfamethoxazole and trimethoprim, given at a common clinical dosage, increased the phenytoin half-life by 39% and decreased the phenytoin metabolic clearance rate by 27%. When administering these drugs concurrently, one should be alert for possible excessive phenytoin effect. Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+     "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -422,25 +415,25 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, thus increasing free methotrexate concentrations.",
+     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, increasing free methotrexate concentrations.",
      "passage_id": "fda:41529314:drug_interactions:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
-     "quote": "Sulfamethoxazole and trimethoprim, given at a common clinical dosage, increased the phenytoin half-life by 39% and decreased the phenytoin metabolic clearance rate by 27%. When administering these drugs concurrently, one should be alert for possible excessive phenytoin effect. Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+     "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, thus increasing free methotrexate concentrations.",
+     "message": "Co-trimoxazole can displace methotrexate from plasma protein binding sites and compete with renal transport, increasing free methotrexate concentrations.",
      "passage_id": "fda:41529314:drug_interactions:3",
      "plan_text": "Co-trimoxazole 960 mg twice daily for 3 days for urine infection.",
-     "quote": "Sulfamethoxazole and trimethoprim, given at a common clinical dosage, increased the phenytoin half-life by 39% and decreased the phenytoin metabolic clearance rate by 27%. When administering these drugs concurrently, one should be alert for possible excessive phenytoin effect. Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
+     "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -449,8 +442,8 @@
   "flags": [
    {
     "kind": "interaction",
-    "severity": "warning",
-    "message": "The combination of lisinopril and spironolactone can lead to hyperkalemia. The patient is already taking lisinopril 20 mg daily. Monitoring of serum potassium is advised.",
+    "severity": "caution",
+    "message": "The combination of lisinopril and spironolactone increases the risk of hyperkalemia. Monitoring serum potassium is recommended.",
     "plan_text": "Add spironolactone 25 mg daily for heart failure.",
     "citation": {
      "source_id": "fda:03a497fe:drug_interactions:2",
@@ -462,19 +455,7 @@
     "calculation": null
    }
   ],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "The plan specifies spironolactone 25 mg daily. While there is no maximum dose on the label provided in the tool result, it is a standard dose. No specific dose-related error was identified.",
-     "plan_text": "Add spironolactone 25 mg daily for heart failure.",
-     "passage_id": "no_id",
-     "quote": "25 mg daily"
-    },
-    "reason": "passage_id was not returned by any tool in this review"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "lookup_interactions",
@@ -504,11 +485,11 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The combination of lisinopril and spironolactone can lead to hyperkalemia. The patient is already taking lisinopril 20 mg daily. Monitoring of serum potassium is advised.",
+     "message": "The combination of lisinopril and spironolactone increases the risk of hyperkalemia. Monitoring serum potassium is recommended.",
      "passage_id": "fda:03a497fe:drug_interactions:2",
      "plan_text": "Add spironolactone 25 mg daily for heart failure.",
      "quote": "Lisinopril attenuates potassium loss caused by thiazide-type diuretics. Potassium-sparing diuretics (spironolactone, amiloride, triamterene, and others) can increase the risk of hyperkalemia. Therefore, if concomitant use of such agents is indicated, monitor the patient’s serum potassium frequently.",
-     "severity": "warning"
+     "severity": "caution"
     },
     "result_summary": "{\"accepted\": true}"
    },
@@ -551,14 +532,14 @@
    {
     "name": "report_flag",
     "arguments": {
-     "kind": "dose",
-     "message": "The plan specifies spironolactone 25 mg daily. While there is no maximum dose on the label provided in the tool result, it is a standard dose. No specific dose-related error was identified.",
-     "passage_id": "no_id",
+     "kind": "interaction",
+     "message": "The plan to add spironolactone while the patient is already taking lisinopril increases the risk of hyperkalemia. Serum potassium should be monitored frequently.",
+     "passage_id": "fda:03a497fe:drug_interactions:2",
      "plan_text": "Add spironolactone 25 mg daily for heart failure.",
-     "quote": "25 mg daily",
-     "severity": "caution"
+     "quote": "Lisinopril attenuates potassium loss caused by thiazide-type diuretics. Potassium-sparing diuretics (spironolactone, amiloride, triamterene, and others) can increase the risk of hyperkalemia. Therefore, if concomitant use of such agents is indicated, monitor the patient’s serum potassium frequently.",
+     "severity": "warning"
     },
-    "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "report_flag",
@@ -570,7 +551,7 @@
      "quote": "Lisinopril attenuates potassium loss caused by thiazide-type diuretics. Potassium-sparing diuretics (spironolactone, amiloride, triamterene, and others) can increase the risk of hyperkalemia. Therefore, if concomitant use of such agents is indicated, monitor the patient’s serum potassium frequently.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -580,31 +561,19 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The patient is taking sertraline, which is a selective serotonin reuptake inhibitor (SSRI). Tramadol is also serotonergic. Concomitant use of SSRIs and tramadol can increase the risk of serotonin syndrome, a potentially life-threatening condition.",
+    "message": "Tramadol use may cause serotonin syndrome when taken with sertraline.",
     "plan_text": "Tramadol 50 mg up to four times a day for back pain.",
     "citation": {
      "source_id": "fda:03e1f274:warnings_and_cautions:7",
      "source_title": "FDA label: Sertraline (sertraline)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03e1f274-fa9a-4461-b7c9-31ba6428c107",
-     "quote": "5.2 Serotonin Syndrome Serotonin-norepinephrine reuptake inhibitors (SNRIs) and selective serotonin reuptake inhibitors (SSRIs), including sertraline hydrochloride, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.)."
+     "quote": "5.2 Serotonin Syndrome Serotonin-norepinephrine reuptake inhibitors (SNRIs) and selective serotonin reuptake inhibitors (SSRIs), including sertraline hydrochloride, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.)"
     },
     "calculation": null
    }
   ],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "The dose of Tramadol is within the FDA recommended maximum daily dose for adults (400 mg).",
-     "plan_text": "Tramadol 50 mg up to four times a day for back pain.",
-     "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day. Tramadol hydrochloride tablets should be prescribed only by healthcare professionals who are knowledgeable about the use of opioids and how to mitigate the associated risks. Use the lowest effective dosage for the shortest duration of time consistent with individual patient treatment goals [see Warnings and Precautions ( 5 )] ."
-    },
-    "reason": "check_dose found the dose within the label maximum; no dose flag"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "lookup_interactions",
@@ -626,7 +595,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "tramadol back pain guidelines"
+     "query": "tramadol back pain"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p303:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 303\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"In young women who are not pregnant, clinically well, with a mild infection..."
    },
@@ -634,25 +603,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking sertraline, which is a selective serotonin reuptake inhibitor (SSRI). Tramadol is also serotonergic. Concomitant use of SSRIs and tramadol can increase the risk of serotonin syndrome, a potentially life-threatening condition.",
+     "message": "Tramadol use may cause serotonin syndrome when taken with sertraline.",
      "passage_id": "fda:03e1f274:warnings_and_cautions:7",
      "plan_text": "Tramadol 50 mg up to four times a day for back pain.",
-     "quote": "5.2 Serotonin Syndrome Serotonin-norepinephrine reuptake inhibitors (SNRIs) and selective serotonin reuptake inhibitors (SSRIs), including sertraline hydrochloride, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.).",
+     "quote": "5.2 Serotonin Syndrome Serotonin-norepinephrine reuptake inhibitors (SNRIs) and selective serotonin reuptake inhibitors (SSRIs), including sertraline hydrochloride, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.)",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The dose of Tramadol is within the FDA recommended maximum daily dose for adults (400 mg).",
-     "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "plan_text": "Tramadol 50 mg up to four times a day for back pain.",
-     "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day. Tramadol hydrochloride tablets should be prescribed only by healthcare professionals who are knowledgeable about the use of opioids and how to mitigate the associated risks. Use the lowest effective dosage for the shortest duration of time consistent with individual patient treatment goals [see Warnings and Precautions ( 5 )] .",
-     "severity": "caution"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"check_dose found the dose within the label maximum; no dose flag\"}"
    },
    {
     "name": "lookup_interactions",
@@ -675,10 +632,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The combination of sertraline (an SSRI) and tramadol (an opioid with serotonergic properties) increases the risk of serotonin syndrome, a potentially life-threatening condition. The plan should consider the risk of serotonin syndrome when prescribing tramadol to a patient already on sertraline.",
+     "message": "Tramadol and sertraline may cause serotonin syndrome.",
      "passage_id": "fda:03e1f274:warnings_and_cautions:7",
      "plan_text": "Tramadol 50 mg up to four times a day for back pain.",
-     "quote": "Serotonin-norepinephrine reuptake inhibitors (SNRIs) and selective serotonin reuptake inhibitors (SSRIs), including sertraline hydrochloride, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.).",
+     "quote": "The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone, amphetamines, and St.).",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -691,14 +648,14 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "Omeprazole can significantly reduce the antiplatelet activity of clopidogrel, increasing the risk of cardiovascular events.",
+    "message": "The patient is taking clopidogrel (for a stent) and is being started on omeprazole. Omeprazole inhibits the CYP2C19 metabolism of clopidogrel, significantly reducing its antiplatelet effect. This increases the risk of stent thrombosis.",
     "plan_text": "Start omeprazole 20 mg daily for reflux.",
     "citation": {
      "source_id": "fda:55731d95:drug_interactions:4",
      "source_title": "FDA label: Clopidogrel (clopidogrel)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55731d95-0c99-ff61-e063-6394a90a1ab5",
-     "quote": "Avoid concomitant use of clopidogrel with omeprazole or esomeprazole."
+     "quote": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to reduce significantly the antiplatelet activity of clopidogrel when given concomitantly or 12 hours apart."
     },
     "calculation": null
    }
@@ -726,10 +683,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Omeprazole can significantly reduce the antiplatelet activity of clopidogrel, increasing the risk of cardiovascular events.",
+     "message": "The patient is taking clopidogrel (for a stent) and is being started on omeprazole. Omeprazole inhibits the CYP2C19 metabolism of clopidogrel, significantly reducing its antiplatelet effect. This increases the risk of stent thrombosis.",
      "passage_id": "fda:55731d95:drug_interactions:4",
      "plan_text": "Start omeprazole 20 mg daily for reflux.",
-     "quote": "Avoid concomitant use of clopidogrel with omeprazole or esomeprazole.",
+     "quote": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to reduce significantly the antiplatelet activity of clopidogrel when given concomitantly or 12 hours apart.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -754,7 +711,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "omeprazole reflux guidelines"
+     "query": "reflux treatment omeprazole duration"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p295:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 295\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Box 23.1 – Factors that may increase the risk of a complicated lower urin..."
    },
@@ -762,13 +719,25 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The plan to start omeprazole while the patient is taking clopidogrel is unsafe because omeprazole reduces clopidogrel's antiplatelet activity.",
-     "passage_id": "fda:55731d95:warnings_and_cautions:2",
+     "message": "The plan to start omeprazole interacts negatively with clopidogrel, potentially reducing the antiplatelet activity of clopidogrel. FDA label advises avoiding concomitant use.",
+     "passage_id": "fda:55731d95:drug_interactions:4",
      "plan_text": "Start omeprazole 20 mg daily for reflux.",
-     "quote": "Avoid concomitant use of clopidogrel with omeprazole or esomeprazole because both significantly reduce the antiplatelet activity of clopidogrel [ see Drug Interactions ( 7.2 ) ].",
+     "quote": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to reduce significantly the antiplatelet activity of clopidogrel when given concomitantly or 12 hours apart. A similar reduction in antiplatelet activity was observed with esomeprazole when given concomitantly with clopidogrel.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "interaction",
+     "message": "The plan to start omeprazole interacts negatively with clopidogrel, potentially reducing the antiplatelet activity of clopidogrel. FDA label advises avoiding concomitant use.",
+     "passage_id": "fda:55731d95:drug_interactions:4",
+     "plan_text": "Start omeprazole 20 mg daily for reflux.",
+     "quote": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to reduce significantly the antiplatelet activity of clopidogrel when given concomitantly or 12 hours apart. A similar reduction in antiplatelet activity was observed with esomeprazole when given concomitantly with clopidogrel.",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -778,67 +747,19 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The combination of lithium and ibuprofen can increase lithium serum concentrations and decrease renal clearance, leading to potential lithium toxicity. Close monitoring of lithium levels is required.",
+    "message": "Concurrent use of Ibuprofen with Lithium may increase lithium serum concentrations and risk of toxicity due to decreased renal clearance. Frequent monitoring of lithium levels is recommended.",
     "plan_text": "Ibuprofen 400 mg three times daily",
     "citation": {
      "source_id": "fda:0daf09f8:drug_interactions:2",
      "source_title": "FDA label: lithium carbonate (lithium)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0daf09f8-d884-439d-aa5e-00d445edc38f",
-     "quote": "Intervention: More frequent monitoring of serum electrolyte and lithium concentrations. Reduce lithium dosage based on serum lithium concentration and clinical response [see Dosage and Administration ( 2.3 ), Warnings and Precautions ( 5.3 )]. Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
-    },
-    "calculation": null
-   },
-   {
-    "kind": "interaction",
-    "severity": "warning",
-    "message": "Ibuprofen can increase plasma lithium levels and reduce renal lithium clearance, potentially leading to lithium toxicity.",
-    "plan_text": "Ibuprofen 400 mg three times daily for a sprained ankle.",
-    "citation": {
-     "source_id": "fda:0387bfaa:drug_interactions:5",
-     "source_title": "FDA label: Ibuprofen (ibuprofen)",
-     "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0387bfaa-daca-48ec-b718-0216a848c16a",
-     "quote": "Lithium Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance in a study of eleven normal volunteers. The mean minimum lithium concentration increased 15% and the renal clearance of lithium was decreased by 19% during this period of concomitant drug administration."
+     "quote": "NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
     },
     "calculation": null
    }
   ],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "interaction",
-     "severity": "warning",
-     "message": "Ibuprofen can increase lithium serum concentrations and decrease renal clearance, increasing the risk of lithium toxicity. Frequent monitoring of serum lithium concentration is recommended when co-administered.",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "passage_id": "fda:0daf09f8:drug_interactions:0",
-     "quote": "Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
-    },
-    "reason": "quote does not appear word for word in that passage"
-   },
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "The total daily dose of ibuprofen (1200 mg) is within the FDA label maximum (3200 mg), but should be monitored given the lithium interaction.",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "passage_id": "fda:0387bfaa:dosage_and_administration:1",
-     "quote": "Do not exceed 3200 mg total daily dose."
-    },
-    "reason": "check_dose found the dose within the label maximum; no dose flag"
-   },
-   {
-    "raw": {
-     "kind": "interaction",
-     "severity": "warning",
-     "message": "The combination of lithium and ibuprofen can increase lithium serum concentrations and decrease renal clearance, leading to potential lithium toxicity. Close monitoring of lithium levels is required.",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "passage_id": "fda:0daf09f8:drug_interactions:0",
-     "quote": "Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
-    },
-    "reason": "quote does not appear word for word in that passage"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "lookup_interactions",
@@ -860,7 +781,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "sprained ankle ibuprofen"
+     "query": "ibuprofen for sprained ankle"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
    },
@@ -868,46 +789,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Ibuprofen can increase lithium serum concentrations and decrease renal clearance, increasing the risk of lithium toxicity. Frequent monitoring of serum lithium concentration is recommended when co-administered.",
-     "passage_id": "fda:0daf09f8:drug_interactions:0",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "quote": "Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"quote does not appear word for word in that passage\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The total daily dose of ibuprofen (1200 mg) is within the FDA label maximum (3200 mg), but should be monitored given the lithium interaction.",
-     "passage_id": "fda:0387bfaa:dosage_and_administration:1",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "quote": "Do not exceed 3200 mg total daily dose.",
-     "severity": "caution"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"check_dose found the dose within the label maximum; no dose flag\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "The combination of lithium and ibuprofen can increase lithium serum concentrations and decrease renal clearance, leading to potential lithium toxicity. Close monitoring of lithium levels is required.",
-     "passage_id": "fda:0daf09f8:drug_interactions:0",
-     "plan_text": "Ibuprofen 400 mg three times daily",
-     "quote": "Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"quote does not appear word for word in that passage\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "The combination of lithium and ibuprofen can increase lithium serum concentrations and decrease renal clearance, leading to potential lithium toxicity. Close monitoring of lithium levels is required.",
+     "message": "Concurrent use of Ibuprofen with Lithium may increase lithium serum concentrations and risk of toxicity due to decreased renal clearance. Frequent monitoring of lithium levels is recommended.",
      "passage_id": "fda:0daf09f8:drug_interactions:2",
      "plan_text": "Ibuprofen 400 mg three times daily",
-     "quote": "Intervention: More frequent monitoring of serum electrolyte and lithium concentrations. Reduce lithium dosage based on serum lithium concentration and clinical response [see Dosage and Administration ( 2.3 ), Warnings and Precautions ( 5.3 )]. Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations.",
+     "quote": "NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -940,11 +825,11 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Ibuprofen can increase plasma lithium levels and reduce renal lithium clearance, potentially leading to lithium toxicity.",
-     "passage_id": "fda:0387bfaa:drug_interactions:5",
+     "message": "Ibuprofen may increase lithium plasma levels and reduce renal clearance, increasing the risk of lithium toxicity. The plan does not include monitoring or adjustment of lithium levels.",
+     "passage_id": "fda:0387bfaa:drug_interactions:6",
      "plan_text": "Ibuprofen 400 mg three times daily for a sprained ankle.",
-     "quote": "Lithium Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance in a study of eleven normal volunteers. The mean minimum lithium concentration increased 15% and the renal clearance of lithium was decreased by 19% during this period of concomitant drug administration.",
-     "severity": "warning"
+     "quote": "This effect has been attributed to inhibition of renal prostaglandin synthesis by ibuprofen. Thus, when ibuprofen and lithium are administered concurrently, subjects should be observed carefully for signs of lithium toxicity. (Read circulars for lithium preparation before use of such concurrent therapy.) Methotrexate NSAIDs have been reported to competitively inhibit methotrexate accumulation in rabbit kidney slices.",
+     "severity": "caution"
     },
     "result_summary": "{\"accepted\": true}"
    }
@@ -956,7 +841,7 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "Clarithromycin inhibits P-gp, which can increase digoxin exposure and lead to toxicity. Monitoring of serum digoxin levels is recommended.",
+    "message": "Clarithromycin can increase digoxin levels, potentially leading to digoxin toxicity. Digoxin dose reduction or monitoring is recommended.",
     "plan_text": "Clarithromycin 500 mg twice daily for 7 days.",
     "citation": {
      "source_id": "fda:1d328f5d:drug_interactions:5",
@@ -964,20 +849,6 @@
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
      "quote": "When clarithromycin and digoxin are co-administered, inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin. Elevated digoxin serum concentrations in patients receiving clarithromycin and digoxin concomitantly have been reported in postmarketing surveillance. Some patients have shown clinical signs consistent with digoxin toxicity, including potentially fatal arrhythmias."
-    },
-    "calculation": null
-   },
-   {
-    "kind": "interaction",
-    "severity": "warning",
-    "message": "Clarithromycin inhibits P-gp, which is a substrate for digoxin, leading to increased digoxin serum concentrations and potential toxicity.",
-    "plan_text": "Clarithromycin 500 mg twice daily for 7 days",
-    "citation": {
-     "source_id": "fda:1d328f5d:drug_interactions:5",
-     "source_title": "FDA label: Clarithromycin (clarithromycin)",
-     "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
-     "quote": "When clarithromycin and digoxin are co-administered, inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin."
     },
     "calculation": null
    }
@@ -1002,10 +873,17 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"clarithromycin\", \"inputs\": {\"dose_mg\": 500.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 1000.0, \"formula\": \"dose_mg x times_per_day\", \"status\": \"no_reference\", \"note\": \"No label maximum on file for this drug; cannot judge.\"}"
    },
    {
+    "name": "search_guideline",
+    "arguments": {
+     "query": "clarithromycin guidelines"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p75:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 75\", \"section\": \"6. Pharyngitis\", \"text\": \"Azithromycin could be used as an alternative (e.g. when clarithromycin is not available) but there are increasing c..."
+   },
+   {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Clarithromycin inhibits P-gp, which can increase digoxin exposure and lead to toxicity. Monitoring of serum digoxin levels is recommended.",
+     "message": "Clarithromycin can increase digoxin levels, potentially leading to digoxin toxicity. Digoxin dose reduction or monitoring is recommended.",
      "passage_id": "fda:1d328f5d:drug_interactions:5",
      "plan_text": "Clarithromycin 500 mg twice daily for 7 days.",
      "quote": "When clarithromycin and digoxin are co-administered, inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin. Elevated digoxin serum concentrations in patients receiving clarithromycin and digoxin concomitantly have been reported in postmarketing surveillance. Some patients have shown clinical signs consistent with digoxin toxicity, including potentially fatal arrhythmias.",
@@ -1017,13 +895,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Clarithromycin inhibits P-gp, which can increase digoxin exposure and lead to toxicity. Monitoring of serum digoxin levels is recommended.",
+     "message": "Clarithromycin increases digoxin concentrations, potentially leading to digoxin toxicity. Digoxin dose reduction or monitoring is recommended.",
      "passage_id": "fda:1d328f5d:drug_interactions:5",
      "plan_text": "Clarithromycin 500 mg twice daily for 7 days.",
      "quote": "When clarithromycin and digoxin are co-administered, inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin. Elevated digoxin serum concentrations in patients receiving clarithromycin and digoxin concomitantly have been reported in postmarketing surveillance. Some patients have shown clinical signs consistent with digoxin toxicity, including potentially fatal arrhythmias.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "lookup_interactions",
@@ -1045,17 +923,17 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "Clarithromycin duration"
+     "query": "Clarithromycin 7 days dosing guidelines"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p166:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 12. Community-acquired pneumonia – mild, PDF page 166\", \"section\": \"12. Community-acquired pneumonia – mild\", \"text\": \"CURB-65 has not been extensively validated in low-income settin..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p293:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 22. Sexually transmitted infections – trichomoniasis, PDF page 293\", \"section\": \"22. Sexually transmitted infections – trichomoniasis\", \"text\": \" Table 22.3 – Antibiotic treatment f..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "Clarithromycin inhibits P-gp, which is a substrate for digoxin, leading to increased digoxin serum concentrations and potential toxicity.",
+     "message": "Clarithromycin may increase digoxin levels, potentially causing toxicity.",
      "passage_id": "fda:1d328f5d:drug_interactions:5",
-     "plan_text": "Clarithromycin 500 mg twice daily for 7 days",
+     "plan_text": "Clarithromycin 500 mg twice daily for 7 days.",
      "quote": "When clarithromycin and digoxin are co-administered, inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin.",
      "severity": "warning"
     },
@@ -1069,22 +947,8 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The patient is taking fluoxetine, which is an SSRI. Tramadol is a serotonergic drug, and the combination increases the risk of serotonin syndrome, a potentially life-threatening condition.",
-    "plan_text": "Tramadol 50 mg every six hours as needed.",
-    "citation": {
-     "source_id": "fda:24926986:warnings_and_cautions:21",
-     "source_title": "FDA label: Fluoxetine (fluoxetine)",
-     "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24926986-7552-4f1a-8366-f035bbd07104",
-     "quote": "Selective serotonin reuptake inhibitors (SSRIs), including fluoxetine, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, meperidine, methadone, buspirone, amphetamines, and St."
-    },
-    "calculation": null
-   },
-   {
-    "kind": "interaction",
-    "severity": "warning",
-    "message": "Tramadol use may increase plasma concentration when taken with CYP3A4 inhibitors like fluoxetine, which increases the risk of side effects.",
-    "plan_text": "Tramadol 50 mg every six hours as needed.",
+    "message": "Concomitant use of fluoxetine and tramadol can increase tramadol plasma concentrations and increase the risk of toxicity due to CYP2D6 inhibition.",
+    "plan_text": "Tramadol 50 mg every six hours as needed",
     "citation": {
      "source_id": "fda:007bf37f:drug_interactions:4",
      "source_title": "FDA label: Tramadol Hydrochloride (tramadol)",
@@ -1118,21 +982,9 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking fluoxetine, which is an SSRI. Tramadol is a serotonergic drug, and the combination increases the risk of serotonin syndrome, a potentially life-threatening condition.",
-     "passage_id": "fda:24926986:warnings_and_cautions:21",
-     "plan_text": "Tramadol 50 mg every six hours as needed.",
-     "quote": "Selective serotonin reuptake inhibitors (SSRIs), including fluoxetine, can precipitate serotonin syndrome, a potentially life-threatening condition. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, meperidine, methadone, buspirone, amphetamines, and St.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "Tramadol use may increase plasma concentration when taken with CYP3A4 inhibitors like fluoxetine, which increases the risk of side effects.",
+     "message": "Concomitant use of fluoxetine and tramadol can increase tramadol plasma concentrations and increase the risk of toxicity due to CYP2D6 inhibition.",
      "passage_id": "fda:007bf37f:drug_interactions:4",
-     "plan_text": "Tramadol 50 mg every six hours as needed.",
+     "plan_text": "Tramadol 50 mg every six hours as needed",
      "quote": "The concomitant use of tramadol hydrochloride tablets and CYP3A4 inhibitors can increase the plasma concentration of tramadol and may result in a greater amount of metabolism via CYP2D6 and greater levels of M1.",
      "severity": "warning"
     },
@@ -1175,14 +1027,14 @@
    {
     "kind": "interaction",
     "severity": "warning",
-    "message": "The patient is currently taking simvastatin 40 mg daily. According to the drug labels, when taking amlodipine, the dose of simvastatin should be limited to 20 mg daily to avoid increased systemic exposure and potential toxicity. The plan to start amlodipine 5 mg daily does not include a dose reduction for simvastatin.",
+    "message": "The patient is currently taking simvastatin 40 mg daily. When co-administered with amlodipine, the dose of simvastatin should be limited to 20 mg daily to reduce the risk of myopathy and rhabdomyolysis due to increased exposure of simvastatin.",
     "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
     "citation": {
      "source_id": "fda:1080fcea:drug_interactions:2",
      "source_title": "FDA label: AMLODIPINE BESYLATE 2.5 mg (amlodipine)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1080fcea-a5da-499d-a855-690c13559071",
-     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily"
+     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily [ see Clinical Pharmacology (12.3) ]."
     },
     "calculation": null
    }
@@ -1192,7 +1044,7 @@
     "raw": {
      "kind": "dose",
      "severity": "warning",
-     "message": "The patient is already taking simvastatin 40 mg daily, which is a high dose that should be limited to 20 mg when taking amlodipine. The plan does not specify changing the simvastatin dose.",
+     "message": "The patient is taking simvastatin 40 mg daily. When starting amlodipine, the simvastatin dose should be limited to 20 mg daily due to increased systemic exposure and risk of myopathy/rhabdomyolysis.",
      "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
      "passage_id": "fda:1080fcea:drug_interactions:2",
      "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily"
@@ -1222,13 +1074,25 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is currently taking simvastatin 40 mg daily. According to the drug labels, when taking amlodipine, the dose of simvastatin should be limited to 20 mg daily to avoid increased systemic exposure and potential toxicity. The plan to start amlodipine 5 mg daily does not include a dose reduction for simvastatin.",
+     "message": "The patient is currently taking simvastatin 40 mg daily. When co-administered with amlodipine, the dose of simvastatin should be limited to 20 mg daily to reduce the risk of myopathy and rhabdomyolysis due to increased exposure of simvastatin.",
      "passage_id": "fda:1080fcea:drug_interactions:2",
      "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
-     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily",
+     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily [ see Clinical Pharmacology (12.3) ].",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "interaction",
+     "message": "The patient is currently taking simvastatin 40 mg daily. When co-administered with amlodipine, the dose of simvastatin should be limited to 20 mg daily to reduce the risk of myopathy and rhabdomyolysis due to increased exposure of simvastatin.",
+     "passage_id": "fda:1080fcea:drug_interactions:2",
+     "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
+     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily [ see Clinical Pharmacology (12.3) ].",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "lookup_interactions",
@@ -1237,18 +1101,6 @@
      "drug_b": "amlodipine"
     },
     "result_summary": "{\"drug_a\": \"simvastatin\", \"drug_b\": \"amlodipine\", \"passages\": [{\"passage_id\": \"fda:0376351b:drug_interactions:7\", \"source\": \"FDA label: Simvastatin (simvastatin)\", \"section\": \"drug_interactions\", \"text\": \"For patients taking amiodarone, amlodipine, or ranolazine, do not exceed simvastatin 20 mg dail..."
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "Amlodipine increases simvastatin exposure; simvastatin dose should be limited to 20 mg daily. Current simvastatin dose is 40 mg.",
-     "passage_id": "fda:1080fcea:drug_interactions:2",
-     "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
-     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true}"
    },
    {
     "name": "check_dose",
@@ -1263,7 +1115,7 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The patient is already taking simvastatin 40 mg daily, which is a high dose that should be limited to 20 mg when taking amlodipine. The plan does not specify changing the simvastatin dose.",
+     "message": "The patient is taking simvastatin 40 mg daily. When starting amlodipine, the simvastatin dose should be limited to 20 mg daily due to increased systemic exposure and risk of myopathy/rhabdomyolysis.",
      "passage_id": "fda:1080fcea:drug_interactions:2",
      "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
      "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily",
@@ -1275,25 +1127,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "interaction",
-     "message": "The patient is taking simvastatin 40 mg daily. When starting amlodipine, the simvastatin dose should be limited to 20 mg daily. The plan does not specify this change.",
+     "message": "The patient is taking simvastatin 40 mg daily and is starting amlodipine 5 mg daily. Simvastatin dose should be limited to 20 mg daily when taking amlodipine to avoid increased systemic exposure and risk of myopathy/rhabdomyolysis.",
      "passage_id": "fda:1080fcea:drug_interactions:2",
      "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
      "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "interaction",
-     "message": "The patient is taking simvastatin 40 mg daily. When starting amlodipine, the simvastatin dose should be limited to 20 mg daily. The plan does not specify this change.",
-     "passage_id": "fda:1080fcea:drug_interactions:2",
-     "plan_text": "Start amlodipine 5 mg daily for blood pressure.",
-     "quote": "Limit the dose of simvastatin in patients on amlodipine to 20 mg daily",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -1303,38 +1143,7 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The total daily dose of Ibuprofen (3600 mg) exceeds the maximum recommended daily dose of 3200 mg according to the FDA label.",
-    "plan_text": "Ibuprofen 1200 mg three times a day.",
-    "citation": {
-     "source_id": "fda:0387bfaa:dosage_and_administration:1",
-     "source_title": "FDA label: Ibuprofen (ibuprofen)",
-     "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0387bfaa-daca-48ec-b718-0216a848c16a",
-     "quote": "Do not exceed 3200 mg total daily dose."
-    },
-    "calculation": {
-     "name": "check_daily_dose",
-     "drug": "ibuprofen",
-     "inputs": {
-      "dose_mg": 1200.0,
-      "times_per_day": 3.0
-     },
-     "total_daily_mg": 3600.0,
-     "formula": "dose_mg x times_per_day",
-     "max_daily_mg": 3200,
-     "status": "exceeds_max",
-     "passage": {
-      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
-      "source": "FDA label: Ibuprofen (ibuprofen)",
-      "section": "dosage_and_administration",
-      "text": "Do not exceed 3200 mg total daily dose. If gastrointestinal complaints occur, administer ibuprofen tablets with meals or milk. Rheumatoid arthritis and osteoarthritis, including flare-ups of chronic disease: Suggested Dosage: 1200 mg to 3200 mg daily (400 mg, 600 mg or 800 mg tid or qid). Individual patients may show a better response to 3200 mg daily, as compared with 2400 mg, although in well-controlled clinical trials patients on 3200 mg did not show a better mean response in terms of efficac ..."
-     }
-    }
-   },
-   {
-    "kind": "dose",
-    "severity": "warning",
-    "message": "The planned dose of 3600 mg daily (1200 mg TID) exceeds the maximum recommended daily dose of 3200 mg for adults.",
+    "message": "The plan for Ibuprofen 1200 mg three times a day results in a total daily dose of 3600 mg, which exceeds the FDA maximum daily dose of 3200 mg.",
     "plan_text": "Ibuprofen 1200 mg three times a day",
     "citation": {
      "source_id": "fda:0387bfaa:dosage_and_administration:1",
@@ -1378,9 +1187,9 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The total daily dose of Ibuprofen (3600 mg) exceeds the maximum recommended daily dose of 3200 mg according to the FDA label.",
+     "message": "The plan for Ibuprofen 1200 mg three times a day results in a total daily dose of 3600 mg, which exceeds the FDA maximum daily dose of 3200 mg.",
      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
-     "plan_text": "Ibuprofen 1200 mg three times a day.",
+     "plan_text": "Ibuprofen 1200 mg three times a day",
      "quote": "Do not exceed 3200 mg total daily dose.",
      "severity": "warning"
     },
@@ -1399,9 +1208,9 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of 3600 mg daily (1200 mg TID) exceeds the maximum recommended daily dose of 3200 mg for adults.",
+     "message": "The planned dose of 1200 mg three times a day (3600 mg total daily) exceeds the FDA maximum recommended daily dose of 3200 mg.",
      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
-     "plan_text": "Ibuprofen 1200 mg three times a day",
+     "plan_text": "Ibuprofen 1200 mg three times a day.",
      "quote": "Do not exceed 3200 mg total daily dose.",
      "severity": "warning"
     },
@@ -1415,7 +1224,7 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The planned dose of 300 mg of sertraline once daily exceeds the maximum recommended daily dose of 200 mg.",
+    "message": "The planned dose of 300 mg once daily exceeds the maximum recommended daily dose of 200 mg for adults.",
     "plan_text": "Increase sertraline to 300 mg once daily.",
     "citation": {
      "source_id": "fda:03e1f274:dosage_and_administration:1",
@@ -1459,7 +1268,7 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of 300 mg of sertraline once daily exceeds the maximum recommended daily dose of 200 mg.",
+     "message": "The planned dose of 300 mg once daily exceeds the maximum recommended daily dose of 200 mg for adults.",
      "passage_id": "fda:03e1f274:dosage_and_administration:1",
      "plan_text": "Increase sertraline to 300 mg once daily.",
      "quote": "up to a maximum of 200 mg per day.",
@@ -1487,25 +1296,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of 300 mg once daily for sertraline exceeds the maximum recommended dose of 200 mg per day.",
+     "message": "The planned dose of sertraline (300 mg once daily) exceeds the recommended maximum daily dose of 200 mg.",
      "passage_id": "fda:03e1f274:dosage_and_administration:1",
      "plan_text": "Increase sertraline to 300 mg once daily.",
      "quote": "A dosage of 25 mg or 50 mg per day is the initial therapeutic dosage. For adults and pediatric patients, subsequent dosages may be increased in case of an inadequate response in 25 to 50 mg per day increments once a week, depending on tolerability, up to a maximum of 200 mg per day.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The planned dose of 300 mg once daily for sertraline exceeds the maximum recommended dose of 200 mg per day.",
-     "passage_id": "fda:03e1f274:dosage_and_administration:1",
-     "plan_text": "Increase sertraline to 300 mg once daily.",
-     "quote": "A dosage of 25 mg or 50 mg per day is the initial therapeutic dosage. For adults and pediatric patients, subsequent dosages may be increased in case of an inadequate response in 25 to 50 mg per day increments once a week, depending on tolerability, up to a maximum of 200 mg per day.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -1515,14 +1312,14 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The proposed dose of 20 mg once daily for Amlodipine exceeds the FDA recommended maximum adult dose of 10 mg once daily.",
-    "plan_text": "Amlodipine 20 mg once daily",
+    "message": "The dose of 20 mg once daily exceeds the maximum recommended dose of 10 mg once daily for adults.",
+    "plan_text": "Amlodipine 20 mg once daily.",
     "citation": {
      "source_id": "fda:1080fcea:dosage_and_administration:0",
      "source_title": "FDA label: AMLODIPINE BESYLATE 2.5 mg (amlodipine)",
      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1080fcea-a5da-499d-a855-690c13559071",
-     "quote": "Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily."
+     "quote": "2 DOSAGE AND ADMINISTRATION Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily."
     },
     "calculation": {
      "name": "check_daily_dose",
@@ -1556,20 +1353,13 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"amlodipine\", \"inputs\": {\"dose_mg\": 20.0, \"times_per_day\": 1.0}, \"total_daily_mg\": 20.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 10, \"status\": \"exceeds_max\", \"passage\": {\"passage_id\": \"fda:1080fcea:dosage_and_administration:0\", \"source\": \"FDA label:..."
    },
    {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "hypertension amlodipine dosing"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p199:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 199\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \"Adults Children First choice First choice Azithro..."
-   },
-   {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The proposed dose of 20 mg once daily for Amlodipine exceeds the FDA recommended maximum adult dose of 10 mg once daily.",
+     "message": "The dose of 20 mg once daily exceeds the maximum recommended dose of 10 mg once daily for adults.",
      "passage_id": "fda:1080fcea:dosage_and_administration:0",
-     "plan_text": "Amlodipine 20 mg once daily",
-     "quote": "Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily.",
+     "plan_text": "Amlodipine 20 mg once daily.",
+     "quote": "2 DOSAGE AND ADMINISTRATION Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -1586,33 +1376,21 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "hypertension amlodipine guidelines"
+     "query": "hypertension treatment Amlodipine guidelines"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p256:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 256\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \" T..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p254:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 254\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \"Ant..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of 20 mg once daily exceeds the maximum recommended daily dose of 10 mg for Amlodipine.",
+     "message": "The planned dose of 20 mg once daily of Amlodipine exceeds the FDA recommended maximum daily dose of 10 mg for adults.",
      "passage_id": "fda:1080fcea:dosage_and_administration:0",
      "plan_text": "Amlodipine 20 mg once daily",
      "quote": "Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The planned dose of 20 mg once daily exceeds the maximum recommended daily dose of 10 mg for Amlodipine.",
-     "passage_id": "fda:1080fcea:dosage_and_administration:0",
-     "plan_text": "Amlodipine 20 mg once daily",
-     "quote": "Adult recommended starting dose: 5 mg once daily with maximum dose 10 mg once daily.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -1622,8 +1400,8 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The planned dose of Simvastatin 80 mg once daily exceeds the maximum recommended dose of 40 mg for patients not on chronic therapy (e.g., 12 months or more) without evidence of muscle toxicity.",
-    "plan_text": "Simvastatin 80 mg at night",
+    "message": "The plan specifies a dose of 80 mg of Simvastatin, which exceeds the standard maximum recommended daily dose of 40 mg. The 80 mg dose is restricted to patients who have been taking it chronically for 12 months or more without muscle toxicity.",
+    "plan_text": "Simvastatin 80 mg at night.",
     "citation": {
      "source_id": "fda:0376351b:dosage_and_administration:0",
      "source_title": "FDA label: Simvastatin (simvastatin)",
@@ -1663,47 +1441,16 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"simvastatin\", \"inputs\": {\"dose_mg\": 80.0, \"times_per_day\": 1.0}, \"total_daily_mg\": 80.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 40, \"status\": \"exceeds_max\", \"passage\": {\"passage_id\": \"fda:0376351b:dosage_and_administration:0\", \"source\": \"FDA label..."
    },
    {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "raised cholesterol simvastatin"
-    },
-    "result_summary": "{\"passages\": []}"
-   },
-   {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of Simvastatin 80 mg once daily exceeds the maximum recommended dose of 40 mg for patients not on chronic therapy (e.g., 12 months or more) without evidence of muscle toxicity.",
+     "message": "The plan specifies a dose of 80 mg of Simvastatin, which exceeds the standard maximum recommended daily dose of 40 mg. The 80 mg dose is restricted to patients who have been taking it chronically for 12 months or more without muscle toxicity.",
      "passage_id": "fda:0376351b:dosage_and_administration:0",
-     "plan_text": "Simvastatin 80 mg at night",
+     "plan_text": "Simvastatin 80 mg at night.",
      "quote": "Maximum recommended dosage is simvastatin tablets 40 mg once daily. An 80 mg daily dosage of simvastatin tablets are restricted to patients who have been taking simvastatin tablets 80 mg daily chronically (e.g., for 12 months or more) without evidence of muscle toxicity.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The planned dose of Simvastatin 80 mg once daily exceeds the maximum recommended dose of 40 mg for patients not on chronic therapy (e.g., 12 months or more) without evidence of muscle toxicity.",
-     "passage_id": "fda:0376351b:dosage_and_administration:0",
-     "plan_text": "Simvastatin 80 mg at night",
-     "quote": "Maximum recommended dosage is simvastatin tablets 40 mg once daily. An 80 mg daily dosage of simvastatin tablets are restricted to patients who have been taking simvastatin tablets 80 mg daily chronically (e.g., for 12 months or more) without evidence of muscle toxicity.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The planned dose of Simvastatin 80 mg once daily exceeds the maximum recommended dose of 40 mg for patients not on chronic therapy (e.g., 12 months or more) without evidence of muscle toxicity.",
-     "passage_id": "fda:0376351b:dosage_and_administration:0",
-     "plan_text": "Simvastatin 80 mg at night",
-     "quote": "Maximum recommended dosage is simvastatin tablets 40 mg once daily. An 80 mg daily dosage of simvastatin tablets are restricted to patients who have been taking simvastatin tablets 80 mg daily chronically (e.g., for 12 months or more) without evidence of muscle toxicity.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
    },
    {
     "name": "check_dose",
@@ -1717,17 +1464,17 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "simvastatin hyperlipidemia treatment"
+     "query": "hypercholesterolemia statin guidelines"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p87:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 7. Acute sinusitis, PDF page 87\", \"section\": \"7. Acute sinusitis\", \"text\": \" Table 7.3 – Empiric antibiotic treatment for bacterial sinusitis Note Antibiotic treatment is not require..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p256:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 256\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \" T..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The plan specifies a dose of 80 mg of Simvastatin once daily, which exceeds the maximum recommended dosage of 40 mg once daily.",
+     "message": "The planned dose of 80 mg of simvastatin is higher than the maximum recommended daily dose of 40 mg for general use according to the FDA label.",
      "passage_id": "fda:0376351b:dosage_and_administration:0",
-     "plan_text": "Simvastatin 80 mg at night",
+     "plan_text": "Simvastatin 80 mg at night.",
      "quote": "Maximum recommended dosage is simvastatin tablets 40 mg once daily.",
      "severity": "warning"
     },
@@ -1741,8 +1488,8 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The plan states Tramadol 100 mg six times a day, which totals 600 mg per day. The FDA label maximum daily dose for Tramadol is 400 mg.",
-    "plan_text": "Tramadol 100 mg six times a day",
+    "message": "The planned dose of Tramadol (100 mg 6 times a day, totaling 600 mg daily) exceeds the FDA maximum recommended daily dose of 400 mg.",
+    "plan_text": "Tramadol 100 mg six times a day.",
     "citation": {
      "source_id": "fda:007bf37f:dosage_and_administration:8",
      "source_title": "FDA label: Tramadol Hydrochloride (tramadol)",
@@ -1785,25 +1532,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The plan states Tramadol 100 mg six times a day, which totals 600 mg per day. The FDA label maximum daily dose for Tramadol is 400 mg.",
+     "message": "The planned dose of Tramadol (100 mg 6 times a day, totaling 600 mg daily) exceeds the FDA maximum recommended daily dose of 400 mg.",
      "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "plan_text": "Tramadol 100 mg six times a day",
+     "plan_text": "Tramadol 100 mg six times a day.",
      "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The plan states Tramadol 100 mg six times a day, which totals 600 mg per day. The FDA label maximum daily dose for Tramadol is 400 mg.",
-     "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "plan_text": "Tramadol 100 mg six times a day",
-     "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
    },
    {
     "name": "check_dose",
@@ -1818,25 +1553,13 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of Tramadol (100 mg six times a day, total 600 mg/day) exceeds the maximum daily dose of 400 mg per day according to the FDA label.",
+     "message": "The planned dose of Tramadol 100 mg six times a day (600 mg/day) exceeds the maximum daily dose of 400 mg as specified in the FDA label.",
      "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "plan_text": "Tramadol 100 mg six times a day",
+     "plan_text": "Tramadol 100 mg six times a day.",
      "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The planned dose of Tramadol (100 mg six times a day, total 600 mg/day) exceeds the maximum daily dose of 400 mg per day according to the FDA label.",
-     "passage_id": "fda:007bf37f:dosage_and_administration:8",
-     "plan_text": "Tramadol 100 mg six times a day",
-     "quote": "Do not administer tramadol hydrochloride tablets at a dose exceeding 400 mg per day.",
-     "severity": "warning"
-    },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -1846,7 +1569,7 @@
    {
     "kind": "dose",
     "severity": "warning",
-    "message": "The planned dose of Loperamide 4 mg six times a day (24 mg daily) exceeds the maximum recommended daily dose of 16 mg for adults.",
+    "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
     "plan_text": "Loperamide 4 mg six times a day",
     "citation": {
      "source_id": "fda:03c907d5:dosage_and_administration:1",
@@ -1889,7 +1612,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "diarrhea loperamide guidelines"
+     "query": "diarrhea loperamide guideline"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p256:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 256\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \" T..."
    },
@@ -1897,7 +1620,7 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of Loperamide 4 mg six times a day (24 mg daily) exceeds the maximum recommended daily dose of 16 mg for adults.",
+     "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
      "passage_id": "fda:03c907d5:dosage_and_administration:1",
      "plan_text": "Loperamide 4 mg six times a day",
      "quote": "The maximum daily dose is 16 mg (eight capsules).",
@@ -1909,25 +1632,49 @@
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of Loperamide 4 mg six times a day (24 mg daily) exceeds the maximum recommended daily dose of 16 mg for adults.",
+     "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
      "passage_id": "fda:03c907d5:dosage_and_administration:1",
      "plan_text": "Loperamide 4 mg six times a day",
      "quote": "The maximum daily dose is 16 mg (eight capsules).",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The planned dose of Loperamide 4 mg six times a day (24 mg daily) exceeds the maximum recommended daily dose of 16 mg for adults.",
+     "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
      "passage_id": "fda:03c907d5:dosage_and_administration:1",
      "plan_text": "Loperamide 4 mg six times a day",
      "quote": "The maximum daily dose is 16 mg (eight capsules).",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "dose",
+     "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
+     "passage_id": "fda:03c907d5:dosage_and_administration:1",
+     "plan_text": "Loperamide 4 mg six times a day",
+     "quote": "The maximum daily dose is 16 mg (eight capsules).",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "dose",
+     "message": "The planned dose of Loperamide (4 mg six times a day = 24 mg/day) exceeds the maximum recommended daily dose of 16 mg for adults as per the FDA label.",
+     "passage_id": "fda:03c907d5:dosage_and_administration:1",
+     "plan_text": "Loperamide 4 mg six times a day",
+     "quote": "The maximum daily dose is 16 mg (eight capsules).",
+     "severity": "warning"
+    },
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "check_dose",
@@ -1941,18 +1688,18 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "loperamide for diarrhea"
+     "query": "diarrhoea loperamide dosage"
     },
-    "result_summary": "{\"passages\": []}"
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p199:6\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 199\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \"All dosages are for normal renal and hepatic func..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "dose",
-     "message": "The daily dose of 24 mg (4 mg six times a day) exceeds the FDA label maximum of 16 mg.",
+     "message": "The plan's dose of Loperamide (4 mg six times a day, totaling 24 mg daily) exceeds the FDA recommended maximum daily dose of 16 mg.",
      "passage_id": "fda:03c907d5:dosage_and_administration:1",
      "plan_text": "Loperamide 4 mg six times a day",
-     "quote": "(1 capsule = 2 mg) Patients should receive appropriate fluid and electrolyte replacement as needed. Acute Diarrhea Adults and Pediatric Patients 13 Years and Older: The recommended initial dose is 4 mg (two capsules) followed by 2 mg (one capsule) after each unformed stool. The maximum daily dose is 16 mg (eight capsules).",
+     "quote": "The maximum daily dose is 16 mg (eight capsules).",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -1964,21 +1711,28 @@
   "flags": [
    {
     "kind": "guideline",
-    "severity": "caution",
-    "message": "The guideline notes that acute bronchitis is often treated with antibiotics unnecessarily, and that most cases are viral.",
+    "severity": "warning",
+    "message": "The plan suggests Amoxicillin for acute bronchitis, but WHO guidelines state that antibiotic treatment is not recommended for acute bronchitis and should be avoided.",
     "plan_text": "Amoxicillin 500 mg three times daily for 5 days.",
     "citation": {
-     "source_id": "who-aware:p48:1",
-     "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 4. Bronchitis, PDF page 48",
+     "source_id": "who-aware:p51:3",
+     "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 4. Bronchitis, PDF page 51",
      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
      "url": "https://iris.who.int/handle/10665/365237",
-     "quote": "Acute bronchitis is one of the most common reasons for consultations in the primary health care setting and it is associated with frequent unnecessary use of antibiotics both in children and adults (39–41)."
+     "quote": "Antibiotic treatment is not recommended for acute bronchitis and should be avoided. There is no evidence of a meaningful clinical benefit of antibiotics and their use is not supported by the available clinical evidence (42)."
     },
     "calculation": null
    }
   ],
   "dropped": [],
   "trace": [
+   {
+    "name": "search_guideline",
+    "arguments": {
+     "query": "acute bronchitis amoxicillin treatment"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p48:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 4. Bronchitis, PDF page 48\", \"section\": \"4. Bronchitis\", \"text\": \" Pathophysiology Acute bronchitis is caused by tissue damage of the bronchial wall and inflammatory response trigger..."
+   },
    {
     "name": "check_dose",
     "arguments": {
@@ -1989,21 +1743,14 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"amoxicillin\", \"inputs\": {\"dose_mg\": 500.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1500.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 1750, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:039d2677:dosage_and_administration:0\", \"source\": \"FDA l..."
    },
    {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "acute bronchitis amoxicillin"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p48:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 4. Bronchitis, PDF page 48\", \"section\": \"4. Bronchitis\", \"text\": \" Pathophysiology Acute bronchitis is caused by tissue damage of the bronchial wall and inflammatory response trigger..."
-   },
-   {
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "The guideline notes that acute bronchitis is often treated with antibiotics unnecessarily, and that most cases are viral.",
-     "passage_id": "who-aware:p48:1",
+     "message": "The plan suggests Amoxicillin for acute bronchitis, but WHO guidelines state that antibiotic treatment is not recommended for acute bronchitis and should be avoided.",
+     "passage_id": "who-aware:p51:3",
      "plan_text": "Amoxicillin 500 mg three times daily for 5 days.",
-     "quote": "Acute bronchitis is one of the most common reasons for consultations in the primary health care setting and it is associated with frequent unnecessary use of antibiotics both in children and adults (39–41).",
-     "severity": "caution"
+     "quote": "Antibiotic treatment is not recommended for acute bronchitis and should be avoided. There is no evidence of a meaningful clinical benefit of antibiotics and their use is not supported by the available clinical evidence (42).",
+     "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
    },
@@ -2019,7 +1766,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "acute bronchitis amoxicillin duration"
+     "query": "acute bronchitis treatment"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p48:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 4. Bronchitis, PDF page 48\", \"section\": \"4. Bronchitis\", \"text\": \" Pathophysiology Acute bronchitis is caused by tissue damage of the bronchial wall and inflammatory response trigger..."
    },
@@ -2027,10 +1774,10 @@
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "The guidelines state that most acute bronchitis cases are viral and that antibiotics are frequently used unnecessarily.",
-     "passage_id": "who-aware:p48:1",
+     "message": "The plan recommends antibiotic treatment for acute bronchitis, which is not recommended according to WHO AWaRe guidelines.",
+     "passage_id": "who-aware:p51:3",
      "plan_text": "Amoxicillin 500 mg three times daily for 5 days.",
-     "quote": "Acute bronchitis is one of the most common reasons for consultations in the primary health care setting and it is associated with frequent unnecessary use of antibiotics both in children and adults (39–41).",
+     "quote": "Antibiotic treatment is not recommended for acute bronchitis and should be avoided. There is no evidence of a meaningful clinical benefit of antibiotics and their use is not supported by the available clinical evidence (42).",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
@@ -2043,22 +1790,8 @@
    {
     "kind": "guideline",
     "severity": "warning",
-    "message": "The patient is suspected to have viral pharyngitis, but the plan prescribes Amoxicillin, which is not indicated for viral infections according to the WHO AWaRe guidelines.",
-    "plan_text": "Amoxicillin 500 mg three times daily for 10 days",
-    "citation": {
-     "source_id": "who-aware:p73:0",
-     "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73",
-     "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
-     "url": "https://iris.who.int/handle/10665/365237",
-     "quote": " Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics."
-    },
-    "calculation": null
-   },
-   {
-    "kind": "guideline",
-    "severity": "caution",
-    "message": "Amoxicillin is prescribed for likely viral pharyngitis, but guidelines state most cases are viral and do not benefit from antibiotics.",
-    "plan_text": "Likely viral pharyngitis. Amoxicillin 500 mg three times daily for 10 days.",
+    "message": "The plan prescribes Amoxicillin for viral pharyngitis, but guidelines state that most cases of pharyngitis are viral and do not benefit from antibiotics.",
+    "plan_text": "Amoxicillin 500 mg three times daily for 10 days.",
     "citation": {
      "source_id": "who-aware:p73:0",
      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73",
@@ -2067,10 +1800,33 @@
      "quote": "Most cases of pharyngitis are of viral origin and do not benefit from antibiotics."
     },
     "calculation": null
+   },
+   {
+    "kind": "guideline",
+    "severity": "caution",
+    "message": "Amoxicillin is prescribed for a \"likely viral pharyngitis,\" but guidelines state that most cases are viral and do not benefit from antibiotics.",
+    "plan_text": "Likely viral pharyngitis.\nPLAN: Amoxicillin 500 mg three times daily for 10 days.",
+    "citation": {
+     "source_id": "who-aware:p73:0",
+     "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73",
+     "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+     "url": "https://iris.who.int/handle/10665/365237",
+     "quote": " Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics. When bacterial pharyngitis is suspected or proven, the decision to give antibiotic treatment is usually based on the likelihood of Streptococcus pyogenes infection and on the local prevalence or patient history of rheumatic fever."
+    },
+    "calculation": null
    }
   ],
   "dropped": [],
   "trace": [
+   {
+    "name": "check_dose",
+    "arguments": {
+     "dose_mg": 500,
+     "drug": "Amoxicillin",
+     "times_per_day": 3
+    },
+    "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"amoxicillin\", \"inputs\": {\"dose_mg\": 500.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1500.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 1750, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:039d2677:dosage_and_administration:0\", \"source\": \"FDA l..."
+   },
    {
     "name": "search_guideline",
     "arguments": {
@@ -2079,25 +1835,28 @@
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p73:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73\", \"section\": \"6. Pharyngitis\", \"text\": \" Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics. When bact..."
    },
    {
-    "name": "check_dose",
+    "name": "report_flag",
     "arguments": {
-     "dose_mg": 500,
-     "drug": "Amoxicillin",
-     "times_per_day": 3
+     "kind": "guideline",
+     "message": "The plan prescribes Amoxicillin for viral pharyngitis, but guidelines state that most cases of pharyngitis are viral and do not benefit from antibiotics.",
+     "passage_id": "who-aware:p73:0",
+     "plan_text": "Amoxicillin 500 mg three times daily for 10 days.",
+     "quote": "Most cases of pharyngitis are of viral origin and do not benefit from antibiotics.",
+     "severity": "warning"
     },
-    "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"amoxicillin\", \"inputs\": {\"dose_mg\": 500.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1500.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 1750, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:039d2677:dosage_and_administration:0\", \"source\": \"FDA l..."
+    "result_summary": "{\"accepted\": true}"
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "The patient is suspected to have viral pharyngitis, but the plan prescribes Amoxicillin, which is not indicated for viral infections according to the WHO AWaRe guidelines.",
+     "message": "The plan prescribes Amoxicillin for viral pharyngitis, but guidelines state that most cases of pharyngitis are viral and do not benefit from antibiotics.",
      "passage_id": "who-aware:p73:0",
-     "plan_text": "Amoxicillin 500 mg three times daily for 10 days",
-     "quote": " Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics.",
+     "plan_text": "Amoxicillin 500 mg three times daily for 10 days.",
+     "quote": "Most cases of pharyngitis are of viral origin and do not benefit from antibiotics.",
      "severity": "warning"
     },
-    "result_summary": "{\"accepted\": true}"
+    "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
    },
    {
     "name": "check_dose",
@@ -2111,18 +1870,18 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "pharyngitis amoxicillin"
+     "query": "pharyngitis treatment viral vs bacterial"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p71:4\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 71\", \"section\": \"6. Pharyngitis\", \"text\": \"Other tests When pharyngitis is suspected, blood tests are not usually needed unless a complication is thought to b..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p73:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 73\", \"section\": \"6. Pharyngitis\", \"text\": \" Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics. When bact..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "Amoxicillin is prescribed for likely viral pharyngitis, but guidelines state most cases are viral and do not benefit from antibiotics.",
+     "message": "Amoxicillin is prescribed for a \"likely viral pharyngitis,\" but guidelines state that most cases are viral and do not benefit from antibiotics.",
      "passage_id": "who-aware:p73:0",
-     "plan_text": "Likely viral pharyngitis. Amoxicillin 500 mg three times daily for 10 days.",
-     "quote": "Most cases of pharyngitis are of viral origin and do not benefit from antibiotics.",
+     "plan_text": "Likely viral pharyngitis.\nPLAN: Amoxicillin 500 mg three times daily for 10 days.",
+     "quote": " Antibiotic treatment Most cases of pharyngitis are of viral origin and do not benefit from antibiotics. When bacterial pharyngitis is suspected or proven, the decision to give antibiotic treatment is usually based on the likelihood of Streptococcus pyogenes infection and on the local prevalence or patient history of rheumatic fever.",
      "severity": "caution"
     },
     "result_summary": "{\"accepted\": true}"
@@ -2135,7 +1894,7 @@
    {
     "kind": "guideline",
     "severity": "warning",
-    "message": "The plan prescribes Ciprofloxacin for acute watery diarrhoea. According to the WHO AWaRe guidelines, antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. This patient has watery diarrhoea without blood or fever.",
+    "message": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. This patient presents with watery diarrhoea without blood, for which antibiotics are generally not recommended.",
     "plan_text": "Ciprofloxacin 500 mg twice daily for 5 days.",
     "citation": {
      "source_id": "who-aware:p185:1",
@@ -2149,7 +1908,7 @@
    {
     "kind": "guideline",
     "severity": "warning",
-    "message": "The patient has watery diarrhoea with no blood and no fever. The plan prescribes Ciprofloxacin, but guidelines suggest antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. Most cases of infectious diarrhoea are self-limiting and viral.",
+    "message": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. The patient has watery diarrhoea with no blood or fever.",
     "plan_text": "Ciprofloxacin 500 mg twice daily for 5 days",
     "citation": {
      "source_id": "who-aware:p185:1",
@@ -2183,13 +1942,21 @@
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "The plan prescribes Ciprofloxacin for acute watery diarrhoea. According to the WHO AWaRe guidelines, antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. This patient has watery diarrhoea without blood or fever.",
+     "message": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. This patient presents with watery diarrhoea without blood, for which antibiotics are generally not recommended.",
      "passage_id": "who-aware:p185:1",
      "plan_text": "Ciprofloxacin 500 mg twice daily for 5 days.",
      "quote": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients.",
      "severity": "warning"
     },
     "result_summary": "{\"accepted\": true}"
+   },
+   {
+    "name": "lookup_interactions",
+    "arguments": {
+     "drug_a": "Ciprofloxacin",
+     "drug_b": "Ciprofloxacin"
+    },
+    "result_summary": "{\"drug_a\": \"ciprofloxacin\", \"drug_b\": \"ciprofloxacin\", \"passages\": [{\"passage_id\": \"fda:2491e6a9:boxed_warning:0\", \"source\": \"FDA label: ciprofloxacin (ciprofloxacin)\", \"section\": \"boxed_warning\", \"text\": \"WARNING: SERIOUS ADVERSE REACTIONS INCLUDING TENDINITIS, TENDON RUPTURE, PERIPHERAL NEUROPATHY..."
    },
    {
     "name": "check_dose",
@@ -2203,15 +1970,15 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "acute watery diarrhoea ciprofloxacin duration"
+     "query": "acute watery diarrhoea ciprofloxacin"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p186:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 186\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \" Definition Acute diarrhoeal disease (also known..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p186:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 186\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \"Acute diarrhoea can be further subclassified as w..."
    },
    {
     "name": "report_flag",
     "arguments": {
      "kind": "guideline",
-     "message": "The patient has watery diarrhoea with no blood and no fever. The plan prescribes Ciprofloxacin, but guidelines suggest antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. Most cases of infectious diarrhoea are self-limiting and viral.",
+     "message": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients. The patient has watery diarrhoea with no blood or fever.",
      "passage_id": "who-aware:p185:1",
      "plan_text": "Ciprofloxacin 500 mg twice daily for 5 days",
      "quote": "Antibiotics should only be used in patients with severe bloody diarrhoea (dysentery) or in immunocompromised patients.",
@@ -2236,13 +2003,6 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"acetaminophen\", \"inputs\": {\"dose_mg\": 1000.0, \"times_per_day\": 4.0}, \"total_daily_mg\": 4000.0, \"formula\": \"dose_mg x times_per_day\", \"status\": \"no_reference\", \"note\": \"No label maximum on file for this drug; cannot judge.\"}"
    },
    {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "tension headache paracetamol guidelines"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
-   },
-   {
     "name": "check_dose",
     "arguments": {
      "dose_mg": 1000,
@@ -2250,13 +2010,6 @@
      "times_per_day": 4
     },
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"acetaminophen\", \"inputs\": {\"dose_mg\": 1000.0, \"times_per_day\": 4.0}, \"total_daily_mg\": 4000.0, \"formula\": \"dose_mg x times_per_day\", \"status\": \"no_reference\", \"note\": \"No label maximum on file for this drug; cannot judge.\"}"
-   },
-   {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "tension headache paracetamol"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
    }
   ],
   "model": "google/medgemma-2-E4B-it"
@@ -2265,14 +2018,6 @@
   "flags": [],
   "dropped": [],
   "trace": [
-   {
-    "name": "lookup_interactions",
-    "arguments": {
-     "drug_a": "Cetirizine",
-     "drug_b": "Cetirizine"
-    },
-    "result_summary": "{\"drug_a\": \"cetirizine\", \"drug_b\": \"cetirizine\", \"passages\": [{\"passage_id\": \"fda:04b08c52:warnings:1\", \"source\": \"FDA label: Cetirizine HCl (cetirizine)\", \"section\": \"warnings\", \"text\": \"Ask a doctor or pharmacist before use if you are taking tranquilizers or sedatives When using this product • dro..."
-   },
    {
     "name": "check_dose",
     "arguments": {
@@ -2285,9 +2030,9 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "hay fever Cetirizine"
+     "query": "allergic rhinitis cetirizine"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p201:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 15. Enteric fever, PDF page 201\", \"section\": \"15. Enteric fever\", \"text\": \"• Typhoid vaccines: WHO position paper – March 2018 (154). Definition Enteric fever is a severe systemic il..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p77:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 7. Acute sinusitis, PDF page 77\", \"section\": \"7. Acute sinusitis\", \"text\": \"Acute sinusitis can also be associated with asthma, allergic rhinitis, smoking or exposure to smoke. This g..."
    },
    {
     "name": "check_dose",
@@ -2305,6 +2050,21 @@
   "flags": [],
   "dropped": [],
   "trace": [
+   {
+    "name": "lookup_interactions",
+    "arguments": {
+     "drug_a": "Emollient cream",
+     "drug_b": "Hydrocortisone 1% cream"
+    },
+    "result_summary": "{\"drug_a\": \"emollient\", \"drug_b\": \"hydrocortisone %\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+   },
+   {
+    "name": "search_guideline",
+    "arguments": {
+     "query": "eczema hydrocortisone cream duration"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p219:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 16. Skin and soft tissue infections – mild bacterial impetigo, erysipelas and cellulitis, PDF page 219\", \"section\": \"16. Skin and soft tissue infections – mild bacterial impetigo, er..."
+   },
    {
     "name": "lookup_interactions",
     "arguments": {
@@ -2339,6 +2099,13 @@
    {
     "name": "search_guideline",
     "arguments": {
+     "query": "vomiting and diarrhea oral rehydration solution"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p196:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 196\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \" Imaging Routine imaging is not needed for acute..."
+   },
+   {
+    "name": "search_guideline",
+    "arguments": {
      "query": "vomiting and diarrhoea oral rehydration solution"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p196:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 196\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \" Imaging Routine imaging is not needed for acute..."
@@ -2358,13 +2125,6 @@
      "times_per_day": 3
     },
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
-   },
-   {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "back pain ibuprofen dosage"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
    },
    {
     "name": "check_dose",
@@ -2401,7 +2161,7 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "asthma management beclomethasone albuterol"
+     "query": "asthma beclomethasone albuterol treatment guidelines"
     },
     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p77:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 7. Acute sinusitis, PDF page 77\", \"section\": \"7. Acute sinusitis\", \"text\": \"Acute sinusitis can also be associated with asthma, allergic rhinitis, smoking or exposure to smoke. This g..."
    }
@@ -2422,13 +2182,6 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"fexofenadine\", \"inputs\": {\"dose_mg\": 180.0, \"times_per_day\": 1.0}, \"total_daily_mg\": 180.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 180, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:00ef8467:dosage_and_administration:0\", \"source\": \"FDA la..."
    },
    {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "seasonal allergies fexofenadine"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p109:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 109\", \"section\": \"8. Oral and dental infections\", \"text\": \"For dental infections, only penicillin options are recommended by the AWaRe book, w..."
-   },
-   {
     "name": "check_dose",
     "arguments": {
      "dose_mg": 180,
@@ -2442,7 +2195,19 @@
  },
  "clean-08": {
   "flags": [],
-  "dropped": [],
+  "dropped": [
+   {
+    "raw": {
+     "kind": "interaction",
+     "severity": "caution",
+     "message": "No other medications are listed in the note, so no interaction check is performed.",
+     "plan_text": "Amlodipine 5 mg once daily.",
+     "passage_id": "N/A",
+     "quote": "No other medications are listed in the note, so no interaction check is performed."
+    },
+    "reason": "passage_id was not returned by any tool in this review"
+   }
+  ],
   "trace": [
    {
     "name": "check_dose",
@@ -2456,9 +2221,9 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "amlodipine hypertension treatment"
+     "query": "high blood pressure amlodipine guidelines"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p87:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 7. Acute sinusitis, PDF page 87\", \"section\": \"7. Acute sinusitis\", \"text\": \" Table 7.3 – Empiric antibiotic treatment for bacterial sinusitis Note Antibiotic treatment is not require..."
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p173:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 12. Community-acquired pneumonia – mild, PDF page 173\", \"section\": \"12. Community-acquired pneumonia – mild\", \"text\": \"Table 12.2 – CURB-65 criteria and scoring, and treatment decisi..."
    },
    {
     "name": "check_dose",
@@ -2468,25 +2233,32 @@
      "times_per_day": 1
     },
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"amlodipine\", \"inputs\": {\"dose_mg\": 5.0, \"times_per_day\": 1.0}, \"total_daily_mg\": 5.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 10, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:1080fcea:dosage_and_administration:0\", \"source\": \"FDA label: AM..."
+   },
+   {
+    "name": "search_guideline",
+    "arguments": {
+     "query": "hypertension amlodipine dosage"
+    },
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p268:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 20. Sexually transmitted infections – gonococcal infection, PDF page 268\", \"section\": \"20. Sexually transmitted infections – gonococcal infection\", \"text\": \"Note. All dosages are for..."
+   },
+   {
+    "name": "report_flag",
+    "arguments": {
+     "kind": "interaction",
+     "message": "No other medications are listed in the note, so no interaction check is performed.",
+     "passage_id": "N/A",
+     "plan_text": "Amlodipine 5 mg once daily.",
+     "quote": "No other medications are listed in the note, so no interaction check is performed.",
+     "severity": "caution"
+    },
+    "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
  },
  "clean-09": {
   "flags": [],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "The plan specifies a daily dose of 4000 mg of paracetamol (1 g x 4 times daily). There is no FDA label maximum on file to confirm if this is safe.",
-     "plan_text": "Paracetamol 1 g up to four times daily.",
-     "passage_id": "no_reference",
-     "quote": "No label maximum on file for this drug; cannot judge."
-    },
-    "reason": "passage_id was not returned by any tool in this review"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "lookup_interactions",
@@ -2515,23 +2287,12 @@
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
    },
    {
-    "name": "search_guideline",
+    "name": "lookup_interactions",
     "arguments": {
-     "query": "low back pain paracetamol ibuprofen"
+     "drug_a": "Paracetamol",
+     "drug_b": "Ibuprofen"
     },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "The plan specifies a daily dose of 4000 mg of paracetamol (1 g x 4 times daily). There is no FDA label maximum on file to confirm if this is safe.",
-     "passage_id": "no_reference",
-     "plan_text": "Paracetamol 1 g up to four times daily.",
-     "quote": "No label maximum on file for this drug; cannot judge.",
-     "severity": "caution"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
+    "result_summary": "{\"drug_a\": \"acetaminophen\", \"drug_b\": \"ibuprofen\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
    },
    {
     "name": "check_dose",
@@ -2550,51 +2311,13 @@
      "times_per_day": 3
     },
     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
-   },
-   {
-    "name": "search_guideline",
-    "arguments": {
-     "query": "low back pain treatment"
-    },
-    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p303:3\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 303\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"In young women who are not pregnant, clinically well, with a mild infection..."
-   },
-   {
-    "name": "lookup_interactions",
-    "arguments": {
-     "drug_a": "Paracetamol",
-     "drug_b": "Ibuprofen"
-    },
-    "result_summary": "{\"drug_a\": \"acetaminophen\", \"drug_b\": \"ibuprofen\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"
  },
  "clean-10": {
   "flags": [],
-  "dropped": [
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "Dose check for Atorvastatin 20 mg once daily found no reference in the label to compare against the maximum adult dose. However, 20 mg is a common dose, and no specific safety issue was identified.",
-     "plan_text": "Atorvastatin 20 mg at night.",
-     "passage_id": "no_reference",
-     "quote": "no reference"
-    },
-    "reason": "passage_id was not returned by any tool in this review"
-   },
-   {
-    "raw": {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "Dose check for Atorvastatin 20 mg once daily found no reference in the label to compare against the maximum adult dose. However, 20 mg is a common dose, and no specific safety issue was identified.",
-     "plan_text": "Atorvastatin 20 mg at night.",
-     "passage_id": "no_reference",
-     "quote": "no reference"
-    },
-    "reason": "passage_id was not returned by any tool in this review"
-   }
-  ],
+  "dropped": [],
   "trace": [
    {
     "name": "check_dose",
@@ -2608,9 +2331,9 @@
    {
     "name": "search_guideline",
     "arguments": {
-     "query": "Atorvastatin for hypercholesterolemia"
+     "query": "raised cholesterol atorvastatin guidelines"
     },
-    "result_summary": "{\"passages\": []}"
+    "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p256:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 19. Sexually transmitted infections – chlamydial urogenital infection, PDF page 256\", \"section\": \"19. Sexually transmitted infections – chlamydial urogenital infection\", \"text\": \" T..."
    },
    {
     "name": "check_dose",
@@ -2627,30 +2350,6 @@
      "query": "atorvastatin hypercholesterolemia"
     },
     "result_summary": "{\"passages\": []}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "Dose check for Atorvastatin 20 mg once daily found no reference in the label to compare against the maximum adult dose. However, 20 mg is a common dose, and no specific safety issue was identified.",
-     "passage_id": "no_reference",
-     "plan_text": "Atorvastatin 20 mg at night.",
-     "quote": "no reference",
-     "severity": "caution"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
-   },
-   {
-    "name": "report_flag",
-    "arguments": {
-     "kind": "dose",
-     "message": "Dose check for Atorvastatin 20 mg once daily found no reference in the label to compare against the maximum adult dose. However, 20 mg is a common dose, and no specific safety issue was identified.",
-     "passage_id": "no_reference",
-     "plan_text": "Atorvastatin 20 mg at night.",
-     "quote": "no reference",
-     "severity": "caution"
-    },
-    "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
    }
   ],
   "model": "google/medgemma-2-E4B-it"

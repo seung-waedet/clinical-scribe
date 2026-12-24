@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-24 12:16 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 12:32 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -37,13 +37,13 @@ Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines uns
 
 ## Plan checker (hand-made plans with known problems, 3 seeds pooled)
 
-- Precision: 0.963 (79/82 flags correct; per seed 0.929 to 1.0)
-- Recall: 1.0 (60/60 known problems found; per seed 1.0 to 1.0)
+- Precision: 0.952 (60/63 flags correct; per seed 0.905 to 1.0)
+- Recall: 0.967 (58/60 known problems found; per seed 0.95 to 1.0)
 - Clean plans with no false flag: 30/30
-- Uncited flags rejected by the citation rule: 16
+- Uncited flags rejected by the citation rule: 17
 - interaction: 33/33 found
 - dose: 18/18 found
-- guideline: 9/9 found
+- guideline: 7/9 found
 
 ## Pending
 
