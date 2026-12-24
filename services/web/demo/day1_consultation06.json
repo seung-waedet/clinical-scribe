@@ -3,6 +3,7 @@
  "title": "Breathless, on furosemide (UK mock consultation)",
  "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
  "has_audio": true,
+ "order": 1,
  "result": {
   "transcript": {
    "segments": [
@@ -1100,6 +1101,7 @@
      "text": "Patient reports ankle swelling in both ankles over the last few days.",
      "segment_ids": [
       "S29",
+      "S32",
       "S34",
       "S38"
      ],
@@ -1112,9 +1114,11 @@
     {
      "id": "N10",
      "section": "subjective",
-     "text": "Patient has no chest pain.",
+     "text": "Patient reports no chest pain, palpitations, or fever.",
      "segment_ids": [
-      "S23"
+      "S22",
+      "S43",
+      "S45"
      ],
      "link_method": "model",
      "support": 1.0,
@@ -1128,50 +1132,24 @@
     {
      "id": "N11",
      "section": "subjective",
-     "text": "Patient denies any palpitations, skipped heartbeats, or fevers.",
+     "text": "Patient's appetite and water intake are normal.",
      "segment_ids": [
-      "S43",
-      "S45"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "palpit"
-     ]
-    },
-    {
-     "id": "N12",
-     "section": "subjective",
-     "text": "Patient's appetite and drinking are fine.",
-     "segment_ids": [
-      "S47"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N13",
-     "section": "subjective",
-     "text": "Patient reports passing a lot of urine since starting drugs.",
-     "segment_ids": [
+      "S46",
+      "S47",
+      "S48",
       "S49",
       "S51"
      ],
      "link_method": "model",
-     "support": 0.833,
-     "status": "supported",
+     "support": 0.5,
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N14",
+     "id": "N12",
      "section": "subjective",
-     "text": "Patient had a small heart attack five years ago.",
+     "text": "Patient has a history of a small heart attack five years ago.",
      "segment_ids": [
       "S53",
       "S54"
@@ -1183,9 +1161,53 @@
      "negation_conflicts": []
     },
     {
+     "id": "N13",
+     "section": "subjective",
+     "text": "Patient reports the small heart attack was more than angina.",
+     "segment_ids": [
+      "S56",
+      "S57",
+      "S58"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "Patient takes furosemide and aspirin.",
+     "segment_ids": [
+      "S65",
+      "S70"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
      "id": "N15",
      "section": "subjective",
-     "text": "Patient's father died of a heart attack in his early 60s.",
+     "text": "Patient reports no known allergies.",
+     "segment_ids": [
+      "S77"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "allergi"
+     ]
+    },
+    {
+     "id": "N16",
+     "section": "subjective",
+     "text": "Father died of a heart attack in his early 60s.",
      "segment_ids": [
       "S78",
       "S81"
@@ -1197,9 +1219,9 @@
      "negation_conflicts": []
     },
     {
-     "id": "N16",
+     "id": "N17",
      "section": "subjective",
-     "text": "Patient's mother has osteoporosis and is still living.",
+     "text": "Mother has osteoporosis and is still living.",
      "segment_ids": [
       "S84",
       "S87"
@@ -1211,12 +1233,13 @@
      "negation_conflicts": []
     },
     {
-     "id": "N17",
+     "id": "N18",
      "section": "subjective",
-     "text": "Patient lives alone and has two cats named Holly and Tim.",
+     "text": "Patient lives alone with two cats named Holly and Tim.",
      "segment_ids": [
       "S90",
-      "S92"
+      "S92",
+      "S93"
      ],
      "link_method": "model",
      "support": 0.857,
@@ -1225,7 +1248,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N18",
+     "id": "N19",
      "section": "subjective",
      "text": "Patient works part-time as a lorry driver.",
      "segment_ids": [
@@ -1238,52 +1261,28 @@
      "negation_conflicts": []
     },
     {
-     "id": "N19",
-     "section": "subjective",
-     "text": "Patient used to smoke a pack a day for 25 years but stopped.",
-     "segment_ids": [
-      "S105",
-      "S107",
-      "S109"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
      "id": "N20",
      "section": "subjective",
-     "text": "Patient does not drink alcohol.",
+     "text": "Patient works during the day and does not drive at night.",
      "segment_ids": [
-      "S112"
+      "S100"
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [
+      "work"
+     ]
     },
     {
      "id": "N21",
      "section": "subjective",
-     "text": "Patient walks to the shops at least once a day.",
+     "text": "Patient used to smoke about a pack a day for 25 years.",
      "segment_ids": [
-      "S114"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N22",
-     "section": "objective",
-     "text": "Patient's chest, saturations, and blood pressure were all okay during the examination.",
-     "segment_ids": [
-      "S120"
+      "S106",
+      "S107",
+      "S109"
      ],
      "link_method": "model",
      "support": 0.833,
@@ -1292,15 +1291,56 @@
      "negation_conflicts": []
     },
     {
+     "id": "N22",
+     "section": "subjective",
+     "text": "Patient quit smoking and does not drink alcohol.",
+     "segment_ids": [
+      "S103",
+      "S112"
+     ],
+     "link_method": "model",
+     "support": 0.75,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
      "id": "N23",
+     "section": "subjective",
+     "text": "Patient exercises by walking to the shops once a day.",
+     "segment_ids": [
+      "S114",
+      "S116"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N24",
+     "section": "objective",
+     "text": "Physical examination of the chest and saturations were normal.",
+     "segment_ids": [
+      "S120"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N25",
      "section": "assessment",
-     "text": "The patient is likely experiencing a flare-up of heart failure.",
+     "text": "Heart failure flare-up is suspected.",
      "segment_ids": [
       "S117",
       "S118"
      ],
      "link_method": "model",
-     "support": 0.6,
+     "support": 0.75,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -1310,11 +1350,12 @@
      ]
     },
     {
-     "id": "N24",
+     "id": "N26",
      "section": "plan",
-     "text": "Increase the dose of furosemide to two tablets daily for the first few days.",
+     "text": "Increase furosemide dose to two tablets daily for the first few days.",
      "segment_ids": [
-      "S120"
+      "S120",
+      "S121"
      ],
      "link_method": "model",
      "support": 0.778,
@@ -1323,7 +1364,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N25",
+     "id": "N27",
      "section": "plan",
      "text": "Order a blood test to check for anemia and kidney function.",
      "segment_ids": [
@@ -1336,42 +1377,42 @@
      "negation_conflicts": []
     },
     {
-     "id": "N26",
+     "id": "N28",
      "section": "plan",
-     "text": "Order an echocardiogram of the heart.",
+     "text": "Schedule an echocardiogram to evaluate heart pumping efficiency.",
      "segment_ids": [
       "S123",
-      "S126"
+      "S125"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N27",
+     "id": "N29",
      "section": "plan",
-     "text": "Patient should return for a follow-up appointment in about one week.",
+     "text": "Follow up in about a week to review progress.",
      "segment_ids": [
       "S130"
      ],
      "link_method": "model",
-     "support": 0.4,
-     "status": "weak",
+     "support": 0.5,
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N28",
+     "id": "N30",
      "section": "plan",
-     "text": "Patient should call sooner if they experience worsening symptoms like breathlessness or chest pain.",
+     "text": "Patient instructed to call sooner if symptoms worsen.",
      "segment_ids": [
       "S132",
       "S133"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 0.6,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1385,6 +1426,29 @@
    "dropped": [],
    "trace": [
     {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "furosemide",
+      "drug_b": "aspirin"
+     },
+     "result_summary": "{\"drug_a\": \"furosemide\", \"drug_b\": \"aspirin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+    },
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "heart failure flare-up furosemide"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p67:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 6. Pharyngitis, PDF page 67\", \"section\": \"6. Pharyngitis\", \"text\": \"Symptoms usually develop 2–3 weeks after the initial symptoms of pharyngitis are evident. Ultimately, rheumatic fev..."
+    },
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "furosemide",
+      "drug_b": "aspirin"
+     },
+     "result_summary": "{\"drug_a\": \"furosemide\", \"drug_b\": \"aspirin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+    },
+    {
      "name": "search_guideline",
      "arguments": {
       "query": "heart failure flare-up furosemide dose"
@@ -1395,12 +1459,11 @@
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
-   "sentences": 28,
+   "sentences": 30,
    "unsupported_share": 0.0,
    "flags": 0,
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n",
- "order": 1
+ "reference_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n"
 }

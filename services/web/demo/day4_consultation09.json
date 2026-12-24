@@ -3,6 +3,7 @@
  "title": "Wheeze, salbutamol and prednisolone (UK mock consultation)",
  "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
  "has_audio": true,
+ "order": 2,
  "result": {
   "transcript": {
    "segments": [
@@ -881,12 +882,12 @@
     {
      "id": "N9",
      "section": "subjective",
-     "text": "The patient has no drug allergies.",
+     "text": "The patient has no known drug allergies.",
      "segment_ids": [
       "S43"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.667,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -924,13 +925,13 @@
     {
      "id": "N12",
      "section": "subjective",
-     "text": "The patient denies any chest pain, stating the tightness is not pain.",
+     "text": "The patient denies any chest pain, stating the tightness is more like a feeling of not getting a full breath.",
      "segment_ids": [
       "S53",
       "S54"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 0.778,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -940,27 +941,86 @@
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient is not short of breath at rest, but feels slightly short of breath when walking upstairs.",
+     "text": "The patient's shortness of breath is not present at rest but occurs when walking up stairs.",
      "segment_ids": [
       "S62",
-      "S63",
-      "S73"
+      "S72"
      ],
      "link_method": "model",
-     "support": 0.857,
-     "status": "supported",
+     "support": 0.714,
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
      "id": "N14",
+     "section": "objective",
+     "text": "The patient is 26 years old, born in 1992.",
+     "segment_ids": [
+      "S13"
+     ],
+     "link_method": "model",
+     "support": 0.4,
+     "status": "weak",
+     "missing_numbers": [
+      "1992"
+     ],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N15",
      "section": "assessment",
-     "text": "The patient has a cold with associated symptoms of wheezing and non-productive cough.",
+     "text": "The patient presents with symptoms of a cold and asthma exacerbation.",
      "segment_ids": [
       "S11",
+      "S24",
+      "S50",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 0.4,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
+     "section": "assessment",
+     "text": "The patient has a non-productive cough and shortness of breath.",
+     "segment_ids": [
       "S18",
-      "S21",
-      "S45"
+      "S50",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "plan",
+     "text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
+     "segment_ids": [
+      "S51",
+      "S56",
+      "S81",
+      "S91"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "plan",
+     "text": "The doctor will prescribe a five-day course of oral steroids.",
+     "segment_ids": [
+      "S80",
+      "S81"
      ],
      "link_method": "model",
      "support": 0.429,
@@ -969,70 +1029,11 @@
      "negation_conflicts": []
     },
     {
-     "id": "N15",
-     "section": "assessment",
-     "text": "The patient is experiencing an asthma exacerbation.",
-     "segment_ids": [
-      "S45",
-      "S51",
-      "S56"
-     ],
-     "link_method": "model",
-     "support": 0.667,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N16",
-     "section": "plan",
-     "text": "Prescribe Ventolin, Clenil, and Modulate inhalers.",
-     "segment_ids": [
-      "S51",
-      "S56",
-      "S81",
-      "S91"
-     ],
-     "link_method": "model",
-     "support": 0.6,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N17",
-     "section": "plan",
-     "text": "Prescribe a five-day course of tablets for asthma response.",
-     "segment_ids": [
-      "S81"
-     ],
-     "link_method": "model",
-     "support": 0.571,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N18",
-     "section": "plan",
-     "text": "Instruct the patient to take two tablets of steroids in the morning for five days.",
-     "segment_ids": [
-      "S81"
-     ],
-     "link_method": "model",
-     "support": 0.875,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
      "id": "N19",
      "section": "plan",
-     "text": "Advise the patient to use Ventolin as needed, and to seek medical attention if using it more than every three hours.",
+     "text": "The patient should take two tablets of the steroid in the morning for five days.",
      "segment_ids": [
-      "S82",
-      "S92",
-      "S94"
+      "S81"
      ],
      "link_method": "model",
      "support": 1.0,
@@ -1043,10 +1044,11 @@
     {
      "id": "N20",
      "section": "plan",
-     "text": "Prescribe a spacer to help medication reach the lungs.",
+     "text": "The patient should use a spacer with the inhalers.",
      "segment_ids": [
       "S90",
-      "S95"
+      "S95",
+      "S99"
      ],
      "link_method": "model",
      "support": 0.667,
@@ -1057,13 +1059,13 @@
     {
      "id": "N21",
      "section": "plan",
-     "text": "Instruct the patient to use the spacer with a couple of puffs and 5 to 10 breaths.",
+     "text": "The patient is advised to use Ventolin as needed (PRN).",
      "segment_ids": [
-      "S99",
-      "S100"
+      "S91",
+      "S92"
      ],
      "link_method": "model",
-     "support": 0.875,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1071,7 +1073,20 @@
     {
      "id": "N22",
      "section": "plan",
-     "text": "Advise the patient to self-certify for seven days of time off work and rest.",
+     "text": "The patient should seek medical attention if they use Ventolin more than every three hours.",
+     "segment_ids": [
+      "S94"
+     ],
+     "link_method": "model",
+     "support": 0.778,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N23",
+     "section": "plan",
+     "text": "The patient may be self-certified for seven days off work.",
      "segment_ids": [
       "S103"
      ],
@@ -1082,14 +1097,14 @@
      "negation_conflicts": []
     },
     {
-     "id": "N23",
+     "id": "N24",
      "section": "plan",
-     "text": "The patient should seek further medical attention if symptoms worsen, including shortness of breath, chest pain, or lightheadedness.",
+     "text": "The patient was advised to seek further medical attention if symptoms worsen.",
      "segment_ids": [
       "S105"
      ],
      "link_method": "model",
-     "support": 0.818,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1105,12 +1120,11 @@
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
-   "sentences": 23,
+   "sentences": 24,
    "unsupported_share": 0.0,
    "flags": 0,
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n",
- "order": 2
+ "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n"
 }

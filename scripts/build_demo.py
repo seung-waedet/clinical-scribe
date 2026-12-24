@@ -6,7 +6,9 @@ Each case: Whisper transcript of the real recording -> MedGemma note -> plan che
 mixed to mp3 on the Modal data volume so the page can play it. Needs the LLM app deployed.
 """
 
+import argparse
 import json
+from io import BytesIO
 from pathlib import Path
 
 import modal
@@ -29,11 +31,67 @@ PRIMOCK_CASES = {
 }
 AFRI_CASES = {"afd_007": "Yellow eyes and tiredness (Nigerian conversation, AfriSpeech-Dialog)"}
 
+# A made-up consultation voiced by macOS text-to-speech (the same lines the demo script reads live).
+# Generated here, not committed: no binaries in the repo, and anyone on a Mac can rebuild it.
+SYNTHETIC_CASES = {
+    "tts_warfarin_knee": (
+        "Knee pain, takes warfarin (made-up consultation, computer voices)",
+        [
+            ("Daniel", "Hello, what brings you in today?"),
+            (
+                "Samantha",
+                "My right knee has been really sore for about two weeks. I take warfarin for my heart rhythm.",
+            ),
+            ("Daniel", "Any swelling or injury?"),
+            ("Samantha", "No injury. A little swelling in the evenings."),
+            (
+                "Daniel",
+                "Okay. I think this is osteoarthritis. I will start ibuprofen four hundred milligrams three "
+                "times a day for one week, and I will see you again in two weeks.",
+            ),
+        ],
+    )
+}
+
+# Page order; the first case is the one the demo opens on.
+ORDER = ["day1_consultation09", "tts_warfarin_knee", "day1_consultation06", "day4_consultation09", "afd_007"]
+
 
 def primock_transcript(cid: str) -> Transcript:
     hyps = json.loads((ASR / "primock57__whisper.json").read_text())
     channels = {spk: [TimedText(**s) for s in hyps[f"{cid}_{spk}"]] for spk in ("doctor", "patient")}
     return merge_channels(channels, asr_model="Whisper large-v3")
+
+
+def synthetic_audio(dialogue: list[tuple[str, str]]) -> bytes:
+    """Voice each line with macOS `say`, then join them into one 16 kHz mono wav."""
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        parts = []
+        for i, (voice, line) in enumerate(dialogue):
+            aiff, wav = Path(tmp) / f"{i}.aiff", Path(tmp) / f"{i}.wav"
+            subprocess.run(["say", "-v", voice, "-o", str(aiff), line], check=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(aiff), "-ar", "16000", "-ac", "1", str(wav)],
+                           check=True)  # fmt: skip
+            parts.append(wav)
+        listing = Path(tmp) / "list.txt"
+        listing.write_text("".join(f"file '{p}'\n" for p in parts))
+        out = Path(tmp) / "all.wav"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+                        "-c", "copy", str(out)], check=True)  # fmt: skip
+        return out.read_bytes()
+
+
+def synthetic_transcript(case_id: str, dialogue: list[tuple[str, str]]) -> Transcript:
+    """Upload the voiced consultation to the data volume and transcribe it with the deployed Whisper."""
+    audio = synthetic_audio(dialogue)
+    vol = modal.Volume.from_name("clinical-scribe-data")
+    with vol.batch_upload(force=True) as batch:
+        batch.put_file(BytesIO(audio), f"synthetic/{case_id}.wav")
+    segs = modal.Cls.from_name("clinical-scribe-asr", "Whisper")().transcribe.remote(audio)
+    return merge_channels({"speaker": [TimedText(**s) for s in segs]}, asr_model="Whisper large-v3")
 
 
 def afri_transcript(item_id: str) -> Transcript:
@@ -42,6 +100,9 @@ def afri_transcript(item_id: str) -> Transcript:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cases", nargs="+", default=ORDER, help="rebuild only these cases")
+    wanted = set(ap.parse_args().cases)
     DEMO_DIR.mkdir(parents=True, exist_ok=True)
     client = ModalChatClient()
     mix = modal.Function.from_name("clinical-scribe-web", "prepare_demo_audio")
@@ -51,7 +112,15 @@ def main() -> None:
     jobs += [(iid, title, afri_transcript(iid), [f"afrispeech_dialog/{iid}.wav"],
               "Source: AfriSpeech-Dialog (Intron Health), CC BY-NC-SA 4.0. Simulated consultation.")
              for iid, title in AFRI_CASES.items()]  # fmt: skip
-    for order, (case_id, title, transcript, sources, credit) in enumerate(jobs):
+    jobs += [(cid, title, None, [f"synthetic/{cid}.wav"],
+              "Made-up consultation voiced by macOS text-to-speech for this demo. No real patient.")
+             for cid, (title, _) in SYNTHETIC_CASES.items()]  # fmt: skip
+    for case_id, title, transcript, sources, credit in jobs:
+        if case_id not in wanted:
+            continue
+        if case_id in SYNTHETIC_CASES:
+            transcript = synthetic_transcript(case_id, SYNTHETIC_CASES[case_id][1])
+        order = ORDER.index(case_id)
         result = pipeline.run(transcript, client, progress=lambda s, c=case_id: print(f"  {c}: {s}"))
         mix.remote(case_id, sources)
         case = {

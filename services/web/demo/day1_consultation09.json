@@ -3,6 +3,7 @@
  "title": "Burning when passing urine, 19-year-old (UK mock consultation)",
  "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
  "has_audio": true,
+ "order": 0,
  "result": {
   "transcript": {
    "segments": [
@@ -857,13 +858,13 @@
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient denies vaginal discharge.",
+     "text": "The patient denies any discharge from the lower genital area.",
      "segment_ids": [
       "S39"
      ],
      "link_method": "model",
-     "support": 0.5,
-     "status": "supported",
+     "support": 0.25,
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
@@ -909,56 +910,60 @@
     {
      "id": "N17",
      "section": "subjective",
-     "text": "The patient reports a history of IBS.",
+     "text": "The patient denies any other medical problems.",
      "segment_ids": [
-      "S56",
-      "S57",
+      "S47",
       "S58"
-     ],
-     "link_method": "matcher",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N18",
-     "section": "subjective",
-     "text": "The patient has an allergy to clindamycin.",
-     "segment_ids": [
-      "S62"
      ],
      "link_method": "model",
      "support": 1.0,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "allergi",
-      "clindamycin"
+      "other"
      ]
     },
     {
-     "id": "N19",
+     "id": "N18",
      "section": "subjective",
-     "text": "The patient experiences swelling when taking clindamycin.",
+     "text": "The patient has a history of IBS.",
      "segment_ids": [
-      "S64"
+      "S58"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N20",
+     "id": "N19",
      "section": "subjective",
-     "text": "The patient lives in a flat near college with friends.",
+     "text": "The patient recently tried over-the-counter bicarbonate without relief.",
      "segment_ids": [
-      "S69"
+      "S60"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "bicarbon",
+      "counter",
+      "tri"
+     ]
+    },
+    {
+     "id": "N20",
+     "section": "subjective",
+     "text": "The patient has an allergy to clindamycin causing swelling.",
+     "segment_ids": [
+      "S63",
+      "S64",
+      "S65"
+     ],
+     "link_method": "matcher",
+     "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -966,7 +971,20 @@
     {
      "id": "N21",
      "section": "subjective",
-     "text": "The patient is a biology student.",
+     "text": "The patient does not have a family history of kidney, bladder, bowel, or gut issues.",
+     "segment_ids": [
+      "S67"
+     ],
+     "link_method": "model",
+     "support": 0.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N22",
+     "section": "subjective",
+     "text": "The patient is a student studying biology.",
      "segment_ids": [
       "S72",
       "S74"
@@ -978,7 +996,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N22",
+     "id": "N23",
      "section": "subjective",
      "text": "The patient does not smoke.",
      "segment_ids": [
@@ -991,7 +1009,7 @@
      "negation_conflicts": []
     },
     {
-     "id": "N23",
+     "id": "N24",
      "section": "subjective",
      "text": "The patient drinks alcohol socially.",
      "segment_ids": [
@@ -1004,34 +1022,14 @@
      "negation_conflicts": []
     },
     {
-     "id": "N24",
-     "section": "subjective",
-     "text": "The patient tried over-the-counter bicarbonate for the pain.",
-     "segment_ids": [
-      "S60"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "bicarbon",
-      "counter",
-      "pain",
-      "tri"
-     ]
-    },
-    {
      "id": "N25",
      "section": "assessment",
-     "text": "The patient has symptoms suggestive of a simple urinary tract infection (UTI).",
+     "text": "The patient likely has a simple urinary tract infection or bladder infection.",
      "segment_ids": [
-      "S83",
-      "S84",
-      "S85"
+      "S83"
      ],
-     "link_method": "matcher",
-     "support": 0.857,
+     "link_method": "model",
+     "support": 0.833,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1039,31 +1037,18 @@
     {
      "id": "N26",
      "section": "plan",
-     "text": "A course of antibiotics (nitrofurantoin or trimethoprim) is prescribed.",
+     "text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
      "segment_ids": [
       "S84"
      ],
      "link_method": "model",
-     "support": 0.6,
+     "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
      "id": "N27",
-     "section": "plan",
-     "text": "The antibiotic course is for three days, one tablet twice daily.",
-     "segment_ids": [
-      "S84"
-     ],
-     "link_method": "model",
-     "support": 0.875,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N28",
      "section": "plan",
      "text": "The patient is advised to drink plenty of fluids.",
      "segment_ids": [
@@ -1076,9 +1061,9 @@
      "negation_conflicts": []
     },
     {
-     "id": "N29",
+     "id": "N28",
      "section": "plan",
-     "text": "The patient can try cranberry juice.",
+     "text": "The patient may try cranberry juice to help flush out the infection.",
      "segment_ids": [
       "S85"
      ],
@@ -1089,28 +1074,28 @@
      "negation_conflicts": []
     },
     {
-     "id": "N30",
+     "id": "N29",
      "section": "plan",
-     "text": "The patient should call the office or return if symptoms do not improve by the end of the week.",
+     "text": "The patient should call or return if symptoms do not improve by the end of the week.",
      "segment_ids": [
       "S86",
       "S87"
      ],
      "link_method": "model",
-     "support": 0.571,
+     "support": 0.667,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N31",
+     "id": "N30",
      "section": "plan",
-     "text": "The patient should seek care if they develop high temperatures or back pain.",
+     "text": "The patient should call if they develop high temperatures or back pain.",
      "segment_ids": [
       "S88"
      ],
      "link_method": "model",
-     "support": 0.571,
+     "support": 0.833,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -1120,12 +1105,12 @@
      ]
     },
     {
-     "id": "N32",
+     "id": "N31",
      "section": "plan",
-     "text": "The patient should avoid sexual intercourse for the next week.",
+     "text": "The patient should avoid sexual activity for the next week.",
      "segment_ids": [
-      "S91",
-      "S92"
+      "S89",
+      "S91"
      ],
      "link_method": "model",
      "support": 0.6,
@@ -1134,9 +1119,9 @@
      "negation_conflicts": []
     },
     {
-     "id": "N33",
+     "id": "N32",
      "section": "plan",
-     "text": "The patient is advised to continue using barrier contraception.",
+     "text": "The patient should continue using barrier contraception.",
      "segment_ids": [
       "S92"
      ],
@@ -1151,68 +1136,25 @@
    "attempts": 1
   },
   "check": {
-   "flags": [
-    {
-     "kind": "guideline",
-     "severity": "caution",
-     "message": "The recommended duration for nitrofurantoin in simple UTIs is 5 days, while the plan specifies 3 days. This may be insufficient for some patients.",
-     "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-     "citation": {
-      "source_id": "who-aware:p294:1",
-      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 294",
-      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
-      "url": "https://iris.who.int/handle/10665/365237",
-      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs."
-     },
-     "calculation": null
-    }
-   ],
+   "flags": [],
    "dropped": [],
    "trace": [
     {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "nitrofurantoin",
-      "drug_b": "trimethoprim"
-     },
-     "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"trimethoprim\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
-    },
-    {
      "name": "search_guideline",
      "arguments": {
-      "query": "simple UTI nitrofurantoin duration"
+      "query": "simple urinary tract infection nitrofurantoin trimethoprim duration"
      },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p305:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 305\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"Nitrofurantoin still has activity against most isolates producing ESBL (231..."
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "simple UTI trimethoprim duration"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p188:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 188\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \"Salmonella spp., Shigella spp.) -----------------..."
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "The recommended duration for nitrofurantoin in simple UTIs is 5 days, while the plan specifies 3 days. This may be insufficient for some patients.",
-      "passage_id": "who-aware:p294:1",
-      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true}"
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p297:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 297\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Lower urinary tract infection Urinary tract infection • Page 2 of 2 Treat..."
     }
    ],
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
-   "sentences": 33,
+   "sentences": 32,
    "unsupported_share": 0.0,
-   "flags": 1,
+   "flags": 0,
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "3/7 hx of dysuria and suprapubic pain. Nil frequency. Brief episode of haematuria, now resolved. Foul smelling.\nAbdo pain - cramping, nil radiating \nNil nausea/vomiting. Nil fever. Nil bowel sx\nCurrently sexually active - with regular partner for 2/12. No previous STD screen. Nil PV discharge. LMP 2/52 ago. \n\nPMH: IBS\nDH: Nil regular \nAllergic to clindamycin \nFH: Nil regular \nSH: lives in a flat with friends, student in Biology, nil smoking, social EtOH at weekends\n\nImp: UTI/cystitis \n\nPlan:\n1.\tNitrofurantoin abx for 3/7\n2.\tPush fluids\n3.\tTrial cranberry juice \n4.\tPregnancy test to exclude pregnancy \n5.\tReview in 3d if no better, or earlier if worsening sx (fevers, back pain, vomiting, more unwell)\n",
- "order": 0
+ "reference_note": "3/7 hx of dysuria and suprapubic pain. Nil frequency. Brief episode of haematuria, now resolved. Foul smelling.\nAbdo pain - cramping, nil radiating \nNil nausea/vomiting. Nil fever. Nil bowel sx\nCurrently sexually active - with regular partner for 2/12. No previous STD screen. Nil PV discharge. LMP 2/52 ago. \n\nPMH: IBS\nDH: Nil regular \nAllergic to clindamycin \nFH: Nil regular \nSH: lives in a flat with friends, student in Biology, nil smoking, social EtOH at weekends\n\nImp: UTI/cystitis \n\nPlan:\n1.\tNitrofurantoin abx for 3/7\n2.\tPush fluids\n3.\tTrial cranberry juice \n4.\tPregnancy test to exclude pregnancy \n5.\tReview in 3d if no better, or earlier if worsening sx (fevers, back pain, vomiting, more unwell)\n"
 }

@@ -26,6 +26,9 @@ class Evidence:
     flags: list[Flag] = field(default_factory=list)
     dropped: list[DroppedFlag] = field(default_factory=list)
     plan: list[str] = field(default_factory=list)  # the note's Plan sentences; flags must quote one
+    # passage id -> the problem it evidences ("interaction:ibuprofen+warfarin", "dose:ibuprofen").
+    # Lets merged runs show one flag per problem even when each run cites a different label.
+    problem_of: dict[str, str] = field(default_factory=dict)
 
     def show(self, passages: list[Passage]) -> list[dict]:
         for p in passages:
@@ -41,6 +44,8 @@ def lookup_interactions(ev: Evidence, drug_a: str, drug_b: str) -> dict:
     hits = interaction_passages(a, b)
     hits.sort(key=lambda p: PRIORITY.get(p.section, 9))
     hits = hits[:MAX_PASSAGES_PER_CALL]
+    pair = "+".join(sorted((a.generic.lower(), b.generic.lower())))
+    ev.problem_of.update({p.id: f"interaction:{pair}" for p in hits})
     return {
         "drug_a": a.generic,
         "drug_b": b.generic,
@@ -58,6 +63,7 @@ def check_dose(ev: Evidence, drug: str, dose_mg: float, times_per_day: float) ->
         label = get_label(out["drug"])
         pid = out["passage"]["passage_id"]
         ev.show([p for p in label.passages if p.id == pid])
+        ev.problem_of[pid] = f"dose:{out['drug'].lower()}"
     ev.calculations.append(out)
     return out
 
@@ -127,8 +133,11 @@ def report_flag(
         # Frequency is often words or shorthand ("twice daily", "tds"); the strength is what got made up.
         if _num(calc["inputs"]["dose_mg"]) not in numbers(plan_text):
             return reject("the mg dose used in check_dose must be stated in plan_text, not assumed")
-    if any(f.citation.source_id == passage_id and f.kind == kind for f in ev.flags):
-        return {"accepted": True, "note": "duplicate of an existing flag"}
+    problem = ev.problem_of.get(passage_id)
+    if any(f.kind == kind and (f.citation.source_id == passage_id or
+                               (problem and ev.problem_of.get(f.citation.source_id) == problem))
+           for f in ev.flags):  # fmt: skip
+        return {"accepted": True, "note": "already flagged; one flag per problem"}
     ev.flags.append(
         Flag(
             kind=kind,

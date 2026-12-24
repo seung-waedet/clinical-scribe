@@ -228,3 +228,17 @@ def test_same_problem_from_both_runs_is_shown_once():
     result = check_plan(note, client, runs=2)
     assert len(result.flags) == 1
     assert sorted({r["seed"] for r in client.requests}) == [0, 1]
+
+
+def test_one_interaction_cited_from_both_labels_is_one_flag():
+    ev = Evidence(plan=["Start ibuprofen 400 mg three times daily."])
+    passages = lookup_interactions(ev, "warfarin", "ibuprofen")["passages"]
+    by_label = {}
+    for p in passages:
+        by_label.setdefault(":".join(p["passage_id"].split(":")[:2]), p)
+    assert len(by_label) >= 2, "test needs passages from both labels"
+    for p in list(by_label.values())[:2]:
+        quote = " ".join(ev.passages[p["passage_id"]].text.split()[:10])
+        report_flag(ev, "interaction", "warning", "bleeding", "Start ibuprofen 400 mg three times daily.",
+                    p["passage_id"], quote)  # fmt: skip
+    assert len(ev.flags) == 1

@@ -44,10 +44,12 @@ def _summarise(result: dict) -> str:
     return text if len(text) <= 300 else text[:300] + "..."
 
 
-def _flag_key(f: Flag) -> tuple[str, str, str]:
-    """Same problem = same kind, same source document, same plan line (passages may differ)."""
+def _problem_key(f: Flag, ev: Evidence) -> str:
+    """One flag per problem: interactions by drug pair, doses by drug, guideline by source and plan line."""
+    if f.kind in ("interaction", "dose") and f.citation.source_id in ev.problem_of:
+        return ev.problem_of[f.citation.source_id]
     source_doc = ":".join(f.citation.source_id.split(":")[:2])  # fda:<set_id> or who-aware:p<page>
-    return f.kind, source_doc, " ".join(f.plan_text.lower().split())
+    return f"{f.kind}:{source_doc}:{' '.join(f.plan_text.lower().split())}"
 
 
 def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int = 0) -> CheckResult:
@@ -56,19 +58,19 @@ def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int 
         return CheckResult(flags=[], model=client.model)
     with ThreadPoolExecutor(runs) as pool:
         results = list(pool.map(lambda i: _check_once(note, client, base_seed + i), range(runs)))
-    flags: dict[tuple[str, str, str], Flag] = {}
-    for r in results:
+    flags: dict[str, Flag] = {}
+    for r, ev in results:
         for f in r.flags:
-            flags.setdefault(_flag_key(f), f)
+            flags.setdefault(_problem_key(f, ev), f)
     return CheckResult(
         flags=list(flags.values()),
-        dropped=[d for r in results for d in r.dropped],
-        trace=[t for r in results for t in r.trace],
+        dropped=[d for r, _ in results for d in r.dropped],
+        trace=[t for r, _ in results for t in r.trace],
         model=client.model,
     )
 
 
-def _check_once(note: Note, client: ChatClient, seed: int) -> CheckResult:
+def _check_once(note: Note, client: ChatClient, seed: int) -> tuple[CheckResult, Evidence]:
     ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)])
     trace: list[ToolCallRecord] = []
     messages: list[dict] = [
@@ -102,4 +104,4 @@ def _check_once(note: Note, client: ChatClient, seed: int) -> CheckResult:
                 "tool_call_id": call.get("id", name),
                 "content": json.dumps(result, ensure_ascii=False),
             })  # fmt: skip
-    return CheckResult(flags=ev.flags, dropped=ev.dropped, trace=trace, model=client.model)
+    return CheckResult(flags=ev.flags, dropped=ev.dropped, trace=trace, model=client.model), ev
