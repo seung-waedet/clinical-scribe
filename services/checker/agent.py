@@ -67,7 +67,17 @@ def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int 
         dropped=[d for r, _ in results for d in r.dropped],
         trace=[t for r, _ in results for t in r.trace],
         model=client.model,
+        **_coverage([ev for _, ev in results]),
     )
+
+
+def _coverage(evs: list[Evidence]) -> dict[str, list[str]]:
+    """Drugs whose label any run read, and names no run could resolve (case-insensitive)."""
+    checked = set().union(*(ev.checked for ev in evs))
+    unknown = {n.lower(): n for ev in evs for n in ev.unknown}
+    for name in checked:
+        unknown.pop(name, None)
+    return {"checked_drugs": sorted(checked), "unknown_drugs": sorted(unknown.values(), key=str.lower)}
 
 
 def _check_once(note: Note, client: ChatClient, seed: int) -> tuple[CheckResult, Evidence]:
@@ -104,4 +114,7 @@ def _check_once(note: Note, client: ChatClient, seed: int) -> tuple[CheckResult,
                 "tool_call_id": call.get("id", name),
                 "content": json.dumps(result, ensure_ascii=False),
             })  # fmt: skip
-    return CheckResult(flags=ev.flags, dropped=ev.dropped, trace=trace, model=client.model), ev
+    result = CheckResult(
+        flags=ev.flags, dropped=ev.dropped, trace=trace, model=client.model, **_coverage([ev])
+    )
+    return result, ev

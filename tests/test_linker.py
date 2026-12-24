@@ -63,3 +63,20 @@ def test_flipped_negation_is_never_supported(uti_transcript):
     s = _one(uti_transcript, "Fever and back pain.", ["S6"], "No fever, no back pain")
     assert s.status != SupportStatus.SUPPORTED
     assert set(s.negation_conflicts) == {"fever", "back", "pain"}
+
+
+def test_relink_reproduces_a_saved_note(uti_transcript):
+    """A note saved to JSON and re-linked gives the same result, so the report can re-score saved runs."""
+    from contracts import Note
+    from services.scribe.linker import relink
+
+    drafts = [
+        DraftSentence(
+            Section.SUBJECTIVE, "Burning when passing urine for three days.", ("S4",), "burning feeling"
+        ),
+        DraftSentence(Section.SUBJECTIVE, "Fever and back pain.", ("S6",)),
+        DraftSentence(Section.PLAN, "Nitrofurantoin 100 mg twice a day for three days.", ("S99",)),
+    ]
+    note = link(drafts, uti_transcript, "m").model_copy(update={"attempts": 2})
+    saved = Note.model_validate_json(note.model_dump_json())
+    assert relink(saved, uti_transcript) == note

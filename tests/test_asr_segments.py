@@ -48,3 +48,12 @@ def test_loudness_normalisation_lifts_quiet_audio_without_clipping():
     assert np.sqrt(np.mean(out**2)) > 0.5 * TARGET_RMS
     assert np.abs(out).max() <= 0.99
     assert np.array_equal(normalise_loudness(np.zeros(10, dtype=np.float32)), np.zeros(10, dtype=np.float32))
+
+
+def test_group_words_splits_at_sentence_ends_and_caps_length():
+    """One note line should link to one utterance, not a 20 s run-on."""
+    w = [TimedText(0.0, 0.3, "Hello."), TimedText(0.35, 0.6, "Any"), TimedText(0.65, 0.9, "fever?"),
+         TimedText(0.95, 1.2, "No.")]  # fmt: skip
+    assert [g.text for g in group_words(w)] == ["Hello.", "Any fever?", "No."]
+    run_on = [TimedText(i * 0.5, i * 0.5 + 0.4, "word") for i in range(40)]  # 20 s, no pauses, no punctuation
+    assert max(g.end - g.start for g in group_words(run_on)) <= 10.0

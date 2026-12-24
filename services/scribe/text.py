@@ -268,10 +268,38 @@ def contains_verbatim(haystack: str, needle: str) -> bool:
     return bool(n) and n in squash(haystack)
 
 
-# Negation, NegEx-style but minimal: a negator negates the rest of its clause.
+# Negation, NegEx-style (Chapman et al. 2001) with a phrase scope instead of a clause scope.
+# Whisper often drops punctuation, so "no injury a little swelling" must not negate "swelling".
+# A negator covers the next phrase: it reaches past function words to the first content word,
+# runs over adjacent content words ("no back pain"), carries across "or"/"and"/"nor"
+# ("no fever or chills"), and stops at any other function word or punctuation. Stopping early only
+# turns a line amber (check this); running on too far could turn a wrong line green, so scope is tight.
 NEGATORS = frozenset({"no", "not", "nil", "denies", "denied", "deny", "without", "never", "negative",
                       "none", "nor", "t", "nothing", "absent"})  # fmt: skip
+_CONJUNCTIONS = frozenset({"or", "and", "nor"})
+MAX_NEGATED_WORDS = 6  # NegEx caps its scope at a few words; a symptom list rarely runs longer
 _CLAUSE_SPLIT = re.compile(r"(?<=[.,;!?])|\bbut\b|\bhowever\b")
+
+
+def _negated_flags(clause: str) -> list[tuple[str, bool]]:
+    """(content token, negated) for each content word of one clause, in order."""
+    out: list[tuple[str, bool]] = []
+    scope = 0  # content words the current negation may still cover
+    reached = False  # the scope has reached its first content word
+    for w in words(clause):
+        if w in NEGATORS:
+            scope, reached = MAX_NEGATED_WORDS, False
+            continue
+        toks = content_tokens(w)
+        if not toks:
+            if reached and w not in _CONJUNCTIONS:
+                scope = 0
+            continue
+        out.extend((tok, scope > 0) for tok in toks)
+        if scope:
+            scope -= 1
+            reached = True
+    return out
 
 
 def polarity(text: str, skip_questions: bool = False) -> dict[str, set[bool]]:
@@ -285,13 +313,8 @@ def polarity(text: str, skip_questions: bool = False) -> dict[str, set[bool]]:
             continue
         if skip_questions and clause.strip().endswith("?"):
             continue
-        negated = False
-        for w in words(clause):
-            if w in NEGATORS:
-                negated = True
-                continue
-            for tok in content_tokens(w):
-                out.setdefault(tok, set()).add(negated)
+        for tok, negated in _negated_flags(clause):
+            out.setdefault(tok, set()).add(negated)
     return out
 
 

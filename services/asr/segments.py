@@ -8,7 +8,11 @@ from contracts import Segment, Transcript
 
 SAMPLE_RATE = 16_000
 PAUSE_SPLIT_S = 0.8  # a silence this long ends a segment
-MAX_SEGMENT_S = 20.0
+# A segment is what a note line links to, so it should be about one utterance. Subtitle practice
+# caps a block at about 7 s; 10 s keeps a long sentence whole while stopping 20 s run-ons when the
+# recogniser gives no punctuation and speakers leave no pause.
+MAX_SEGMENT_S = 10.0
+_SENTENCE_END = (".", "?", "!")
 
 
 @dataclass(frozen=True)
@@ -21,13 +25,14 @@ class TimedText:
 def group_words(
     words: list[TimedText], pause: float = PAUSE_SPLIT_S, max_len: float = MAX_SEGMENT_S
 ) -> list[TimedText]:
-    """Join word-level timestamps into utterance-like segments, split on pauses."""
+    """Join word-level timestamps into utterance-like segments, split on pauses and sentence ends."""
     out: list[TimedText] = []
     cur: list[TimedText] = []
     for w in words:
         if not w.text.strip():
             continue
-        if cur and (w.start - cur[-1].end > pause or w.end - cur[0].start > max_len):
+        ends_sentence = bool(cur) and cur[-1].text.strip().endswith(_SENTENCE_END)
+        if cur and (ends_sentence or w.start - cur[-1].end > pause or w.end - cur[0].start > max_len):
             out.append(TimedText(cur[0].start, cur[-1].end, " ".join(x.text.strip() for x in cur)))
             cur = []
         cur.append(w)

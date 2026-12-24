@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-24 12:32 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 12:50 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 

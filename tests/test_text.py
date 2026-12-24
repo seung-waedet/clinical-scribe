@@ -37,3 +37,26 @@ def test_questions_are_not_evidence_in_strict_scoring():
 
     assert score("Fever and back pain.", "Any fever or back pain?", strict=True).coverage == 0
     assert score("Fever and back pain.", "Any fever or back pain?").coverage == 1
+
+
+def test_negation_stops_at_the_end_of_its_phrase():
+    """Whisper drops punctuation: 'no injury a little swelling' denies the injury, not the swelling."""
+    from services.scribe.text import negation_conflicts, polarity
+
+    src = "No injury a little swelling in the evenings."
+    assert polarity(src)["swell"] == {False}
+    assert negation_conflicts("The patient denies any swelling or injury.", src) == ["swell"]
+    assert negation_conflicts("The patient reports a little swelling in the evenings.", src) == []
+    # a negation does not reach into the next unpunctuated sentence
+    assert (
+        negation_conflicts("Start ibuprofen 400 milligrams.", "no injury I'll start ibuprofen 400 milligrams")
+        == []
+    )
+
+
+def test_negation_carries_across_a_symptom_list():
+    from services.scribe.text import negation_conflicts
+
+    assert negation_conflicts("No chills.", "I have no fever or chills") == []
+    assert negation_conflicts("Chills since Monday.", "I have no fever or chills") == ["chill"]
+    assert negation_conflicts("No blood in the urine.", "there's no blood in my urine") == []

@@ -87,7 +87,7 @@ button, select { font: inherit; }
 .btn-primary:hover { background: #0b5a5e; border-color: #0b5a5e; }
 .btn[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
 .btn:disabled { opacity: 0.55; cursor: progress; }
-select.btn { padding-right: var(--space-5); }
+select.btn { padding-right: var(--space-5); max-width: 100%; min-width: 0; text-overflow: ellipsis; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .status-line {
@@ -166,6 +166,8 @@ main {
 .tag.supported { color: var(--accent); }
 .tag.weak { color: var(--weak); }
 .tag.unsupported { color: var(--bad); font-weight: 600; }
+.why { display: block; font-family: var(--font-ui); font-size: var(--step--1); color: var(--weak); margin-top: var(--space-1); }
+.coverage { color: var(--ink-2); font-size: var(--step--1); }
 .empty-section { color: var(--ink-2); font-family: var(--font-ui); font-size: var(--step--1); }
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--step--1); color: var(--ink-2); padding: 0 var(--space-5) var(--space-3); }
@@ -215,6 +217,12 @@ td.num, th.num { text-align: right; }
   .seg { grid-template-columns: 3rem 1fr; }
   .seg .who { grid-column: 2; grid-row: 1; }
   .seg .text { grid-column: 1 / -1; }
+}
+
+/* Narrow screens: keep the columns that answer the question, drop the counts. */
+@media (max-width: 600px) {
+  #asr th:nth-child(n+5), #asr td:nth-child(n+5),
+  #notes th:nth-child(4), #notes td:nth-child(4) { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

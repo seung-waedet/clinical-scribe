@@ -16,7 +16,7 @@ const FLAG_ICON = { warning: "alert-octagon", caution: "alert-triangle", info: "
 const KIND_LABEL = { interaction: "Interaction", dose: "Dose", guideline: "Guideline fit" };
 const POLL_MS = 2000;
 
-const state = { result: null, caseId: null, recorder: null, chunks: [] };
+const state = { result: null, caseId: null, recorder: null, chunks: [], segStart: {} };
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -102,8 +102,9 @@ function renderNote(note, metrics) {
         li.classList.add("active");
         highlight(s.segment_ids);
       };
+      const first = state.segStart[s.segment_ids[0]];
       const tagText = linked
-        ? `${s.status === "weak" ? "Check: " : ""}${s.segment_ids.join(", ")}`
+        ? `${s.status === "weak" ? "Check, " : ""}${first === undefined ? "" : mmss(first)}`
         : STATUS_LABEL.unsupported;
       const li = el("li", {
           class: `sent ${s.status}`,
@@ -113,7 +114,7 @@ function renderNote(note, metrics) {
           onclick: linked ? select : null,
           onkeydown: linked ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } } : null,
         },
-        el("span", {}, s.text),
+        el("span", {}, s.text, s.status === "weak" ? el("span", { class: "why" }, weakReason(s)) : null),
         el("span", { class: `tag ${s.status}` }, tagText));
       list.append(li);
     }
@@ -121,6 +122,29 @@ function renderNote(note, metrics) {
   }
   const pct = Math.round((metrics?.unsupported_share ?? 0) * 100);
   $("#n-meta").textContent = `${note.sentences.length} lines, ${pct}% without a source`;
+}
+
+/* Why a line is amber, in words a reader can act on. */
+function weakReason(s) {
+  if (s.negation_conflicts.length) return "The transcript may say the opposite. Check the source.";
+  if (s.missing_numbers.length) return `Number not found in the transcript: ${s.missing_numbers.join(", ")}.`;
+  return "Only partly matches what was said.";
+}
+
+const STEP_TEXT = {
+  lookup_interactions: (a) => `Looked up ${a.drug_a} with ${a.drug_b} in the FDA labels`,
+  check_dose: (a) => `Checked the daily dose of ${a.drug}`,
+  search_guideline: (a) => `Searched the WHO antibiotic book for “${a.query ?? ""}”`,
+  calculate: (a) => `Ran the ${a.name ?? ""} calculator`,
+  report_flag: () => "Raised a flag",
+};
+
+function stepText(t) {
+  const describe = STEP_TEXT[t.name];
+  let text = describe ? describe(t.arguments || {}) : t.name;
+  const err = /"error": "([^"]+)"/.exec(t.result_summary || "");
+  if (err) text += `: ${err[1]}`;
+  return text;
 }
 
 /* Plan review */
@@ -131,9 +155,14 @@ function renderReview(check) {
     el("p", { class: "sub" },
       "Interactions and doses from US FDA drug labels, antibiotic choices from the WHO AWaRe book. A flag is only shown when its quote matches the source word for word.")
   );
+  const checked = check.checked_drugs || [];
+  const unknown = check.unknown_drugs || [];
   if (!check.flags.length) {
-    box.append(el("p", { class: "no-flags" }, "No cited problems found in the plan."));
+    box.append(el("p", { class: "no-flags" },
+      checked.length ? "No cited problems found in what it could check." : "Nothing in the plan was checked against a drug label."));
   }
+  if (checked.length) box.append(el("p", { class: "coverage" }, `Labels read: ${checked.join(", ")}.`));
+  if (unknown.length) box.append(el("p", { class: "coverage" }, `Could not check (no FDA label found): ${unknown.join(", ")}.`));
   for (const f of check.flags) {
     const calc = f.calculation
       ? el("p", { class: "calc" },
@@ -153,8 +182,8 @@ function renderReview(check) {
   const steps = check.trace.length;
   box.append(
     el("details", { class: "trace" },
-      el("summary", {}, `How the checker worked: ${steps} tool calls, ${check.dropped.length} uncited flags rejected`),
-      el("ol", {}, check.trace.map((t) => el("li", {}, `${t.name}(${JSON.stringify(t.arguments)})`)),
+      el("summary", {}, `How the checker worked: ${steps} steps, ${check.dropped.length} flags rejected for a missing or wrong quote`),
+      el("ol", {}, check.trace.map((t) => el("li", {}, stepText(t))),
         check.dropped.map((d) => el("li", {}, `Rejected: ${d.raw.message || "flag"}: ${d.reason}`))))
   );
   refreshIcons();
@@ -162,6 +191,7 @@ function renderReview(check) {
 
 function render(result) {
   state.result = result;
+  state.segStart = Object.fromEntries(result.transcript.segments.map((g) => [g.id, g.start]));
   renderTranscript(result.transcript);
   renderNote(result.note, result.metrics);
   renderReview(result.check);
@@ -199,7 +229,7 @@ async function poll(jobId) {
     if (job.status === "done") return job.result;
     if (job.status === "error") throw new Error(job.error);
     const elapsed = mmss((Date.now() - started) / 1000);
-    // Measured 24 Dec 2026: MedGemma cold start 2 to 5.5 min; a warm run takes about 1 min.
+    // Measured 24 Dec 2026: MedGemma cold start 2 to 5.5 min; a warm run took 42 s.
     setStatus(`Working: ${job.stage} (${elapsed}). After an idle spell the first run can take up to 5 minutes while the GPUs start.`);
     await new Promise((r) => setTimeout(r, POLL_MS));
   }
@@ -273,6 +303,13 @@ async function init() {
     if (!p.src) p.src = `/api/demos/${state.caseId}/audio`;
     p.paused ? p.play() : p.pause();
   });
+  const playLabel = (playing) => {
+    $("#play-btn").replaceChildren(el("i", { "data-lucide": playing ? "pause" : "play", "aria-hidden": "true" }),
+      playing ? "Pause recording" : "Play recording");
+    refreshIcons();
+  };
+  $("#player").addEventListener("play", () => playLabel(true));
+  $("#player").addEventListener("pause", () => playLabel(false));
   $("#demo-select").addEventListener("change", (e) => loadCase(e.target.value));
 
   const res = await fetch("/api/demos");

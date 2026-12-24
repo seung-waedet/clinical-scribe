@@ -57,6 +57,9 @@ ALIASES = {
     "macrobid": "nitrofurantoin",
     "macrodantin": "nitrofurantoin",
     "ventolin": "albuterol",
+    "clenil": "beclomethasone",
+    "clenil modulite": "beclomethasone",
+    "qvar": "beclomethasone",
     "pred": "prednisolone",
 }
 

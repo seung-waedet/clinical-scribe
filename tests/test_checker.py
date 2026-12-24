@@ -242,3 +242,31 @@ def test_one_interaction_cited_from_both_labels_is_one_flag():
         report_flag(ev, "interaction", "warning", "bleeding", "Start ibuprofen 400 mg three times daily.",
                     p["passage_id"], quote)  # fmt: skip
     assert len(ev.flags) == 1
+
+
+def _offline_labels(monkeypatch):
+    import services.checker.tools as tools
+
+    monkeypatch.setattr(tools, "get_label", lambda name: get_label(name, allow_network=False))
+
+
+def test_uk_brand_names_resolve_to_their_label():
+    assert get_label("Clenil Modulite", False).generic == "beclomethasone"
+    assert get_label("Ventolin inhaler", False).generic == "albuterol"
+
+
+def test_result_says_which_drugs_were_and_were_not_checked(monkeypatch):
+    """An empty flag list must not read as "all clear" when the lookups failed."""
+    _offline_labels(monkeypatch)
+    note = _note(["Continue Ventolin and Clenil.", "Add steroids."], ["Wheezy."])
+
+    def respond(request):
+        if any(m["role"] == "tool" for m in request["messages"]):
+            return text_response("DONE")
+        return tool_call_response([("lookup_interactions", {"drug_a": "Ventolin", "drug_b": "steroids"}),
+                                   ("lookup_interactions", {"drug_a": "Clenil", "drug_b": "Ventolin"})])  # fmt: skip
+
+    result = check_plan(note, ScriptedChatClient(respond), runs=2)
+    assert result.flags == []
+    assert result.checked_drugs == ["albuterol", "beclomethasone"]
+    assert result.unknown_drugs == ["steroids"]

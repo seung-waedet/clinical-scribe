@@ -29,6 +29,8 @@ class Evidence:
     # passage id -> the problem it evidences ("interaction:ibuprofen+warfarin", "dose:ibuprofen").
     # Lets merged runs show one flag per problem even when each run cites a different label.
     problem_of: dict[str, str] = field(default_factory=dict)
+    checked: set[str] = field(default_factory=set)  # generic names whose label was looked up
+    unknown: set[str] = field(default_factory=set)  # names with no FDA label
 
     def show(self, passages: list[Passage]) -> list[dict]:
         for p in passages:
@@ -39,6 +41,8 @@ class Evidence:
 def lookup_interactions(ev: Evidence, drug_a: str, drug_b: str) -> dict:
     a, b = get_label(drug_a), get_label(drug_b)
     missing = [n for n, lab in ((drug_a, a), (drug_b, b)) if lab is None]
+    ev.checked.update(lab.generic.lower() for lab in (a, b) if lab)
+    ev.unknown.update(n.strip() for n in missing)
     if missing:
         return {"error": f"no FDA label found for: {', '.join(missing)}"}
     hits = interaction_passages(a, b)
@@ -64,6 +68,7 @@ def check_dose(ev: Evidence, drug: str, dose_mg: float, times_per_day: float) ->
         pid = out["passage"]["passage_id"]
         ev.show([p for p in label.passages if p.id == pid])
         ev.problem_of[pid] = f"dose:{out['drug'].lower()}"
+    ev.checked.add(out["drug"].lower())
     ev.calculations.append(out)
     return out
 

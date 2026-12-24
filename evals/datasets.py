@@ -106,3 +106,12 @@ def aci_transcript(dialogue: str) -> Transcript:
             )
         )
     return Transcript(segments=segs, asr_model="human (ACI-Bench)")
+
+
+def note_cases(dataset: str, limit: int | None = None) -> list[tuple[str, Transcript, str]]:
+    """(item id, transcript, doctor-written reference note) for a note-scoring dataset."""
+    if dataset == "primock57":
+        return [(cid, primock_reference(cid), primock_note(cid)) for cid in primock_ids()[:limit]]
+    if dataset == "aci":
+        return [(r["encounter_id"], aci_transcript(r["dialogue"]), r["note"]) for r in aci_test1()[:limit]]
+    raise SystemExit(f"unknown dataset {dataset}")

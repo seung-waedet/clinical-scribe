@@ -131,6 +131,8 @@ def link(drafts: list[DraftSentence], transcript: Transcript, model: str) -> Not
                 status=sup.status,
                 missing_numbers=list(sup.missing_numbers),
                 negation_conflicts=list(sup.conflicts),
+                draft_segment_ids=list(d.segment_ids),
+                quote=d.quote,
             )
         )
     return Note(sentences=out, model=model)
@@ -142,3 +144,9 @@ def unsupported_share(note: Note) -> float:
         return 0.0
     bad = sum(s.status == SupportStatus.UNSUPPORTED for s in note.sentences)
     return bad / len(note.sentences)
+
+
+def relink(note: Note, transcript: Transcript) -> Note:
+    """Score a saved note again with the current linker, from the model's own draft fields."""
+    drafts = [DraftSentence(s.section, s.text, tuple(s.draft_segment_ids), s.quote) for s in note.sentences]
+    return link(drafts, transcript, note.model).model_copy(update={"attempts": note.attempts})

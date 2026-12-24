@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from contracts import Note, NoteSentence, Section, SupportStatus
-from evals.datasets import aci_test1, aci_transcript, primock_ids, primock_note, primock_reference
+from evals.datasets import note_cases
 from services.checker.agent import check_plan
 from services.llm.client import ModalChatClient
 from services.scribe.note import write_note
@@ -24,19 +24,9 @@ CASES = Path(__file__).resolve().parent / "checker_cases.json"
 WORKERS = 8
 
 
-def _items(dataset: str, limit: int | None) -> list[tuple[str, object, str]]:
-    if dataset == "primock57":
-        ids = primock_ids()[:limit]
-        return [(cid, primock_reference(cid), primock_note(cid)) for cid in ids]
-    if dataset == "aci":
-        rows = aci_test1()[:limit]
-        return [(r["encounter_id"], aci_transcript(r["dialogue"]), r["note"]) for r in rows]
-    raise SystemExit(f"unknown dataset {dataset}")
-
-
 def run_notes(dataset: str, limit: int | None) -> Path:
     client = ModalChatClient()
-    items = _items(dataset, limit)
+    items = note_cases(dataset, limit)
 
     def one(item):
         item_id, transcript, reference = item

@@ -13,11 +13,11 @@ from pathlib import Path
 from statistics import mean
 
 from contracts import CheckResult, Note, Section, SupportStatus
-from evals.datasets import primock_channel_reference, primock_ids, primock_note, primock_reference
+from evals.datasets import note_cases, primock_channel_reference, primock_ids, primock_note, primock_reference
 from evals.scoring import mean_rouge, rouge, score_checker
 from evals.wer import corpus_wer
 from services.asr.whisper_presets import DEFAULT_PRESET, PRESETS, repetition_loops
-from services.scribe.linker import DraftSentence, link, unsupported_share
+from services.scribe.linker import DraftSentence, link, relink, unsupported_share
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -77,7 +77,9 @@ def notes_table() -> list[dict]:
         dataset = path.stem.split("__")[1]
         out = json.loads(path.read_text())
         ok = {k: v for k, v in out.items() if "note" in v}
-        notes = {k: Note.model_validate(v["note"]) for k, v in ok.items()}
+        transcripts = {cid: t for cid, t, _ in note_cases(dataset)}
+        # Re-score with the current linker: the link is code, so a fix to it shows up here at once.
+        notes = {k: relink(Note.model_validate(v["note"]), transcripts[k]) for k, v in ok.items()}
         if not notes:
             continue
         sentences = [s for n in notes.values() for s in n.sentences]

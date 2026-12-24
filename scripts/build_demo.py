@@ -27,7 +27,7 @@ DEMO_DIR = ROOT / "services" / "web" / "demo"
 PRIMOCK_CASES = {
     "day1_consultation09": "Burning when passing urine, 19-year-old (UK mock consultation)",
     "day1_consultation06": "Breathless, on furosemide (UK mock consultation)",
-    "day4_consultation09": "Wheeze, salbutamol and prednisolone (UK mock consultation)",
+    "day4_consultation09": "Wheeze, asthma inhalers (UK mock consultation)",
 }
 AFRI_CASES = {"afd_007": "Yellow eyes and tiredness (Nigerian conversation, AfriSpeech-Dialog)"}
 
@@ -63,14 +63,22 @@ def primock_transcript(cid: str) -> Transcript:
     return merge_channels(channels, asr_model="Whisper large-v3")
 
 
+TURN_GAP_S = 0.6
+
+
 def synthetic_audio(dialogue: list[tuple[str, str]]) -> bytes:
     """Voice each line with macOS `say`, then join them into one 16 kHz mono wav."""
     import subprocess
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
+        gap = Path(tmp) / "gap.wav"  # a turn-taking pause, as in a real conversation
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono",
+                        "-t", str(TURN_GAP_S), str(gap)], check=True)  # fmt: skip
         parts = []
         for i, (voice, line) in enumerate(dialogue):
+            if parts:
+                parts.append(gap)
             aiff, wav = Path(tmp) / f"{i}.aiff", Path(tmp) / f"{i}.wav"
             subprocess.run(["say", "-v", voice, "-o", str(aiff), line], check=True)
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(aiff), "-ar", "16000", "-ac", "1", str(wav)],

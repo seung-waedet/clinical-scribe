@@ -46,6 +46,10 @@ class NoteSentence(BaseModel):
     status: SupportStatus = SupportStatus.UNSUPPORTED
     missing_numbers: list[str] = Field(default_factory=list)
     negation_conflicts: list[str] = Field(default_factory=list)
+    # What the model gave, kept so the deterministic linker can be re-run on saved notes
+    # (scribe.linker.relink) when the source checker changes, without calling the model again.
+    draft_segment_ids: list[str] = Field(default_factory=list)
+    quote: str = ""
 
 
 class Note(BaseModel):
@@ -102,3 +106,7 @@ class CheckResult(BaseModel):
     dropped: list[DroppedFlag] = Field(default_factory=list)
     trace: list[ToolCallRecord] = Field(default_factory=list)
     model: str
+    # Filled by code from the label lookups, not by the model. An empty flag list only means
+    # "nothing found in what was checked", so the page shows what was and was not checked.
+    checked_drugs: list[str] = Field(default_factory=list)  # FDA generic names whose label was read
+    unknown_drugs: list[str] = Field(default_factory=list)  # names the model asked for with no label
