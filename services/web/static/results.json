@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 13:09 UTC",
+ "generated": "2026-12-24 13:22 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -242,7 +242,7 @@
    "sentences": 1277,
    "unsupported_share": 0.0102,
    "unsupported_sentences": 13,
-   "weak_sentences": 204,
+   "weak_sentences": 183,
    "plan_sentences": 301,
    "mean_seconds": 36.4
   },
@@ -259,7 +259,7 @@
    "sentences": 1684,
    "unsupported_share": 0.0054,
    "unsupported_sentences": 8,
-   "weak_sentences": 385,
+   "weak_sentences": 365,
    "plan_sentences": 345,
    "mean_seconds": 56.0
   }

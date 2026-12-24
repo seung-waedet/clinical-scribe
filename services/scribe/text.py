@@ -278,7 +278,9 @@ NEGATORS = frozenset({"no", "not", "nil", "denies", "denied", "deny", "without",
                       "none", "nor", "t", "nothing", "absent"})  # fmt: skip
 _CONJUNCTIONS = frozenset({"or", "and", "nor"})
 MAX_NEGATED_WORDS = 6  # NegEx caps its scope at a few words; a symptom list rarely runs longer
-_CLAUSE_SPLIT = re.compile(r"(?<=[.,;!?])|\bbut\b|\bhowever\b")
+UTTERANCE_SEP = "\n"  # joins transcript segments; an utterance boundary is a clause boundary
+_SENTENCE_SPLIT = re.compile(r"(?<=[.;!?\n])")  # a question is a whole sentence ending in "?"
+_CLAUSE_SPLIT = re.compile(r"(?<=[.,;!?\n])|\bbut\b|\bhowever\b")
 
 
 def _negated_flags(clause: str) -> list[tuple[str, bool]]:
@@ -306,14 +308,29 @@ def polarity(text: str, skip_questions: bool = False) -> dict[str, set[bool]]:
     """Map each content token to the polarities it appears with (True = negated).
 
     Questions ("Any fever?") assert nothing, so evidence can skip them.
+    A bare answer ("Any nausea? No, not at all.") also negates the clause before it, as ConText's
+    backward triggers do. It adds the negated reading without removing the other, so a token asked
+    about and denied is ambiguous rather than present.
     """
     out: dict[str, set[bool]] = {}
-    for clause in _CLAUSE_SPLIT.split(expand_shorthand(text)):
-        if not clause or not clause.strip():
+    previous: list[str] = []  # content tokens of the last sentence that had any
+    for sentence in _SENTENCE_SPLIT.split(expand_shorthand(text)):
+        if not sentence.strip():
             continue
-        if skip_questions and clause.strip().endswith("?"):
+        clauses = [c for c in _CLAUSE_SPLIT.split(sentence) if c and c.strip()]
+        if not clauses:  # e.g. a lone "but"
             continue
-        for tok, negated in _negated_flags(clause):
+        flags = [f for clause in clauses for f in _negated_flags(clause)]
+        # "No." / "No, not that I've noticed": the opening clause is only a negator
+        if any(w in NEGATORS for w in words(clauses[0])) and not _negated_flags(clauses[0]):
+            for tok in previous:
+                out.setdefault(tok, set()).add(True)
+        if not flags:
+            continue
+        previous = [tok for tok, _ in flags]
+        if skip_questions and sentence.strip().endswith("?"):
+            continue
+        for tok, negated in flags:
             out.setdefault(tok, set()).add(negated)
     return out
 

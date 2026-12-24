@@ -80,3 +80,15 @@ def test_relink_reproduces_a_saved_note(uti_transcript):
     note = link(drafts, uti_transcript, "m").model_copy(update={"attempts": 2})
     saved = Note.model_validate_json(note.model_dump_json())
     assert relink(saved, uti_transcript) == note
+
+
+def test_relink_result_keeps_the_check_and_updates_metrics(uti_transcript):
+    from contracts import CheckResult
+    from services.scribe.pipeline import _result, relink_result
+
+    note = link(
+        [DraftSentence(Section.SUBJECTIVE, "Burning when passing urine.", ("S4",))], uti_transcript, "m"
+    )
+    saved = _result(uti_transcript, note, CheckResult(flags=[], model="m", checked_drugs=["nitrofurantoin"]))
+    again = relink_result(saved)
+    assert again == saved

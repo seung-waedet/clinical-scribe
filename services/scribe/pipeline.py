@@ -5,7 +5,7 @@ from collections.abc import Callable
 from contracts import CheckResult, Note, Transcript
 from services.checker.agent import check_plan
 from services.llm.client import ChatClient
-from services.scribe.linker import unsupported_share
+from services.scribe.linker import relink, unsupported_share
 from services.scribe.note import write_note
 
 Progress = Callable[[str], None]
@@ -16,6 +16,17 @@ def run(transcript: Transcript, client: ChatClient, progress: Progress = lambda 
     note: Note = write_note(transcript, client)
     progress("checking plan")
     check: CheckResult = check_plan(note, client)
+    return _result(transcript, note, check)
+
+
+def relink_result(result: dict) -> dict:
+    """Re-score a saved result's note with the current linker. No model call; the plan check is kept."""
+    transcript = Transcript.model_validate(result["transcript"])
+    note = relink(Note.model_validate(result["note"]), transcript)
+    return _result(transcript, note, CheckResult.model_validate(result["check"]))
+
+
+def _result(transcript: Transcript, note: Note, check: CheckResult) -> dict:
     return {
         "transcript": transcript.model_dump(),
         "note": note.model_dump(mode="json"),

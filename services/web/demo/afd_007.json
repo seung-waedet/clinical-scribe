@@ -417,9 +417,11 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": [],
+     "negation_conflicts": [
+      "recent"
+     ],
      "draft_segment_ids": [
       "S10"
      ],

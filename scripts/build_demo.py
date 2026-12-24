@@ -110,7 +110,19 @@ def afri_transcript(item_id: str) -> Transcript:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", nargs="+", default=ORDER, help="rebuild only these cases")
-    wanted = set(ap.parse_args().cases)
+    ap.add_argument(
+        "--relink", action="store_true", help="re-score saved notes with the current linker; no GPU"
+    )
+    args = ap.parse_args()
+    wanted = set(args.cases)
+    if args.relink:
+        for case_id in sorted(wanted):
+            path = DEMO_DIR / f"{case_id}.json"
+            case = json.loads(path.read_text())
+            case["result"] = pipeline.relink_result(case["result"])
+            path.write_text(json.dumps(case, indent=1, ensure_ascii=False))
+            print(f"{case_id}: relinked, {case['result']['metrics']['unsupported_share']:.0%} unsourced")
+        return
     DEMO_DIR.mkdir(parents=True, exist_ok=True)
     client = ModalChatClient()
     mix = modal.Function.from_name("clinical-scribe-web", "prepare_demo_audio")

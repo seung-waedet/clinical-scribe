@@ -817,11 +817,9 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "nausea"
-     ],
+     "negation_conflicts": [],
      "draft_segment_ids": [
       "S25"
      ],
@@ -870,13 +868,9 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "diarrhea",
-      "loos",
-      "stool"
-     ],
+     "negation_conflicts": [],
      "draft_segment_ids": [
       "S32"
      ],

@@ -21,6 +21,7 @@ from dataclasses import dataclass
 
 from contracts import Note, NoteSentence, Section, SupportStatus, Transcript
 from services.scribe.text import (
+    UTTERANCE_SEP,
     contains_verbatim,
     content_tokens,
     drop_questions,
@@ -73,7 +74,7 @@ def _window(transcript: Transcript, ids: list[str]) -> str:
             i = index[sid]
             keep.update(range(max(0, i - NEIGHBOUR_RADIUS), i + NEIGHBOUR_RADIUS + 1))
     segs = transcript.segments
-    return " ".join(segs[i].text for i in sorted(keep) if i < len(segs))
+    return UTTERANCE_SEP.join(segs[i].text for i in sorted(keep) if i < len(segs))
 
 
 def score(
@@ -94,7 +95,7 @@ def _best_window(transcript: Transcript, sentence: str) -> tuple[list[str], Supp
     best = Support(0.0, False, tuple(sorted(numbers(sentence))))
     for i in range(len(segs)):
         ids = [s.id for s in segs[i : i + MATCHER_WINDOW]]
-        text = " ".join(s.text for s in segs[i : i + MATCHER_WINDOW])
+        text = UTTERANCE_SEP.join(s.text for s in segs[i : i + MATCHER_WINDOW])
         cand = score(sentence, text, strict=True)
         if (cand.coverage, -len(cand.missing_numbers)) > (best.coverage, -len(best.missing_numbers)):
             best_ids, best = ids, cand
@@ -107,7 +108,7 @@ def link(drafts: list[DraftSentence], transcript: Transcript, model: str) -> Not
     for n, d in enumerate(drafts, start=1):
         cited = [sid for sid in d.segment_ids if sid in known]
         if cited:
-            cited_text = " ".join(known[sid].text for sid in cited)
+            cited_text = UTTERANCE_SEP.join(known[sid].text for sid in cited)
             sup = score(d.text, _window(transcript, cited), d.quote, quote_source=cited_text)
             method = "model"
             if sup.status != SupportStatus.SUPPORTED:

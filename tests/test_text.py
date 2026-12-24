@@ -60,3 +60,37 @@ def test_negation_carries_across_a_symptom_list():
     assert negation_conflicts("No chills.", "I have no fever or chills") == []
     assert negation_conflicts("Chills since Monday.", "I have no fever or chills") == ["chill"]
     assert negation_conflicts("No blood in the urine.", "there's no blood in my urine") == []
+
+
+def test_bare_answer_negates_the_question_before_it():
+    """'Any nausea or vomiting' then 'no not at all': the note's 'denies nausea' is not a contradiction."""
+    from services.scribe.text import negation_conflicts
+
+    src = "any nausea or vomiting\nno not at all"
+    assert negation_conflicts("The patient denies nausea or vomiting.", src) == []
+    # with a real question mark, the asked-about symptom is denied outright, so "reports" conflicts
+    assert negation_conflicts("Nausea since Monday.", "Any nausea?\nNo.") == ["nausea"]
+    # a bare answer reaches back one clause only
+    assert negation_conflicts("Denies swelling.", "a little swelling in the evenings\nany fever\nno") == [
+        "swell"
+    ]
+
+
+def test_a_question_with_commas_is_one_question():
+    from services.scribe.text import negation_conflicts
+
+    src = "Have you noticed any other symptoms like nausea, vomiting?\nno not not at all no"
+    assert negation_conflicts("The patient denies nausea or vomiting.", src) == []
+
+
+def test_an_answer_that_opens_with_a_bare_no_negates_the_question():
+    from services.scribe.text import negation_conflicts
+
+    src = "Any diarrhoea or loose stools?\nNo, not that I've noticed at all."
+    assert negation_conflicts("Denies diarrhoea or loose stools.", src) == []
+
+
+def test_polarity_survives_sentences_that_are_only_split_words():
+    from services.scribe.text import polarity
+
+    assert polarity("but\nhowever.\nno fever", skip_questions=True) == {"fever": {True}}
