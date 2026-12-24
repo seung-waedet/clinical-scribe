@@ -9,13 +9,15 @@ from contracts import Note, Section, Transcript
 from services.llm.client import ChatClient, chat_request
 from services.scribe.linker import DraftSentence, link
 
-# Tight bounds stop degenerate drafts at the grammar: on ACI D2N110 the model emitted
-# {"text": ": "} hundreds of times until max_tokens. A sentence starts with a letter or digit.
+# Bounds measured on 24 Dec 2026 (eval drafts, same seed):
+# - Segment ids must look like "S12": on its own this stopped the runaway drafts that hit
+#   max_tokens (ACI D2N110 looped {"text": ": "} until the limit) and kept full-length notes.
+# - A text *pattern* is deliberately absent: "^[A-Za-z0-9]..." cut PriMock57 notes from 27 to 3
+#   lines and ran 3x slower. minLength alone is cheap and blocks empty sentences.
 _ITEM = {
     "type": "object",
     "properties": {
-        # Length lives inside the pattern: xgrammar rejects pattern + minLength (xgrammar #966).
-        "text": {"type": "string", "pattern": "^[A-Za-z0-9][^\\n]{9,299}$"},
+        "text": {"type": "string", "minLength": 10, "maxLength": 300},
         "segments": {
             "type": "array",
             "items": {"type": "string", "pattern": "^S[0-9]+$"},
