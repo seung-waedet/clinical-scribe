@@ -1153,78 +1153,22 @@
   "check": {
    "flags": [
     {
-     "kind": "dose",
-     "severity": "caution",
-     "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
-     "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-     "citation": {
-      "source_id": "fda:249e938d:dosage_and_administration:0",
-      "source_title": "FDA label: Trimethoprim (trimethoprim)",
-      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=249e938d-f181-47c4-a082-372d65462f33",
-      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days."
-     },
-     "calculation": {
-      "name": "check_daily_dose",
-      "drug": "trimethoprim",
-      "inputs": {
-       "dose_mg": 160.0,
-       "times_per_day": 2.0
-      },
-      "total_daily_mg": 320.0,
-      "formula": "dose_mg x times_per_day",
-      "max_daily_mg": 200,
-      "status": "exceeds_max",
-      "passage": {
-       "passage_id": "fda:249e938d:dosage_and_administration:0",
-       "source": "FDA label: Trimethoprim (trimethoprim)",
-       "section": "dosage_and_administration",
-       "text": "DOSAGE & ADMINISTRATION The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days. The use of trimethoprim in patients with a creatinine clearance of less than 15 mL/min is not recommended. For patients with a creatinine clearance of 15 to 30 mL/min, the dose should be 50 mg every 12 hours."
-      }
-     }
-    },
-    {
      "kind": "guideline",
      "severity": "caution",
-     "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
+     "message": "The recommended duration for nitrofurantoin in simple UTIs is 5 days, while the plan specifies 3 days. This may be insufficient for some patients.",
      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
      "citation": {
       "source_id": "who-aware:p294:1",
       "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 294",
       "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
       "url": "https://iris.who.int/handle/10665/365237",
-      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs."
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs."
      },
      "calculation": null
     }
    ],
    "dropped": [],
    "trace": [
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "simple urinary tract infection nitrofurantoin trimethoprim duration"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p297:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 297\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Lower urinary tract infection Urinary tract infection • Page 2 of 2 Treat..."
-    },
-    {
-     "name": "check_dose",
-     "arguments": {
-      "dose_mg": 100,
-      "drug": "nitrofurantoin",
-      "times_per_day": 2
-     },
-     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"nitrofurantoin\", \"inputs\": {\"dose_mg\": 100.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 400, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0819be0b:dosage_and_administration:0\", \"source\": \"FDA ..."
-    },
-    {
-     "name": "check_dose",
-     "arguments": {
-      "dose_mg": 160,
-      "drug": "trimethoprim",
-      "times_per_day": 2
-     },
-     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"trimethoprim\", \"inputs\": {\"dose_mg\": 160.0, \"times_per_day\": 2.0}, \"total_daily_mg\": 320.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 200, \"status\": \"exceeds_max\", \"passage\": {\"passage_id\": \"fda:249e938d:dosage_and_administration:0\", \"source\": \"FDA l..."
-    },
     {
      "name": "lookup_interactions",
      "arguments": {
@@ -1234,59 +1178,30 @@
      "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"trimethoprim\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
     },
     {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "dose",
-      "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
-      "passage_id": "fda:249e938d:dosage_and_administration:0",
-      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true}"
-    },
-    {
      "name": "search_guideline",
      "arguments": {
-      "query": "nitrofurantoin duration for simple UTI"
+      "query": "simple UTI nitrofurantoin duration"
      },
      "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p305:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 305\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"Nitrofurantoin still has activity against most isolates producing ESBL (231..."
     },
     {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "simple UTI trimethoprim duration"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p188:1\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 14. Acute infectious diarrhoea/gastroenteritis, PDF page 188\", \"section\": \"14. Acute infectious diarrhoea/gastroenteritis\", \"text\": \"Salmonella spp., Shigella spp.) -----------------..."
+    },
+    {
      "name": "report_flag",
      "arguments": {
       "kind": "guideline",
-      "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
+      "message": "The recommended duration for nitrofurantoin in simple UTIs is 5 days, while the plan specifies 3 days. This may be insufficient for some patients.",
       "passage_id": "who-aware:p294:1",
       "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
       "severity": "caution"
      },
      "result_summary": "{\"accepted\": true}"
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "dose",
-      "message": "The planned dose for trimethoprim is one tablet twice daily for three days. If the tablet strength is 160 mg, the daily dose would be 320 mg, which exceeds the recommended adult dose of 200 mg per day. If the tablet strength is 100 mg, the daily dose is 200 mg, which is within the recommended range. The specific strength is not mentioned in the plan.",
-      "passage_id": "fda:249e938d:dosage_and_administration:0",
-      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-      "quote": "The usual oral adult dosage is 100 mg of trimethoprim every 12 hours or 200 mg of trimethoprim every 24 hours, each for 10 days.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "The recommended treatment duration for nitrofurantoin for lower UTIs is 5 days, but the plan specifies a 3-day course.",
-      "passage_id": "who-aware:p294:1",
-      "plan_text": "The antibiotic course is for three days, one tablet twice daily.",
-      "quote": "• Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true, \"note\": \"duplicate of an existing flag\"}"
     }
    ],
    "model": "google/medgemma-2-E4B-it"
@@ -1294,9 +1209,10 @@
   "metrics": {
    "sentences": 33,
    "unsupported_share": 0.0,
-   "flags": 2,
+   "flags": 1,
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "3/7 hx of dysuria and suprapubic pain. Nil frequency. Brief episode of haematuria, now resolved. Foul smelling.\nAbdo pain - cramping, nil radiating \nNil nausea/vomiting. Nil fever. Nil bowel sx\nCurrently sexually active - with regular partner for 2/12. No previous STD screen. Nil PV discharge. LMP 2/52 ago. \n\nPMH: IBS\nDH: Nil regular \nAllergic to clindamycin \nFH: Nil regular \nSH: lives in a flat with friends, student in Biology, nil smoking, social EtOH at weekends\n\nImp: UTI/cystitis \n\nPlan:\n1.\tNitrofurantoin abx for 3/7\n2.\tPush fluids\n3.\tTrial cranberry juice \n4.\tPregnancy test to exclude pregnancy \n5.\tReview in 3d if no better, or earlier if worsening sx (fevers, back pain, vomiting, more unwell)\n"
+ "reference_note": "3/7 hx of dysuria and suprapubic pain. Nil frequency. Brief episode of haematuria, now resolved. Foul smelling.\nAbdo pain - cramping, nil radiating \nNil nausea/vomiting. Nil fever. Nil bowel sx\nCurrently sexually active - with regular partner for 2/12. No previous STD screen. Nil PV discharge. LMP 2/52 ago. \n\nPMH: IBS\nDH: Nil regular \nAllergic to clindamycin \nFH: Nil regular \nSH: lives in a flat with friends, student in Biology, nil smoking, social EtOH at weekends\n\nImp: UTI/cystitis \n\nPlan:\n1.\tNitrofurantoin abx for 3/7\n2.\tPush fluids\n3.\tTrial cranberry juice \n4.\tPregnancy test to exclude pregnancy \n5.\tReview in 3d if no better, or earlier if worsening sx (fevers, back pain, vomiting, more unwell)\n",
+ "order": 0
 }

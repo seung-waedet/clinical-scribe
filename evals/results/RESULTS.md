@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-24 11:39 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 11:55 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -38,15 +38,13 @@ Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines uns
 ## Plan checker (hand-made plans with known problems)
 
 - Precision: 0.952 (20/21 flags correct)
-- Recall: 0.95 (19/20 known problems found)
+- Recall: 1.0 (20/20 known problems found)
 - Clean plans with no false flag: 10/10
 - Uncited flags rejected by the citation rule: 1
-- interaction: 10/11 found
+- interaction: 11/11 found
 - dose: 6/6 found
 - guideline: 3/3 found
 
 ## Pending
 
-- WER: AfriSpeech-200, clinical clips, Nigerian speakers with Whisper large-v3
-- WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedASR
-- WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedGemma 2 E4B (audio)
+- WER: AfriSpeech-200, clinical clips, Nigerian speakers (dataset is gated; waiting for access approval on Hugging Face, so AfriSpeech-Dialog is the Nigerian-accent headline)

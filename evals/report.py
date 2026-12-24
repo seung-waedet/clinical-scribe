@@ -120,15 +120,31 @@ def detector_check() -> dict:
 
 
 def checker_table() -> dict | None:
-    path = RESULTS / "checker.json"
-    if not path.exists():
+    """Score every checker__seed*.json; headline is the pooled score, plus the per-seed range."""
+    paths = sorted(RESULTS.glob("checker__seed*.json"))
+    if not paths:
         return None
     cases = json.loads((ROOT / "checker_cases.json").read_text())
-    raw = json.loads(path.read_text())
-    errors = [k for k, v in raw.items() if "error" in v]
-    results = {k: CheckResult.model_validate(v) if "error" not in v else CheckResult(flags=[], model="error")
-               for k, v in raw.items()}  # fmt: skip
-    return {**score_checker(cases, results), "errors": errors}
+    per_seed, errors = [], []
+    for path in paths:
+        raw = json.loads(path.read_text())
+        errors += [f"{path.stem}:{k}" for k, v in raw.items() if "error" in v]
+        results = {k: CheckResult.model_validate(v) if "error" not in v else CheckResult(flags=[], model="error")
+                   for k, v in raw.items()}  # fmt: skip
+        per_seed.append(score_checker(cases, results))
+    pooled = {k: sum(s[k] for s in per_seed) for k in
+              ("flags_raised", "flags_correct", "expected_issues", "issues_found", "clean_plans",
+               "clean_plans_without_flags", "dropped_uncited")}  # fmt: skip
+    pooled["precision"] = (
+        round(pooled["flags_correct"] / pooled["flags_raised"], 3) if pooled["flags_raised"] else None
+    )
+    pooled["recall"] = round(pooled["issues_found"] / pooled["expected_issues"], 3)
+    per_kind = {k: {"expected": sum(s["per_kind"][k]["expected"] for s in per_seed),
+                    "found": sum(s["per_kind"][k]["found"] for s in per_seed)} for k in per_seed[0]["per_kind"]}  # fmt: skip
+    return {**pooled, "per_kind": per_kind, "n_cases": per_seed[0]["n_cases"], "n_seeds": len(per_seed),
+            "precision_range": [min(s["precision"] for s in per_seed), max(s["precision"] for s in per_seed)],
+            "recall_range": [min(s["recall"] for s in per_seed), max(s["recall"] for s in per_seed)],
+            "rows": [r for s in per_seed for r in s["rows"]], "errors": errors}  # fmt: skip
 
 
 def _md(data: dict) -> str:
@@ -163,13 +179,11 @@ def _md(data: dict) -> str:
                  f"{d['other_transcript_unsupported']:.1%} against a different one.\n")  # fmt: skip
     c = data.get("checker")
     if c:
-        lines.append("## Plan checker (hand-made plans with known problems)\n")
-        lines.append(
-            f"- Precision: {c['precision']} ({c['flags_correct']}/{c['flags_raised']} flags correct)"
-        )
-        lines.append(
-            f"- Recall: {c['recall']} ({c['issues_found']}/{c['expected_issues']} known problems found)"
-        )
+        lines.append(f"## Plan checker (hand-made plans with known problems, {c['n_seeds']} seeds pooled)\n")
+        lines.append(f"- Precision: {c['precision']} ({c['flags_correct']}/{c['flags_raised']} flags correct; "
+                     f"per seed {c['precision_range'][0]} to {c['precision_range'][1]})")  # fmt: skip
+        lines.append(f"- Recall: {c['recall']} ({c['issues_found']}/{c['expected_issues']} known problems found; "
+                     f"per seed {c['recall_range'][0]} to {c['recall_range'][1]})")  # fmt: skip
         lines.append(f"- Clean plans with no false flag: {c['clean_plans_without_flags']}/{c['clean_plans']}")
         lines.append(f"- Uncited flags rejected by the citation rule: {c['dropped_uncited']}")
         for k, v in c["per_kind"].items():

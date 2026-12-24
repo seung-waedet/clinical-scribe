@@ -69,3 +69,11 @@ def test_daily_cap_stops_live_runs(tmp_path):
     codes = [client.post("/api/demos/c1/rerun").status_code for _ in range(3)]
     assert codes == [200, 200, 429]
     assert len(spawned) == 2
+
+
+def test_demo_list_follows_builder_order_not_file_names(tmp_path):
+    client, _, _ = _client(tmp_path)  # writes c1.json without an order
+    for cid, order in (("zz_first", 0), ("aa_second", 1)):
+        (tmp_path / f"{cid}.json").write_text(json.dumps({**CASE, "id": cid, "order": order}))
+    client, _, _ = _client(tmp_path)
+    assert [d["id"] for d in client.get("/api/demos").json()] == ["zz_first", "aa_second", "c1"]

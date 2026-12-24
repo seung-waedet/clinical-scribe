@@ -80,10 +80,12 @@
         const kinds = { interaction: "a known drug interaction", dose: "a dose above the FDA label maximum", guideline: "a choice against WHO antibiotic guidance" };
         const parts = Object.entries(c.per_kind).map(([k, v]) => `${v.expected} with ${kinds[k] || k}`);
         document.getElementById("checker-intro").textContent =
-          `${c.n_cases} hand-written plans: ${parts.join(", ")}, and ${c.clean_plans} with nothing wrong. ` +
+          `${c.n_cases} hand-written plans: ${parts.join(", ").replace(/\d+/g, (n) => n / c.n_seeds)}, and ${c.clean_plans / c.n_seeds} with nothing wrong, ` +
+          `each checked with ${c.n_seeds} different random seeds (counts below are pooled across seeds). ` +
           "A flag only counts if its quote matches the cited source word for word.";
-        [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised})`],
-         ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues})`],
+        const range = ([a, b]) => (a === b ? "same on every seed" : `${pct(a)} to ${pct(b)} by seed`);
+        [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised}; ${range(c.precision_range)})`],
+         ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues}; ${range(c.recall_range)})`],
          ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans}`],
          ...Object.entries(c.per_kind).map(([k, v]) => [`Found: ${k}`, `${v.found} of ${v.expected}`]),
          ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`]]

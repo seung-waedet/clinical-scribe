@@ -1,12 +1,17 @@
 """The plan checker: MedGemma reviews the Plan using tools; code enforces the citation rule."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 
-from contracts import CheckResult, Note, Section, ToolCallRecord
+from contracts import CheckResult, Flag, Note, Section, ToolCallRecord
 from services.checker.tools import TOOL_SPECS, Evidence, dispatch
 from services.llm.client import ChatClient, chat_request
 
 MAX_TURNS = 14
+# Independent checker runs whose flags are merged. Measured 24 Dec 2026: one run missed
+# warfarin + ibuprofen on 1 of 6 seeds. Every flag must still pass report_flag's citation rules,
+# so a second run can only add cited flags. Runs go in parallel: no extra wait.
+RUNS = 2
 
 SYSTEM_PROMPT = """You check the Plan of a clinical note for safety problems. You support \
 documentation only; a clinician decides.
@@ -39,17 +44,40 @@ def _summarise(result: dict) -> str:
     return text if len(text) <= 300 else text[:300] + "..."
 
 
-def check_plan(note: Note, client: ChatClient) -> CheckResult:
-    ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)])
-    trace: list[ToolCallRecord] = []
+def _flag_key(f: Flag) -> tuple[str, str, str]:
+    """Same problem = same kind, same source document, same plan line (passages may differ)."""
+    source_doc = ":".join(f.citation.source_id.split(":")[:2])  # fda:<set_id> or who-aware:p<page>
+    return f.kind, source_doc, " ".join(f.plan_text.lower().split())
+
+
+def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int = 0) -> CheckResult:
+    """Run the checker `runs` times with different seeds in parallel and merge the cited flags."""
     if not note.section(Section.PLAN):
         return CheckResult(flags=[], model=client.model)
+    with ThreadPoolExecutor(runs) as pool:
+        results = list(pool.map(lambda i: _check_once(note, client, base_seed + i), range(runs)))
+    flags: dict[tuple[str, str, str], Flag] = {}
+    for r in results:
+        for f in r.flags:
+            flags.setdefault(_flag_key(f), f)
+    return CheckResult(
+        flags=list(flags.values()),
+        dropped=[d for r in results for d in r.dropped],
+        trace=[t for r in results for t in r.trace],
+        model=client.model,
+    )
+
+
+def _check_once(note: Note, client: ChatClient, seed: int) -> CheckResult:
+    ev = Evidence(plan=[s.text for s in note.section(Section.PLAN)])
+    trace: list[ToolCallRecord] = []
     messages: list[dict] = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "Note to review:\n" + _note_for_review(note)},
     ]
     for _ in range(MAX_TURNS):
         request = chat_request(client.model, messages, max_tokens=1500, tools=TOOL_SPECS, tool_choice="auto")
+        request["seed"] = seed
         msg = client.chat(request)["choices"][0]["message"]
         calls = msg.get("tool_calls") or []
         if not calls:

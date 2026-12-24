@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 11:39 UTC",
+ "generated": "2026-12-24 11:55 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -272,18 +272,18 @@
  "checker": {
   "n_cases": 30,
   "precision": 0.952,
-  "recall": 0.95,
+  "recall": 1.0,
   "flags_raised": 21,
   "flags_correct": 20,
   "expected_issues": 20,
-  "issues_found": 19,
+  "issues_found": 20,
   "clean_plans": 10,
   "clean_plans_without_flags": 10,
   "dropped_uncited": 1,
   "per_kind": {
    "interaction": {
     "expected": 11,
-    "found": 10
+    "found": 11
    },
    "dose": {
     "expected": 6,
@@ -353,11 +353,11 @@
    },
    {
     "id": "ddi-08",
-    "flags": 0,
-    "correct_flags": 0,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
-    "found": 0,
-    "dropped_uncited": 1
+    "found": 1,
+    "dropped_uncited": 0
    },
    {
     "id": "ddi-09",
@@ -369,8 +369,8 @@
    },
    {
     "id": "ddi-10",
-    "flags": 2,
-    "correct_flags": 2,
+    "flags": 1,
+    "correct_flags": 1,
     "expected": 1,
     "found": 1,
     "dropped_uncited": 0
@@ -501,7 +501,7 @@
     "correct_flags": 0,
     "expected": 0,
     "found": 0,
-    "dropped_uncited": 0
+    "dropped_uncited": 1
    },
    {
     "id": "clean-07",
@@ -539,8 +539,6 @@
   "errors": []
  },
  "pending": [
-  "WER: AfriSpeech-200, clinical clips, Nigerian speakers with Whisper large-v3",
-  "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedASR",
-  "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedGemma 2 E4B (audio)"
+  "WER: AfriSpeech-200, clinical clips, Nigerian speakers (dataset is gated; waiting for access approval on Hugging Face, so AfriSpeech-Dialog is the Nigerian-accent headline)"
  ]
 }

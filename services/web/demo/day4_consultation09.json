@@ -881,12 +881,12 @@
     {
      "id": "N9",
      "section": "subjective",
-     "text": "The patient has no known drug allergies.",
+     "text": "The patient has no drug allergies.",
      "segment_ids": [
       "S43"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 1.0,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -924,13 +924,13 @@
     {
      "id": "N12",
      "section": "subjective",
-     "text": "The patient denies any chest pain, stating the tightness is more like a feeling of not getting a full breath.",
+     "text": "The patient denies any chest pain, stating the tightness is not pain.",
      "segment_ids": [
       "S53",
       "S54"
      ],
      "link_method": "model",
-     "support": 0.778,
+     "support": 0.75,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -940,86 +940,27 @@
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient's shortness of breath is not present at rest but occurs when walking up stairs.",
+     "text": "The patient is not short of breath at rest, but feels slightly short of breath when walking upstairs.",
      "segment_ids": [
       "S62",
-      "S72"
+      "S63",
+      "S73"
      ],
      "link_method": "model",
-     "support": 0.714,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N14",
-     "section": "objective",
-     "text": "The patient is 26 years old, born in 1992.",
-     "segment_ids": [
-      "S13"
-     ],
-     "link_method": "model",
-     "support": 0.4,
-     "status": "weak",
-     "missing_numbers": [
-      "1992"
-     ],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N15",
-     "section": "assessment",
-     "text": "The patient presents with symptoms of a cold and asthma exacerbation.",
-     "segment_ids": [
-      "S11",
-      "S24",
-      "S50",
-      "S51"
-     ],
-     "link_method": "model",
-     "support": 0.4,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N16",
-     "section": "assessment",
-     "text": "The patient has a non-productive cough and shortness of breath.",
-     "segment_ids": [
-      "S18",
-      "S50",
-      "S51"
-     ],
-     "link_method": "model",
-     "support": 1.0,
+     "support": 0.857,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
-     "id": "N17",
-     "section": "plan",
-     "text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
+     "id": "N14",
+     "section": "assessment",
+     "text": "The patient has a cold with associated symptoms of wheezing and non-productive cough.",
      "segment_ids": [
-      "S51",
-      "S56",
-      "S81",
-      "S91"
-     ],
-     "link_method": "model",
-     "support": 0.5,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N18",
-     "section": "plan",
-     "text": "The doctor will prescribe a five-day course of oral steroids.",
-     "segment_ids": [
-      "S80",
-      "S81"
+      "S11",
+      "S18",
+      "S21",
+      "S45"
      ],
      "link_method": "model",
      "support": 0.429,
@@ -1028,11 +969,70 @@
      "negation_conflicts": []
     },
     {
-     "id": "N19",
+     "id": "N15",
+     "section": "assessment",
+     "text": "The patient is experiencing an asthma exacerbation.",
+     "segment_ids": [
+      "S45",
+      "S51",
+      "S56"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N16",
      "section": "plan",
-     "text": "The patient should take two tablets of the steroid in the morning for five days.",
+     "text": "Prescribe Ventolin, Clenil, and Modulate inhalers.",
+     "segment_ids": [
+      "S51",
+      "S56",
+      "S81",
+      "S91"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N17",
+     "section": "plan",
+     "text": "Prescribe a five-day course of tablets for asthma response.",
      "segment_ids": [
       "S81"
+     ],
+     "link_method": "model",
+     "support": 0.571,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N18",
+     "section": "plan",
+     "text": "Instruct the patient to take two tablets of steroids in the morning for five days.",
+     "segment_ids": [
+      "S81"
+     ],
+     "link_method": "model",
+     "support": 0.875,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": []
+    },
+    {
+     "id": "N19",
+     "section": "plan",
+     "text": "Advise the patient to use Ventolin as needed, and to seek medical attention if using it more than every three hours.",
+     "segment_ids": [
+      "S82",
+      "S92",
+      "S94"
      ],
      "link_method": "model",
      "support": 1.0,
@@ -1043,11 +1043,10 @@
     {
      "id": "N20",
      "section": "plan",
-     "text": "The patient should use a spacer with the inhalers.",
+     "text": "Prescribe a spacer to help medication reach the lungs.",
      "segment_ids": [
       "S90",
-      "S95",
-      "S99"
+      "S95"
      ],
      "link_method": "model",
      "support": 0.667,
@@ -1058,13 +1057,13 @@
     {
      "id": "N21",
      "section": "plan",
-     "text": "The patient is advised to use Ventolin as needed (PRN).",
+     "text": "Instruct the patient to use the spacer with a couple of puffs and 5 to 10 breaths.",
      "segment_ids": [
-      "S91",
-      "S92"
+      "S99",
+      "S100"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.875,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1072,20 +1071,7 @@
     {
      "id": "N22",
      "section": "plan",
-     "text": "The patient should seek medical attention if they use Ventolin more than every three hours.",
-     "segment_ids": [
-      "S94"
-     ],
-     "link_method": "model",
-     "support": 0.778,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N23",
-     "section": "plan",
-     "text": "The patient may be self-certified for seven days off work.",
+     "text": "Advise the patient to self-certify for seven days of time off work and rest.",
      "segment_ids": [
       "S103"
      ],
@@ -1096,14 +1082,14 @@
      "negation_conflicts": []
     },
     {
-     "id": "N24",
+     "id": "N23",
      "section": "plan",
-     "text": "The patient was advised to seek further medical attention if symptoms worsen.",
+     "text": "The patient should seek further medical attention if symptoms worsen, including shortness of breath, chest pain, or lightheadedness.",
      "segment_ids": [
       "S105"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.818,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1113,102 +1099,18 @@
    "attempts": 1
   },
   "check": {
-   "flags": [
-    {
-     "kind": "interaction",
-     "severity": "caution",
-     "message": "Albuterol use may be a marker of asthma destabilization requiring anti-inflammatory treatment like corticosteroids.",
-     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-     "citation": {
-      "source_id": "fda:230d66fc:warnings:1",
-      "source_title": "FDA label: Albuterol (albuterol)",
-      "licence": "Public domain, CC0 1.0 (openFDA, US FDA). https://open.fda.gov/terms/",
-      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
-      "quote": "If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and requires re-evaluation of the patient and the treatment regimen, giving special consideration to the possible need for anti-inflammatory treatment, e.g., corticosteroids."
-     },
-     "calculation": null
-    },
-    {
-     "kind": "guideline",
-     "severity": "info",
-     "message": "Systemic steroids are recommended for asthma exacerbation to improve lung function and shorten time to recovery.",
-     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-     "citation": {
-      "source_id": "who-aware:p183:0",
-      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183",
-      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
-      "url": "https://iris.who.int/handle/10665/365237",
-      "quote": "Most guidelines currently recommend using systemic steroids because they help improve lung function and shorten time to recovery."
-     },
-     "calculation": null
-    }
-   ],
+   "flags": [],
    "dropped": [],
-   "trace": [
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "Clenil"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "prednisone"
-     },
-     "result_summary": "{\"drug_a\": \"albuterol\", \"drug_b\": \"prednisone\", \"passages\": [{\"passage_id\": \"fda:230d66fc:warnings:1\", \"source\": \"FDA label: Albuterol (albuterol)\", \"section\": \"warnings\", \"text\": \"If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and ..."
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Clenil",
-      "drug_b": "prednisone"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "asthma exacerbation oral steroid treatment"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" No antibiotic care The co..."
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "interaction",
-      "message": "Albuterol use may be a marker of asthma destabilization requiring anti-inflammatory treatment like corticosteroids.",
-      "passage_id": "fda:230d66fc:warnings:1",
-      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-      "quote": "If the patient needs more doses of albuterol tablets than usual, this may be a marker of destabilization of asthma and requires re-evaluation of the patient and the treatment regimen, giving special consideration to the possible need for anti-inflammatory treatment, e.g., corticosteroids.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true}"
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "Systemic steroids are recommended for asthma exacerbation to improve lung function and shorten time to recovery.",
-      "passage_id": "who-aware:p183:0",
-      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-      "quote": "Most guidelines currently recommend using systemic steroids because they help improve lung function and shorten time to recovery.",
-      "severity": "info"
-     },
-     "result_summary": "{\"accepted\": true}"
-    }
-   ],
+   "trace": [],
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
-   "sentences": 24,
+   "sentences": 23,
    "unsupported_share": 0.0,
-   "flags": 2,
+   "flags": 0,
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n"
+ "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n",
+ "order": 2
 }

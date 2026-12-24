@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASR = ROOT / "evals" / "results" / "asr"
 DEMO_DIR = ROOT / "services" / "web" / "demo"
 
+# Listed in the order the page shows them; the first is the one the demo opens on.
 PRIMOCK_CASES = {
     "day1_consultation09": "Burning when passing urine, 19-year-old (UK mock consultation)",
     "day1_consultation06": "Breathless, on furosemide (UK mock consultation)",
@@ -50,10 +51,17 @@ def main() -> None:
     jobs += [(iid, title, afri_transcript(iid), [f"afrispeech_dialog/{iid}.wav"],
               "Source: AfriSpeech-Dialog (Intron Health), CC BY-NC-SA 4.0. Simulated consultation.")
              for iid, title in AFRI_CASES.items()]  # fmt: skip
-    for case_id, title, transcript, sources, credit in jobs:
+    for order, (case_id, title, transcript, sources, credit) in enumerate(jobs):
         result = pipeline.run(transcript, client, progress=lambda s, c=case_id: print(f"  {c}: {s}"))
         mix.remote(case_id, sources)
-        case = {"id": case_id, "title": title, "summary": credit, "has_audio": True, "result": result}
+        case = {
+            "id": case_id,
+            "title": title,
+            "summary": credit,
+            "has_audio": True,
+            "order": order,
+            "result": result,
+        }
         if case_id in PRIMOCK_CASES:
             case["reference_note"] = primock_note(case_id)
         (DEMO_DIR / f"{case_id}.json").write_text(json.dumps(case, indent=1, ensure_ascii=False))

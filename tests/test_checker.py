@@ -135,7 +135,9 @@ def test_agent_loop_keeps_cited_flag_and_drops_invented_one():
         return text_response("DONE")
 
     result = check_plan(
-        _note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]), ScriptedChatClient(respond)
+        _note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]),
+        ScriptedChatClient(respond),
+        runs=1,
     )
     assert len(result.flags) == 1
     assert result.flags[0].citation.quote == real_quote["q"]
@@ -157,7 +159,7 @@ def test_agent_sends_reasoning_back_on_tool_turns_and_uses_recommended_sampling(
         return text_response("DONE")
 
     client = ScriptedChatClient(respond)
-    check_plan(_note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]), client)
+    check_plan(_note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]), client, runs=1)
     second = client.requests[1]
     tool_turn = next(m for m in second["messages"] if m.get("tool_calls"))
     assert tool_turn["reasoning"] == "Check warfarin with ibuprofen first."
@@ -191,3 +193,38 @@ def test_plan_text_must_come_from_the_plan():
     good = report_flag(ev, "interaction", "warning", "bleeding", "Start ibuprofen 400 mg three times daily.",
                        shown["passage_id"], quote)  # fmt: skip
     assert not bad["accepted"] and good["accepted"]
+
+
+def _interaction_script(flag_on_seeds: set[int]):
+    """Looks up warfarin + ibuprofen, then reports a real cited flag only on the given seeds."""
+
+    def respond(req):
+        tools = [m for m in req["messages"] if m["role"] == "tool"]
+        if not tools:
+            return tool_call_response(
+                [("lookup_interactions", {"drug_a": "warfarin", "drug_b": "ibuprofen"})]
+            )
+        if len(tools) == 1 and req["seed"] in flag_on_seeds:
+            p = json.loads(tools[0]["content"])["passages"][0]
+            return tool_call_response([("report_flag", {
+                "kind": "interaction", "severity": "warning", "message": "bleeding risk",
+                "plan_text": "Start ibuprofen 400 mg three times daily.",
+                "passage_id": p["passage_id"], "quote": " ".join(p["text"].split()[:12])})])  # fmt: skip
+        return text_response("DONE")
+
+    return respond
+
+
+def test_second_run_recovers_a_flag_the_first_run_missed():
+    note = _note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."])
+    assert check_plan(note, ScriptedChatClient(_interaction_script({1})), runs=1).flags == []
+    merged = check_plan(note, ScriptedChatClient(_interaction_script({1})), runs=2)
+    assert [f.kind for f in merged.flags] == ["interaction"]
+
+
+def test_same_problem_from_both_runs_is_shown_once():
+    note = _note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."])
+    client = ScriptedChatClient(_interaction_script({0, 1}))
+    result = check_plan(note, client, runs=2)
+    assert len(result.flags) == 1
+    assert sorted({r["seed"] for r in client.requests}) == [0, 1]

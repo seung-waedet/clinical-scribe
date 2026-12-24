@@ -17,11 +17,10 @@ DEFAULT_DAILY_RUNS = 40  # public URL: caps GPU spend at roughly $4 a day
 
 
 def _demo_cases(demo_dir: Path) -> dict[str, dict]:
-    cases = {}
-    for path in sorted(demo_dir.glob("*.json")):
-        case = json.loads(path.read_text())
-        cases[case["id"]] = case
-    return cases
+    loaded = [json.loads(p.read_text()) for p in demo_dir.glob("*.json")]
+    last = len(loaded)  # not len() inside the key: CPython empties a list while sorting it
+    loaded.sort(key=lambda c: (c.get("order", last), c["id"]))  # builder order; first = opening case
+    return {c["id"]: c for c in loaded}
 
 
 def create_app(

@@ -1240,14 +1240,14 @@
     {
      "id": "N19",
      "section": "subjective",
-     "text": "Patient used to smoke a pack a day for 25 years but quit.",
+     "text": "Patient used to smoke a pack a day for 25 years but stopped.",
      "segment_ids": [
-      "S103",
+      "S105",
       "S107",
       "S109"
      ],
      "link_method": "model",
-     "support": 0.857,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1268,7 +1268,7 @@
     {
      "id": "N21",
      "section": "subjective",
-     "text": "Patient walks to the shops once a day.",
+     "text": "Patient walks to the shops at least once a day.",
      "segment_ids": [
       "S114"
      ],
@@ -1281,12 +1281,12 @@
     {
      "id": "N22",
      "section": "objective",
-     "text": "Chest and saturation checks were okay.",
+     "text": "Patient's chest, saturations, and blood pressure were all okay during the examination.",
      "segment_ids": [
       "S120"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 0.833,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1294,13 +1294,13 @@
     {
      "id": "N23",
      "section": "assessment",
-     "text": "Heart failure flare-up.",
+     "text": "The patient is likely experiencing a flare-up of heart failure.",
      "segment_ids": [
       "S117",
       "S118"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.6,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
@@ -1312,12 +1312,12 @@
     {
      "id": "N24",
      "section": "plan",
-     "text": "Increase furosemide dose from one tablet daily to two tablets today for the first few days.",
+     "text": "Increase the dose of furosemide to two tablets daily for the first few days.",
      "segment_ids": [
       "S120"
      ],
      "link_method": "model",
-     "support": 0.818,
+     "support": 0.778,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1325,7 +1325,7 @@
     {
      "id": "N25",
      "section": "plan",
-     "text": "Order blood test to check for anemia and kidney function.",
+     "text": "Order a blood test to check for anemia and kidney function.",
      "segment_ids": [
       "S128"
      ],
@@ -1338,13 +1338,13 @@
     {
      "id": "N26",
      "section": "plan",
-     "text": "Schedule an echocardiogram to check heart pumping.",
+     "text": "Order an echocardiogram of the heart.",
      "segment_ids": [
       "S123",
-      "S128"
+      "S126"
      ],
      "link_method": "model",
-     "support": 0.8,
+     "support": 0.667,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1352,27 +1352,26 @@
     {
      "id": "N27",
      "section": "plan",
-     "text": "Follow-up appointment in about one week.",
+     "text": "Patient should return for a follow-up appointment in about one week.",
      "segment_ids": [
-      "S130",
-      "S131"
+      "S130"
      ],
      "link_method": "model",
-     "support": 0.5,
-     "status": "supported",
+     "support": 0.4,
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": []
     },
     {
      "id": "N28",
      "section": "plan",
-     "text": "Patient advised to call sooner if symptoms worsen, such as increased breathlessness, chest pain, palpitations, or dizziness.",
+     "text": "Patient should call sooner if they experience worsening symptoms like breathlessness or chest pain.",
      "segment_ids": [
       "S132",
       "S133"
      ],
      "link_method": "model",
-     "support": 0.8,
+     "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": []
@@ -1384,7 +1383,15 @@
   "check": {
    "flags": [],
    "dropped": [],
-   "trace": [],
+   "trace": [
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "heart failure flare-up furosemide dose"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p268:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 20. Sexually transmitted infections – gonococcal infection, PDF page 268\", \"section\": \"20. Sexually transmitted infections – gonococcal infection\", \"text\": \" Table 20.3 continued Ty..."
+    }
+   ],
    "model": "google/medgemma-2-E4B-it"
   },
   "metrics": {
@@ -1394,5 +1401,6 @@
    "dropped_uncited_flags": 0
   }
  },
- "reference_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n"
+ "reference_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n",
+ "order": 1
 }
