@@ -51,6 +51,7 @@ class NoteSentence(BaseModel):
 class Note(BaseModel):
     sentences: list[NoteSentence]
     model: str
+    attempts: int = 1  # >1 means the first draft was cut off or unreadable and was regenerated
 
     def section(self, section: Section) -> list[NoteSentence]:
         return [s for s in self.sentences if s.section == section]

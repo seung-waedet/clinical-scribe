@@ -85,6 +85,7 @@ def notes_table() -> list[dict]:
             "dataset": dataset,
             "n": len(out),
             "errors": len(out) - len(ok),
+            "retried": sum(n.attempts > 1 for n in notes.values()),
             "rouge": mean_rouge([rouge(notes[k].as_text(), ok[k]["reference"]) for k in notes]),
             "sentences": len(sentences),
             "unsupported_share": round(mean(unsupported_share(n) for n in notes.values()), 4),
@@ -150,11 +151,11 @@ def _md(data: dict) -> str:
                          f"| {r['insertions']:,} | {r['loops']} |")  # fmt: skip
     lines.append("\n## Note quality and source linking\n")
     lines.append(
-        "| Dataset | Notes | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |\n|---|---|---|---|---|---|---|---|"
+        "| Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |\n|---|---|---|---|---|---|---|---|---|"
     )
     for r in data["notes"]:
         rg = r["rouge"]
-        lines.append(f"| {r['dataset']} | {r['n'] - r['errors']}/{r['n']} | {rg['rouge1']:.3f} | {rg['rouge2']:.3f} | {rg['rougeLsum']:.3f} "
+        lines.append(f"| {r['dataset']} | {r['n'] - r['errors']}/{r['n']} | {r.get('retried', 0)} | {rg['rouge1']:.3f} | {rg['rouge2']:.3f} | {rg['rougeLsum']:.3f} "
                      f"| {r['unsupported_share']:.1%} ({r['unsupported_sentences']}/{r['sentences']}) | {r['weak_sentences']} | {r['mean_seconds']} |")  # fmt: skip
     d = data["detector"]
     lines.append(f"\nSource-check sanity test ({d['n_notes']} doctor-written PriMock57 notes): "

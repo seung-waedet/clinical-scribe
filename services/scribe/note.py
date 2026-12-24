@@ -9,20 +9,34 @@ from contracts import Note, Section, Transcript
 from services.llm.client import ChatClient, chat_request
 from services.scribe.linker import DraftSentence, link
 
+# Tight bounds stop degenerate drafts at the grammar: on ACI D2N110 the model emitted
+# {"text": ": "} hundreds of times until max_tokens. A sentence starts with a letter or digit.
 _ITEM = {
     "type": "object",
     "properties": {
-        "text": {"type": "string"},
-        "segments": {"type": "array", "items": {"type": "string"}},
-        "quote": {"type": "string"},
+        # Length lives inside the pattern: xgrammar rejects pattern + minLength (xgrammar #966).
+        "text": {"type": "string", "pattern": "^[A-Za-z0-9][^\\n]{9,299}$"},
+        "segments": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^S[0-9]+$"},
+            "minItems": 1,
+            "maxItems": 8,
+        },
+        "quote": {"type": "string", "maxLength": 200},
     },
     "required": ["text", "segments", "quote"],
+    "additionalProperties": False,
 }
+MAX_SECTION_LINES = 60
+MAX_ATTEMPTS = 2
 
 NOTE_SCHEMA = {
     "type": "object",
-    "properties": {sec.value: {"type": "array", "items": _ITEM} for sec in Section},
+    "properties": {
+        sec.value: {"type": "array", "items": _ITEM, "maxItems": MAX_SECTION_LINES} for sec in Section
+    },
     "required": [sec.value for sec in Section],
+    "additionalProperties": False,
 }
 
 SYSTEM_PROMPT = """You are a clinical documentation assistant. You write a SOAP note from a \
@@ -52,13 +66,19 @@ def format_transcript(transcript: Transcript) -> str:
     return "\n".join(f"[{s.id}] {s.speaker.upper()} {mmss(s.start)}: {s.text}" for s in transcript.segments)
 
 
-def build_request(transcript: Transcript, model: str) -> dict:
+def build_request(transcript: Transcript, model: str, attempt: int = 0) -> dict:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "Transcript:\n" + format_transcript(transcript)},
     ]
     schema = {"type": "json_schema", "json_schema": {"name": "soap_note", "schema": NOTE_SCHEMA}}
-    return chat_request(model, messages, max_tokens=3000, response_format=schema)
+    request = chat_request(model, messages, max_tokens=3000, response_format=schema)
+    request["seed"] += attempt  # a retry must not replay the same sampled draft
+    return request
+
+
+class NoteTruncated(RuntimeError):
+    """The note was cut off. Never link a half-written note: missing sections would look like absence."""
 
 
 def parse_drafts(raw: str) -> list[DraftSentence]:
@@ -82,6 +102,17 @@ def parse_drafts(raw: str) -> list[DraftSentence]:
 
 
 def write_note(transcript: Transcript, client: ChatClient) -> Note:
-    response = client.chat(build_request(transcript, client.model))
-    content = response["choices"][0]["message"]["content"]
-    return link(parse_drafts(content), transcript, model=client.model)
+    """Draft, parse and link a note. One retry with a new seed if the draft is cut off or unreadable."""
+    for attempt in range(MAX_ATTEMPTS):
+        choice = client.chat(build_request(transcript, client.model, attempt))["choices"][0]
+        try:
+            if choice.get("finish_reason") == "length":
+                raise NoteTruncated("the model ran out of tokens before finishing the note")
+            drafts = parse_drafts(choice["message"]["content"] or "")
+        except (NoteTruncated, ValueError):  # JSONDecodeError is a ValueError
+            if attempt == MAX_ATTEMPTS - 1:
+                raise
+            continue
+        note = link(drafts, transcript, model=client.model)
+        return note.model_copy(update={"attempts": attempt + 1})
+    raise AssertionError("unreachable")

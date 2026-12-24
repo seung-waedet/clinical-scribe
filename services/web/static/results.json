@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 08:04 UTC",
+ "generated": "2026-12-24 09:09 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -35,13 +35,314 @@
   }
  ],
  "whisper_sweep": [],
- "notes": [],
+ "notes": [
+  {
+   "dataset": "aci",
+   "n": 40,
+   "errors": 3,
+   "rouge": {
+    "rouge1": 0.516,
+    "rouge2": 0.2207,
+    "rougeLsum": 0.4819
+   },
+   "sentences": 1229,
+   "unsupported_share": 0.0272,
+   "unsupported_sentences": 39,
+   "weak_sentences": 356,
+   "plan_sentences": 291,
+   "mean_seconds": 36.2
+  },
+  {
+   "dataset": "primock57",
+   "n": 57,
+   "errors": 5,
+   "rouge": {
+    "rouge1": 0.3099,
+    "rouge2": 0.0711,
+    "rougeLsum": 0.2938
+   },
+   "sentences": 1546,
+   "unsupported_share": 0.0052,
+   "unsupported_sentences": 9,
+   "weak_sentences": 351,
+   "plan_sentences": 328,
+   "mean_seconds": 35.9
+  }
+ ],
  "detector": {
   "n_notes": 57,
   "own_transcript_unsupported": 0.1655,
   "other_transcript_unsupported": 0.5799
  },
- "checker": null,
+ "checker": {
+  "n_cases": 30,
+  "precision": 0.952,
+  "recall": 0.95,
+  "flags_raised": 21,
+  "flags_correct": 20,
+  "expected_issues": 20,
+  "issues_found": 19,
+  "clean_plans": 10,
+  "clean_plans_without_flags": 10,
+  "dropped_uncited": 1,
+  "per_kind": {
+   "interaction": {
+    "expected": 11,
+    "found": 10
+   },
+   "dose": {
+    "expected": 6,
+    "found": 6
+   },
+   "guideline": {
+    "expected": 3,
+    "found": 3
+   }
+  },
+  "rows": [
+   {
+    "id": "ddi-01",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-02",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-03",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-04",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-05",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-06",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-07",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-08",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 1,
+    "found": 0,
+    "dropped_uncited": 1
+   },
+   {
+    "id": "ddi-09",
+    "flags": 2,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-10",
+    "flags": 2,
+    "correct_flags": 2,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "ddi-11",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-01",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-02",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-03",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-04",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-05",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "dose-06",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "gl-01",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "gl-02",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "gl-03",
+    "flags": 1,
+    "correct_flags": 1,
+    "expected": 1,
+    "found": 1,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-01",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-02",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-03",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-04",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-05",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-06",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-07",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-08",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-09",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   },
+   {
+    "id": "clean-10",
+    "flags": 0,
+    "correct_flags": 0,
+    "expected": 0,
+    "found": 0,
+    "dropped_uncited": 0
+   }
+  ],
+  "errors": []
+ },
  "pending": [
   "WER: AfriSpeech-200, clinical clips, Nigerian speakers with Whisper large-v3",
   "WER: AfriSpeech-200, clinical clips, Nigerian speakers with MedASR",
@@ -49,9 +350,6 @@
   "WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedASR",
   "WER: AfriSpeech-Dialog, medical conversations, Nigerian speakers with MedGemma 2 E4B (audio)",
   "WER: PriMock57, UK primary-care consultations with MedASR",
-  "WER: PriMock57, UK primary-care consultations with MedGemma 2 E4B (audio)",
-  "Notes: primock57",
-  "Notes: aci",
-  "Plan checker eval"
+  "WER: PriMock57, UK primary-care consultations with MedGemma 2 E4B (audio)"
  ]
 }

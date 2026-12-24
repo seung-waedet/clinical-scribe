@@ -76,3 +76,36 @@ def test_note_request_uses_recommended_sampling(uti_transcript):
 
     req = build_request(uti_transcript, "m")
     assert {k: req[k] for k in SAMPLING} == SAMPLING
+
+
+def test_truncated_note_raises_instead_of_parsing(uti_transcript):
+    import pytest
+
+    from services.llm.client import ScriptedChatClient, text_response
+    from services.scribe.note import NoteTruncated
+
+    def respond(_req):
+        r = text_response('{"subjective": [{"text": "Burning when')
+        r["choices"][0]["finish_reason"] = "length"
+        return r
+
+    client = ScriptedChatClient(respond)
+    with pytest.raises(NoteTruncated):
+        write_note(uti_transcript, client)
+    assert [r["seed"] for r in client.requests] == [0, 1]
+
+
+def test_retry_after_truncation_succeeds_and_is_recorded(uti_transcript):
+    from services.llm.client import ScriptedChatClient, text_response
+
+    good = '{"subjective": [{"text": "Burning when passing urine for three days.", "segments": ["S2"], "quote": "burning"}], "objective": [], "assessment": [], "plan": []}'
+
+    def respond(req):
+        if req["seed"] == 0:
+            r = text_response('{"subjective": [')
+            r["choices"][0]["finish_reason"] = "length"
+            return r
+        return text_response(good)
+
+    note = write_note(uti_transcript, ScriptedChatClient(respond))
+    assert note.attempts == 2 and len(note.sentences) == 1
