@@ -1,20 +1,33 @@
 # Results
 
-Generated 2026-12-24 09:09 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 11:00 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
 | Dataset | System | WER | 95% CI | Items | Reference words |
 |---|---|---|---|---|---|
-| AfriSpeech-Dialog, medical conversations, Nigerian speakers | Whisper large-v3 | 14.2% | 11.6% to 17.7% | 20 | 15,547 |
-| PriMock57, UK primary-care consultations | Whisper large-v3 | 12.9% | 12.0% to 13.7% | 114 | 85,180 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | Whisper large-v3 | 15.1% | 12.0% to 18.5% | 20 | 15,547 |
+| PriMock57, UK primary-care consultations | Whisper large-v3 | 12.9% | 12.1% to 13.8% | 114 | 85,180 |
+
+### Whisper decode settings compared on the same audio
+
+| Dataset | Preset | WER | 95% CI | Inserted words | Repetition loops |
+|---|---|---|---|---|---|
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | **plain** (in use) | 15.1% | 12.0% to 18.5% | 646 | 0 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | prompt_conditioned | 14.6% | 11.4% to 18.4% | 905 | 1 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | prompt_conditioned_hst | 13.9% | 11.5% to 17.3% | 760 | 1 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | prompt_once | 15.7% | 12.3% to 19.5% | 626 | 0 |
+| PriMock57, UK primary-care consultations | **plain** (in use) | 12.9% | 12.1% to 13.8% | 2,021 | 0 |
+| PriMock57, UK primary-care consultations | prompt_conditioned | 14.7% | 13.9% to 15.6% | 3,323 | 11 |
+| PriMock57, UK primary-care consultations | prompt_conditioned_hst | 14.4% | 13.5% to 15.2% | 3,111 | 11 |
+| PriMock57, UK primary-care consultations | prompt_once | 12.8% | 12.0% to 13.7% | 1,932 | 0 |
 
 ## Note quality and source linking
 
-| Dataset | Notes | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
-|---|---|---|---|---|---|---|---|
-| aci | 37/40 | 0.516 | 0.221 | 0.482 | 2.7% (39/1229) | 356 | 36.2 |
-| primock57 | 52/57 | 0.310 | 0.071 | 0.294 | 0.5% (9/1546) | 351 | 35.9 |
+| Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
+|---|---|---|---|---|---|---|---|---|
+| aci | 39/40 | 3 | 0.379 | 0.154 | 0.356 | 9.4% (70/1232) | 303 | 27.7 |
+| primock57 | 54/57 | 3 | 0.274 | 0.066 | 0.259 | 1.8% (33/1894) | 474 | 45.8 |
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 

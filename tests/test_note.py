@@ -111,20 +111,13 @@ def test_retry_after_truncation_succeeds_and_is_recorded(uti_transcript):
     assert note.attempts == 2 and len(note.sentences) == 1
 
 
-def test_note_schema_is_accepted_by_xgrammar():
-    """vLLM rejects a string with pattern + length (xgrammar #966) with HTTP 400 at request time."""
+def test_note_schema_bounds_json_whitespace():
+    """Both failure modes were real: unbounded whitespace ran to max_tokens, none broke sentences."""
+    import re
+
     from services.scribe.note import NOTE_SCHEMA
 
-    def strings(node):
-        if isinstance(node, dict):
-            if node.get("type") == "string":
-                yield node
-            for v in node.values():
-                yield from strings(v)
-        elif isinstance(node, list):
-            for v in node:
-                yield from strings(v)
-
-    for s in strings(NOTE_SCHEMA):
-        has_length = {"minLength", "maxLength"} & s.keys()
-        assert not ("pattern" in s and has_length), s
+    pattern = NOTE_SCHEMA["x-guidance"]["whitespace_pattern"]
+    assert re.fullmatch(pattern, "\n      ")  # the model's own pretty-printing still fits
+    assert re.fullmatch(pattern, "")
+    assert not re.fullmatch(pattern, "\n" * 40)  # a runaway is impossible

@@ -65,9 +65,9 @@ class MedGemma:
             "--reasoning-parser", "gemma4",
             "--limit-mm-per-prompt", '{"image": 0, "audio": 1}',
             "--enable-prefix-caching",
-            # JSON grammar allows unbounded whitespace; MedGemma filled it with newlines until
-            # max_tokens on 7/97 eval notes. Compact JSON only (needs an explicit backend).
-            "--structured-outputs-config", '{"backend": "xgrammar", "disable_any_whitespace": true}',
+            # llguidance: honours a schema's top-level "x-guidance" block, which the note schema uses
+            # to bound JSON whitespace (services/scribe/note.py). xgrammar has only on/off.
+            "--structured-outputs-config", '{"backend": "guidance"}',
         ]  # fmt: skip
         self.proc = subprocess.Popen(cmd)
         deadline = time.monotonic() + 20 * 60

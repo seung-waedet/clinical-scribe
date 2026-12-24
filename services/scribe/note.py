@@ -13,7 +13,7 @@ from services.scribe.linker import DraftSentence, link
 # - Segment ids must look like "S12": on its own this stopped the runaway drafts that hit
 #   max_tokens (ACI D2N110 looped {"text": ": "} until the limit) and kept full-length notes.
 # - A text *pattern* is deliberately absent: "^[A-Za-z0-9]..." cut PriMock57 notes from 27 to 3
-#   lines and ran 3x slower. minLength alone is cheap and blocks empty sentences.
+#   lines and ran 3x slower (xgrammar). minLength alone blocks empty sentences.
 _ITEM = {
     "type": "object",
     "properties": {
@@ -39,6 +39,10 @@ NOTE_SCHEMA = {
     },
     "required": [sec.value for sec in Section],
     "additionalProperties": False,
+    # Whitespace between JSON tokens, bounded (llguidance x-guidance, top level only). Unbounded
+    # whitespace let drafts fill with blank lines until max_tokens; none at all ("compact")
+    # broke the model's natural '": "' token and leaked ": [S3, 00:10]," into sentence text.
+    "x-guidance": {"whitespace_pattern": "[\\x20\\x0A]{0,12}"},
 }
 
 SYSTEM_PROMPT = """You are a clinical documentation assistant. You write a SOAP note from a \
