@@ -19,7 +19,9 @@ MODEL_REVISION = "394ee9f08c07a240872abc64a7b63e0bb8cbc13b"
 VLLM_VERSION = "0.35.0"
 PORT = 8000
 MAX_MODEL_LEN = 32768
-GPU = "L40S"  # 48 GB: E4B weights (~16 GB bf16) plus room for KV cache and audio encoder
+# 40 GB+ each: E4B weights (~16 GB bf16) plus KV cache and audio encoder. Preference order; Modal
+# falls back when a type has no capacity (24 GB A10G/L4 are too tight for 32k context).
+GPU = ["L40S", "A100-40GB", "A100-80GB"]
 
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("clinical-scribe-hf-cache", create_if_missing=True)

@@ -16,6 +16,13 @@ from services.asr.whisper_presets import DEFAULT_PRESET, options
 APP_NAME = "clinical-scribe-asr"
 WHISPER_REPO, WHISPER_REV = "Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478"
 
+# Preference order: Modal tries each type until one has capacity. On 24 Dec the new account
+# waited 35+ minutes for an L4 with no fallback; all three fit a ~3 GB fp16 ASR model.
+SMALL_GPUS = ["L4", "A10G", "L40S"]
+# The free plan allows 10 GPUs at once across the workspace. Whisper 4 + MedASR 4 + MedGemma 1 = 9,
+# so an eval sweep can never starve the LLM (on 24 Dec a 9-GPU sweep hit the cap).
+MAX_ASR_GPUS = 4
+
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("clinical-scribe-hf-cache", create_if_missing=True)
 CACHE = "/root/.cache/huggingface"
@@ -36,7 +43,14 @@ cpu_image = (
 )
 
 
-@app.cls(image=whisper_image, gpu="L4", volumes={CACHE: hf_cache}, scaledown_window=120, timeout=3600)
+@app.cls(
+    image=whisper_image,
+    gpu=SMALL_GPUS,
+    max_containers=MAX_ASR_GPUS,
+    volumes={CACHE: hf_cache},
+    scaledown_window=120,
+    timeout=3600,
+)
 @modal.concurrent(max_inputs=1)
 class Whisper:
     @modal.enter()

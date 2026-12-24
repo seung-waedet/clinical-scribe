@@ -27,7 +27,15 @@ PRESETS: dict[str, dict] = {
     },
 }
 
-# Chosen by the sweep in evals/modal_app.py::asr_sweep. Change only with sweep numbers to back it.
+# Chosen by the sweep in evals/modal_app.py::asr_sweep (24 Dec 2026, same audio for every preset):
+#   preset                   PriMock57 WER  loops  AfriSpeech-Dialog WER  loops
+#   plain                    12.9%          0      15.1%                  0
+#   prompt_conditioned       14.7%          11     14.6%                  1
+#   prompt_once              12.8%          0      15.7%                  0
+#   prompt_conditioned_hst   14.4%          11     13.9%                  1
+# Conditioning buys sentence case at the price of invented, looping words; a scribe must not
+# invent words. plain and prompt_once tie within the CI, so the simpler one wins.
+# Change only with new sweep numbers to back it.
 DEFAULT_PRESET = "plain"
 
 
