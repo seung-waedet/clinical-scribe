@@ -16,7 +16,17 @@ A doctor records or uploads a consultation. The system:
    citation, no flag.
 
 Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), also served at
-`/results` on the demo.
+`/results` on the demo. In short:
+
+| Measure | Result |
+|---|---|
+| Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
+| Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
+| Note lines with no source in the transcript | 0.5% (PriMock57), 2.7% (ACI-Bench) |
+| Plan checker on 30 hand-made plans, 3 seeds | 60 of 63 flags right, 58 of 60 known problems found, 0 false flags on clean plans |
+
+Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
+with the warm-up steps and what to do if something fails, is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 ## How the "no source, no line" rule works
 
@@ -47,8 +57,9 @@ services/
   checker/          tool-calling agent, FDA labels, WHO guideline search, calculators
     sources/        frozen openFDA label snapshot and WHO AWaRe passages (with licences)
   web/              FastAPI job API + vanilla HTML/CSS/JS page, deployed on Modal
+  ops/              keep-warm window for demos (sets and resets the GPU autoscalers)
 evals/              datasets, WER, ROUGE, checker scoring, GPU eval runners, report
-scripts/            rebuild the FDA snapshot, the WHO corpus and the saved demo cases
+scripts/            rebuild the FDA snapshot, the WHO corpus and the saved demo cases; warm.py
 tests/              gate tests: no GPU, no network, under 2 seconds
 ```
 
@@ -68,15 +79,23 @@ modal secret create huggingface HF_TOKEN=<your token>
 uv sync --all-extras
 uv run pytest                                   # gate tests (also run by pre-commit)
 
-uv run modal deploy -m services.llm.modal_app   # MedGemma 2 on one L40S
-uv run modal deploy -m services.asr.modal_app   # Whisper (L4) + MedGemma audio
-uv run modal deploy -m services.asr.medasr_app  # MedASR (L4)
+uv run modal deploy -m services.llm.modal_app   # MedGemma 2 (L40S, falls back to A100)
+uv run modal deploy -m services.asr.modal_app   # Whisper (L4, A10G or L40S) + MedGemma audio
+uv run modal deploy -m services.asr.medasr_app  # MedASR (L4, A10G or L40S)
 uv run modal deploy -m services.web.modal_app   # the page and API
-uv run python -m scripts.build_demo             # saved demo cases (runs the real pipeline once)
+uv run modal deploy -m services.ops.modal_app   # keep-warm helper for demos
+uv run python -m scripts.build_demo             # saved demo cases (runs the real pipeline once; macOS, for `say`)
 ```
 
-GPUs scale to zero when idle. The first request after a quiet spell waits 2 to 3 minutes while
-MedGemma starts. The LLM is capped at one GPU container, and the public page allows 40 live runs
+GPUs scale to zero when idle. The first request after a quiet spell waits 2 to 5 minutes while
+MedGemma starts. Before a live demo, warm them for a set time (about $2.75 an hour; resets itself):
+
+```bash
+uv run python -m scripts.warm --minutes 60      # prints Ready and the demo URL
+uv run python -m scripts.warm --off             # end early
+```
+
+The LLM is capped at one GPU container, and the public page allows 40 live runs
 a day.
 
 ### Evals (GPU lane)
@@ -107,6 +126,7 @@ anyone.
 | [openFDA drug labels](https://open.fda.gov/apis/drug/label/) | interactions, dose limits | Public domain, CC0 1.0 ([openFDA terms](https://open.fda.gov/terms/)) |
 | [WHO AWaRe antibiotic book, 2022](https://iris.who.int/handle/10665/365237) | guideline fit | CC BY-NC-SA 3.0 IGO |
 | [MedGemma 2](https://huggingface.co/google/medgemma-2-E4B-it), [MedASR](https://huggingface.co/google/medasr) (Google) | note, checker, ASR | [Health AI Developer Foundations terms](https://developers.google.com/health-ai-developer-foundations/terms) |
+| Knee pain on warfarin, saved demo case | made-up dialogue written for this repo, voiced by macOS `say` | this repo |
 | [Whisper large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) (OpenAI, CTranslate2 port) | ASR | MIT |
 
 Two sources are non-commercial (AfriSpeech, WHO). A commercial version would need other
@@ -125,6 +145,9 @@ guideline and accent data.
   lower daily cap than UK practice, so paracetamol has no dose limit on file on purpose.
 - **Recorded audio has one channel.** Speakers are not separated for uploads. The saved
   PriMock57 cases use the dataset's separate doctor and patient channels.
+- **MedASR is built for dictation, not conversations.** Its error rate on two-person consultations
+  is high (most errors are dropped words), and its timestamps are per speech chunk, not per word.
+  Whisper is the default.
 - **MedGemma 2 is a starting point**, per Google's model card, and needs validation before any
   clinical use.
 
