@@ -1,20 +1,20 @@
 # Results
 
-Generated 2026-12-23 22:16 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-24 08:04 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
 | Dataset | System | WER | 95% CI | Items | Reference words |
 |---|---|---|---|---|---|
-| AfriSpeech-Dialog, medical conversations, Nigerian speakers | Whisper large-v3 | 15.0% | 12.0% to 18.5% | 20 | 15,547 |
-| PriMock57, UK primary-care consultations | Whisper large-v3 | 12.8% | 12.0% to 13.7% | 114 | 85,180 |
+| AfriSpeech-Dialog, medical conversations, Nigerian speakers | Whisper large-v3 | 14.2% | 11.6% to 17.7% | 20 | 15,547 |
+| PriMock57, UK primary-care consultations | Whisper large-v3 | 12.9% | 12.0% to 13.7% | 114 | 85,180 |
 
 ## Note quality and source linking
 
 | Dataset | Notes | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
 |---|---|---|---|---|---|---|---|
 
-Source-check sanity test (57 doctor-written PriMock57 notes): 78.8% of lines unsupported against their own consultation, 98.2% against a different one.
+Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 
 
 ## Pending

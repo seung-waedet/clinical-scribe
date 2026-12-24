@@ -16,6 +16,7 @@ from contracts import CheckResult, Note, Section, SupportStatus
 from evals.datasets import primock_channel_reference, primock_ids, primock_note, primock_reference
 from evals.scoring import mean_rouge, rouge, score_checker
 from evals.wer import corpus_wer
+from services.asr.whisper_presets import DEFAULT_PRESET, PRESETS, repetition_loops
 from services.scribe.linker import DraftSentence, link, unsupported_share
 
 ROOT = Path(__file__).resolve().parent
@@ -41,16 +42,32 @@ def _refs(dataset: str) -> dict[str, str]:
     return {m["id"]: m["transcript"] for m in meta}
 
 
+def _score_asr(dataset: str, hyps: dict[str, list[dict]]) -> dict:
+    refs = _refs(dataset)
+    keys = sorted(k for k in refs if k in hyps)
+    texts = [" ".join(s["text"] for s in hyps[k]) for k in keys]
+    res = corpus_wer([refs[k] for k in keys], texts)
+    return {"dataset": dataset, "dataset_name": DATASET_NAMES.get(dataset, dataset), "missing": len(refs) - len(keys),
+            "loops": sum(repetition_loops(t) for t in texts), **res.as_dict()}  # fmt: skip
+
+
 def asr_table() -> list[dict]:
     rows = []
     for path in sorted((RESULTS / "asr").glob("*__*.json")):
         dataset, system = path.stem.split("__")
-        hyps = json.loads(path.read_text())
-        refs = _refs(dataset)
-        keys = sorted(k for k in refs if k in hyps)
-        res = corpus_wer([refs[k] for k in keys], [" ".join(s["text"] for s in hyps[k]) for k in keys])
-        rows.append({"dataset": dataset, "dataset_name": DATASET_NAMES.get(dataset, dataset), "system": system,
-                     "system_name": SYSTEM_NAMES.get(system, system), "missing": len(refs) - len(keys), **res.as_dict()})  # fmt: skip
+        row = _score_asr(dataset, json.loads(path.read_text()))
+        rows.append({**row, "system": system, "system_name": SYSTEM_NAMES.get(system, system)})
+    return rows
+
+
+def sweep_table() -> list[dict]:
+    """Whisper decode presets on the same audio (evals/modal_app.py::asr_sweep). Picks DEFAULT_PRESET."""
+    rows = []
+    for path in sorted((RESULTS / "asr_sweep").glob("*__*.json")):
+        dataset, preset = path.stem.split("__")
+        if preset in PRESETS:
+            rows.append({**_score_asr(dataset, json.loads(path.read_text())), "preset": preset,
+                         "default": preset == DEFAULT_PRESET})  # fmt: skip
     return rows
 
 
@@ -122,6 +139,15 @@ def _md(data: dict) -> str:
     for r in data["asr"]:
         lines.append(f"| {r['dataset_name']} | {r['system_name']} | {r['wer']:.1%} | {r['ci_low']:.1%} to {r['ci_high']:.1%} "
                      f"| {r['n_items']} | {r['ref_words']:,} |")  # fmt: skip
+    if data["whisper_sweep"]:
+        lines.append("\n### Whisper decode settings compared on the same audio\n")
+        lines.append(
+            "| Dataset | Preset | WER | 95% CI | Inserted words | Repetition loops |\n|---|---|---|---|---|---|"
+        )
+        for r in data["whisper_sweep"]:
+            name = f"**{r['preset']}** (in use)" if r["default"] else r["preset"]
+            lines.append(f"| {r['dataset_name']} | {name} | {r['wer']:.1%} | {r['ci_low']:.1%} to {r['ci_high']:.1%} "
+                         f"| {r['insertions']:,} | {r['loops']} |")  # fmt: skip
     lines.append("\n## Note quality and source linking\n")
     lines.append(
         "| Dataset | Notes | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |\n|---|---|---|---|---|---|---|---|"
@@ -156,6 +182,7 @@ def main() -> None:
     data = {
         "generated": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "asr": asr_table(),
+        "whisper_sweep": sweep_table(),
         "notes": notes_table(),
         "detector": detector_check(),
         "checker": checker_table(),

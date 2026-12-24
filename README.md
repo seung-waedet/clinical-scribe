@@ -86,6 +86,7 @@ uv run modal run -m evals.modal_app::fetch --dataset primock57
 uv run modal run -m evals.modal_app::fetch --dataset afrispeech_dialog
 uv run modal run -m evals.modal_gated                     # AfriSpeech-200, needs approved access
 uv run modal run -m evals.modal_app::asr --dataset primock57 --system whisper   # or medasr, medgemma
+uv run modal run -m evals.modal_app::asr_sweep   # Whisper decode presets side by side; sets the headline Whisper rows
 uv run python -m evals.run_llm_evals notes --dataset primock57
 uv run python -m evals.run_llm_evals notes --dataset aci
 uv run python -m evals.run_llm_evals checker

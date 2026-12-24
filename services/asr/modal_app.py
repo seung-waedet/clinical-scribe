@@ -11,11 +11,10 @@ from dataclasses import asdict
 import modal
 
 from services.asr.segments import SAMPLE_RATE, TimedText, group_words, is_silent, silence_chunks
+from services.asr.whisper_presets import DEFAULT_PRESET, options
 
 APP_NAME = "clinical-scribe-asr"
 WHISPER_REPO, WHISPER_REV = "Systran/faster-whisper-large-v3", "edaa852ec7e145841d8ffdb056a99866b5f0a478"
-
-STYLE_PROMPT = "Hello, how can I help you today? I've had a cough for three days, and a bit of a fever."
 
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("clinical-scribe-hf-cache", create_if_missing=True)
@@ -49,24 +48,13 @@ class Whisper:
         self.model = WhisperModel(path, device="cuda", compute_type="float16")
 
     @modal.method()
-    def transcribe(self, audio: bytes) -> list[dict]:
+    def transcribe(self, audio: bytes, preset: str = DEFAULT_PRESET) -> list[dict]:
         from services.asr.audio import decode
 
         pcm = decode(audio)
         if is_silent(pcm):
             return []
-        segments, _info = self.model.transcribe(
-            pcm,
-            language="en",
-            beam_size=5,
-            word_timestamps=True,
-            vad_filter=True,
-            # Whisper copies the style of the text it is conditioned on. A punctuated prompt and
-            # conditioning on previous text keep output in sentence case; VAD guards against the
-            # repetition loops that conditioning can cause on silence.
-            initial_prompt=STYLE_PROMPT,
-            condition_on_previous_text=True,
-        )
+        segments, _info = self.model.transcribe(pcm, **options(preset))
         words = [
             TimedText(float(w.start), float(w.end), str(w.word)) for s in segments for w in (s.words or [])
         ]

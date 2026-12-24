@@ -1,42 +1,45 @@
 {
- "generated": "2026-12-23 22:16 UTC",
+ "generated": "2026-12-24 08:04 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
    "dataset_name": "AfriSpeech-Dialog, medical conversations, Nigerian speakers",
-   "system": "whisper",
-   "system_name": "Whisper large-v3",
    "missing": 0,
-   "wer": 0.15006110503634143,
-   "ci_low": 0.11970920840064621,
-   "ci_high": 0.18469991546914624,
+   "loops": 1,
+   "wer": 0.14234257413005724,
+   "ci_low": 0.11565357719203873,
+   "ci_high": 0.17724129564478952,
    "n_items": 20,
    "ref_words": 15547,
-   "substitutions": 1030,
-   "deletions": 652,
-   "insertions": 651
+   "substitutions": 974,
+   "deletions": 458,
+   "insertions": 781,
+   "system": "whisper",
+   "system_name": "Whisper large-v3"
   },
   {
    "dataset": "primock57",
    "dataset_name": "PriMock57, UK primary-care consultations",
-   "system": "whisper",
-   "system_name": "Whisper large-v3",
    "missing": 0,
-   "wer": 0.1282225874618455,
-   "ci_low": 0.11987688320103677,
-   "ci_high": 0.13694551605092736,
+   "loops": 0,
+   "wer": 0.12866870157313923,
+   "ci_low": 0.12025665792741824,
+   "ci_high": 0.1370068234220105,
    "n_items": 114,
    "ref_words": 85180,
-   "substitutions": 4562,
-   "deletions": 4374,
-   "insertions": 1986
+   "substitutions": 4543,
+   "deletions": 4402,
+   "insertions": 2015,
+   "system": "whisper",
+   "system_name": "Whisper large-v3"
   }
  ],
+ "whisper_sweep": [],
  "notes": [],
  "detector": {
   "n_notes": 57,
-  "own_transcript_unsupported": 0.7877,
-  "other_transcript_unsupported": 0.9823
+  "own_transcript_unsupported": 0.1655,
+  "other_transcript_unsupported": 0.5799
  },
  "checker": null,
  "pending": [

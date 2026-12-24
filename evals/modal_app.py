@@ -12,6 +12,8 @@ from pathlib import Path
 
 import modal
 
+from services.asr.whisper_presets import DEFAULT_PRESET
+
 APP_NAME = "clinical-scribe-evals"
 AFRI_DIALOG_REPO, AFRI_DIALOG_REV = (
     "intronhealth/afrispeech-dialog",
@@ -98,7 +100,8 @@ def fetch_afrispeech_dialog() -> list[dict]:
 
 
 @app.function(image=image, volumes={DATA: data}, timeout=4 * 3600)
-def run_asr(system: str, subdir: str) -> dict[str, list[dict]]:
+def run_asr(system: str, subdir: str, preset: str = "") -> dict[str, list[dict]]:
+    """Transcribe every wav in a dataset. `preset` picks Whisper decode settings (empty = default)."""
     files = sorted((Path(DATA) / subdir).glob("*.wav"))
     blobs = [f.read_bytes() for f in files]
     if system == "medgemma":
@@ -109,8 +112,11 @@ def run_asr(system: str, subdir: str) -> dict[str, list[dict]]:
             "whisper": ("clinical-scribe-asr", "Whisper"),
             "medasr": ("clinical-scribe-medasr", "MedASR"),
         }[system]
-        cls = modal.Cls.from_name(app_name, cls_name)
-        outs = list(cls().transcribe.map(blobs, order_outputs=True))
+        method = modal.Cls.from_name(app_name, cls_name)().transcribe
+        if preset:
+            outs = list(method.starmap([(b, preset) for b in blobs], order_outputs=True))
+        else:
+            outs = list(method.map(blobs, order_outputs=True))
     return {f.stem: segs for f, segs in zip(files, outs, strict=True)}
 
 
@@ -137,3 +143,20 @@ def asr(dataset: str = "primock57", system: str = "whisper") -> None:
     out = RESULTS / f"{dataset}__{system}.json"
     out.write_text(json.dumps(hyps, indent=1, ensure_ascii=False))
     print(f"{len(hyps)} recordings -> {out}")
+
+
+@app.local_entrypoint()
+def asr_sweep(presets: str = "plain,prompt_conditioned,prompt_once,prompt_conditioned_hst",
+              datasets: str = "primock57,afrispeech_dialog") -> None:  # fmt: skip
+    """Run each Whisper preset on each dataset; `uv run python -m evals.report` scores them."""
+    out_dir = RESULTS.parent / "asr_sweep"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jobs = [(d, p) for d in datasets.split(",") for p in presets.split(",")]
+    calls = {(d, p): run_asr.spawn("whisper", d, p) for d, p in jobs}
+    for (d, p), call in calls.items():
+        hyps = call.get()
+        blob = json.dumps(hyps, indent=1, ensure_ascii=False)
+        (out_dir / f"{d}__{p}.json").write_text(blob)
+        if p == DEFAULT_PRESET:  # the headline table always shows the setting the app runs
+            (RESULTS / f"{d}__whisper.json").write_text(blob)
+        print(f"{d} {p}: {len(hyps)} recordings")
