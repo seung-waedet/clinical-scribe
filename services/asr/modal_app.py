@@ -71,7 +71,7 @@ def medgemma_transcribe(audio: bytes) -> list[dict]:
     from concurrent.futures import ThreadPoolExecutor
 
     from services.asr.audio import decode, to_wav_bytes
-    from services.llm.client import MODEL_ID, ModalChatClient
+    from services.llm.client import MODEL_ID, ModalChatClient, chat_request
 
     pcm = decode(audio)
     spans = [(a, b) for a, b in silence_chunks(pcm) if not is_silent(pcm[a:b])]
@@ -80,16 +80,10 @@ def medgemma_transcribe(audio: bytes) -> list[dict]:
     def run(span: tuple[int, int]) -> dict:
         a, b = span
         b64 = base64.b64encode(to_wav_bytes(pcm[a:b])).decode()
-        resp = client.chat({
-            "model": MODEL_ID,
-            "messages": [{"role": "user", "content": [
-                {"type": "text", "text": MEDGEMMA_ASR_PROMPT},
-                {"type": "audio_url", "audio_url": {"url": f"data:audio/wav;base64,{b64}"}},
-            ]}],
-            "temperature": 0.0,
-            "max_tokens": 512,
-            "chat_template_kwargs": {"enable_thinking": False},
-        })  # fmt: skip
+        resp = client.chat(chat_request(MODEL_ID, [{"role": "user", "content": [
+            {"type": "text", "text": MEDGEMMA_ASR_PROMPT},
+            {"type": "audio_url", "audio_url": {"url": f"data:audio/wav;base64,{b64}"}},
+        ]}], max_tokens=512))  # fmt: skip
         text = (resp["choices"][0]["message"].get("content") or "").strip()
         return {"start": a / SAMPLE_RATE, "end": b / SAMPLE_RATE, "text": text}
 

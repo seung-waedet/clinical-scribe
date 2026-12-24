@@ -11,6 +11,24 @@ MODEL_ID = "google/medgemma-2-E4B-it"
 APP_NAME = "clinical-scribe-llm"
 CLASS_NAME = "MedGemma"
 
+# Google's recommended sampling for Gemma 4 / MedGemma 2 (model card, "Best Practices: Sampling
+# settings"; also the checkpoint's generation_config.json). MedGemma 2's benchmark scores were
+# measured with these. Greedy decoding (temperature 0) made the checker loop on "Wait, I should
+# check the dose first" until it ran out of tokens. A fixed seed keeps runs repeatable.
+SAMPLING = {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "seed": 0}
+
+
+def chat_request(model: str, messages: list[dict], max_tokens: int, **extra) -> dict:
+    """The one place a MedGemma request is built. `extra` carries tools, response_format, etc."""
+    return {
+        "model": model,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        **SAMPLING,
+        "chat_template_kwargs": {"enable_thinking": False},
+        **extra,
+    }
+
 
 class ChatClient(Protocol):
     model: str

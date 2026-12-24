@@ -69,3 +69,10 @@ def test_write_note_end_to_end_with_scripted_model(uti_transcript):
         Section.PLAN,
         Section.PLAN,
     ]
+
+
+def test_note_request_uses_recommended_sampling(uti_transcript):
+    from services.llm.client import SAMPLING
+
+    req = build_request(uti_transcript, "m")
+    assert {k: req[k] for k in SAMPLING} == SAMPLING

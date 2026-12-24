@@ -4,7 +4,7 @@ import json
 
 from contracts import CheckResult, Note, Section, ToolCallRecord
 from services.checker.tools import TOOL_SPECS, Evidence, dispatch
-from services.llm.client import ChatClient
+from services.llm.client import ChatClient, chat_request
 
 MAX_TURNS = 14
 
@@ -46,21 +46,17 @@ def check_plan(note: Note, client: ChatClient) -> CheckResult:
         {"role": "user", "content": "Note to review:\n" + _note_for_review(note)},
     ]
     for _ in range(MAX_TURNS):
-        response = client.chat({
-            "model": client.model,
-            "messages": messages,
-            "tools": TOOL_SPECS,
-            "tool_choice": "auto",
-            "temperature": 0.0,
-            "max_tokens": 1500,
-            "chat_template_kwargs": {"enable_thinking": False},
-        })  # fmt: skip
-        msg = response["choices"][0]["message"]
+        request = chat_request(client.model, messages, max_tokens=1500, tools=TOOL_SPECS, tool_choice="auto")
+        msg = client.chat(request)["choices"][0]["message"]
         calls = msg.get("tool_calls") or []
-        messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls} if calls
-                        else {"role": "assistant", "content": msg.get("content") or ""})  # fmt: skip
         if not calls:
             break
+        # Model card: "thinking content is preserved" in tool-calling turns. Without it the model
+        # forgets its plan on the next turn. The chat template renders `reasoning` as a thought.
+        turn = {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls}
+        if msg.get("reasoning"):
+            turn["reasoning"] = msg["reasoning"]
+        messages.append(turn)
         for call in calls:
             name = call["function"]["name"]
             try:

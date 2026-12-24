@@ -140,3 +140,20 @@ def test_agent_loop_keeps_cited_flag_and_drops_invented_one():
 def test_agent_skips_note_without_plan():
     client = ScriptedChatClient(lambda r: text_response("DONE"))
     assert check_plan(_note([]), client).flags == [] and client.requests == []
+
+
+def test_agent_sends_reasoning_back_on_tool_turns_and_uses_recommended_sampling():
+    def respond(req):
+        if not any(m["role"] == "tool" for m in req["messages"]):
+            r = tool_call_response([("lookup_interactions", {"drug_a": "warfarin", "drug_b": "ibuprofen"})])
+            r["choices"][0]["message"]["reasoning"] = "Check warfarin with ibuprofen first."
+            return r
+        return text_response("DONE")
+
+    client = ScriptedChatClient(respond)
+    check_plan(_note(["Start ibuprofen 400 mg three times daily."], ["Takes warfarin."]), client)
+    second = client.requests[1]
+    tool_turn = next(m for m in second["messages"] if m.get("tool_calls"))
+    assert tool_turn["reasoning"] == "Check warfarin with ibuprofen first."
+    assert (second["temperature"], second["top_p"], second["top_k"]) == (1.0, 0.95, 64)
+    assert second["chat_template_kwargs"] == {"enable_thinking": False}

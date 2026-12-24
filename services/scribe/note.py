@@ -6,7 +6,7 @@ The LLM drafts; code decides what is supported (see linker.py).
 import json
 
 from contracts import Note, Section, Transcript
-from services.llm.client import ChatClient
+from services.llm.client import ChatClient, chat_request
 from services.scribe.linker import DraftSentence, link
 
 _ITEM = {
@@ -53,20 +53,12 @@ def format_transcript(transcript: Transcript) -> str:
 
 
 def build_request(transcript: Transcript, model: str) -> dict:
-    return {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": "Transcript:\n" + format_transcript(transcript)},
-        ],
-        "temperature": 0.0,
-        "max_tokens": 3000,
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {"name": "soap_note", "schema": NOTE_SCHEMA},
-        },
-        "chat_template_kwargs": {"enable_thinking": False},
-    }
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": "Transcript:\n" + format_transcript(transcript)},
+    ]
+    schema = {"type": "json_schema", "json_schema": {"name": "soap_note", "schema": NOTE_SCHEMA}}
+    return chat_request(model, messages, max_tokens=3000, response_format=schema)
 
 
 def parse_drafts(raw: str) -> list[DraftSentence]:
