@@ -993,7 +993,14 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S7",
+      "S9",
+      "S10",
+      "S11"
+     ],
+     "quote": "I'm contacting you because I've been quite short of breath lately."
     },
     {
      "id": "N2",
@@ -1008,7 +1015,13 @@
      "support": 0.9,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9",
+      "S10",
+      "S21"
+     ],
+     "quote": "it seems to have been slowly getting worse over the last couple of weeks."
     },
     {
      "id": "N3",
@@ -1022,11 +1035,13 @@
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "breath",
       "catch",
-      "shop",
       "walk"
-     ]
+     ],
+     "draft_segment_ids": [
+      "S11"
+     ],
+     "quote": "now I'm having to sort of sit down and catch my breath"
     },
     {
      "id": "N4",
@@ -1039,7 +1054,11 @@
      "support": 0.333,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S13"
+     ],
+     "quote": "it's got me worried don't you know what's going on"
     },
     {
      "id": "N5",
@@ -1054,7 +1073,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S16"
+     ],
+     "quote": "I've got um heart failure I was told that a"
     },
     {
      "id": "N6",
@@ -1067,7 +1090,11 @@
      "support": 0.333,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S18"
+     ],
+     "quote": "I got a bit breathless when I was first diagnosed and put on some that that helped"
     },
     {
      "id": "N7",
@@ -1080,7 +1107,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S26"
+     ],
+     "quote": "I've got a bit of a dry cough but it's not too troublesome"
     },
     {
      "id": "N8",
@@ -1093,7 +1124,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S29"
+     ],
+     "quote": "i'm feeling a little run down um but otherwise otherwise pretty normal"
     },
     {
      "id": "N9",
@@ -1101,6 +1136,7 @@
      "text": "Patient reports ankle swelling in both ankles over the last few days.",
      "segment_ids": [
       "S29",
+      "S32",
       "S34",
       "S38"
      ],
@@ -1108,71 +1144,65 @@
      "support": 0.833,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S29",
+      "S32",
+      "S34",
+      "S38"
+     ],
+     "quote": "I've noticed my ankles have gotten bigger uh ... both ankles yeah it's a bit embarrassing"
     },
     {
      "id": "N10",
      "section": "subjective",
-     "text": "Patient has no chest pain.",
+     "text": "Patient reports no chest pain, palpitations, or fever.",
      "segment_ids": [
-      "S23"
+      "S40",
+      "S41",
+      "S42"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
+     "link_method": "matcher",
+     "support": 0.75,
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "chest",
-      "pain"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S22",
+      "S43",
+      "S45"
+     ],
+     "quote": "no chest pain ... not really ... No"
     },
     {
      "id": "N11",
      "section": "subjective",
-     "text": "Patient denies any palpitations, skipped heartbeats, or fevers.",
+     "text": "Patient's appetite and water intake are normal.",
      "segment_ids": [
-      "S43",
-      "S45"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "palpit"
-     ]
-    },
-    {
-     "id": "N12",
-     "section": "subjective",
-     "text": "Patient's appetite and drinking are fine.",
-     "segment_ids": [
-      "S47"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N13",
-     "section": "subjective",
-     "text": "Patient reports passing a lot of urine since starting drugs.",
-     "segment_ids": [
+      "S46",
+      "S47",
+      "S48",
       "S49",
       "S51"
      ],
      "link_method": "model",
-     "support": 0.833,
-     "status": "supported",
+     "support": 0.5,
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S46",
+      "S47",
+      "S48",
+      "S49",
+      "S51"
+     ],
+     "quote": "and your water works are you passing urine okay yeah ... I usually pee a lot"
     },
     {
-     "id": "N14",
+     "id": "N12",
      "section": "subjective",
-     "text": "Patient had a small heart attack five years ago.",
+     "text": "Patient has a history of a small heart attack five years ago.",
      "segment_ids": [
       "S53",
       "S54"
@@ -1181,12 +1211,74 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S53",
+      "S54"
+     ],
+     "quote": "I was told I had like, they called it like a small heart attack about five years ago"
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "Patient reports the small heart attack was more than angina.",
+     "segment_ids": [
+      "S56",
+      "S57",
+      "S58"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S59"
+     ],
+     "quote": "it seemed it was like more than angina"
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "Patient takes furosemide and aspirin.",
+     "segment_ids": [
+      "S65",
+      "S70"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S65",
+      "S70"
+     ],
+     "quote": "I take something called furosemide i ... yeah i take aspirin"
     },
     {
      "id": "N15",
      "section": "subjective",
-     "text": "Patient's father died of a heart attack in his early 60s.",
+     "text": "Patient reports no known allergies.",
+     "segment_ids": [
+      "S77"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "allergi"
+     ],
+     "draft_segment_ids": [
+      "S77"
+     ],
+     "quote": "allergies uh"
+    },
+    {
+     "id": "N16",
+     "section": "subjective",
+     "text": "Father died of a heart attack in his early 60s.",
      "segment_ids": [
       "S78",
       "S81"
@@ -1195,12 +1287,17 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S78",
+      "S81"
+     ],
+     "quote": "my father died of a of a heart attack ... he was um early 60s"
     },
     {
-     "id": "N16",
+     "id": "N17",
      "section": "subjective",
-     "text": "Patient's mother has osteoporosis and is still living.",
+     "text": "Mother has osteoporosis and is still living.",
      "segment_ids": [
       "S84",
       "S87"
@@ -1209,24 +1306,36 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S84",
+      "S87"
+     ],
+     "quote": "my mother mother had osteoporosis ... she's still living"
     },
     {
-     "id": "N17",
+     "id": "N18",
      "section": "subjective",
-     "text": "Patient lives alone and has two cats named Holly and Tim.",
+     "text": "Patient lives alone with two cats named Holly and Tim.",
      "segment_ids": [
       "S90",
-      "S92"
+      "S92",
+      "S93"
      ],
      "link_method": "model",
      "support": 0.857,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S90",
+      "S92",
+      "S93"
+     ],
+     "quote": "i live on my own and i got two cats ... they're called um they're called holly and tim"
     },
     {
-     "id": "N18",
+     "id": "N19",
      "section": "subjective",
      "text": "Patient works part-time as a lorry driver.",
      "segment_ids": [
@@ -1236,95 +1345,148 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N19",
-     "section": "subjective",
-     "text": "Patient used to smoke a pack a day for 25 years but stopped.",
-     "segment_ids": [
-      "S105",
-      "S107",
-      "S109"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S95"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "i work part -time as a uh lorry driver"
     },
     {
      "id": "N20",
      "section": "subjective",
-     "text": "Patient does not drink alcohol.",
+     "text": "Patient works during the day and does not drive at night.",
      "segment_ids": [
-      "S112"
+      "S100"
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [
+      "drive",
+      "work"
+     ],
+     "draft_segment_ids": [
+      "S100"
+     ],
+     "quote": "Oh, no, I only take shifts during the day."
     },
     {
      "id": "N21",
      "section": "subjective",
-     "text": "Patient walks to the shops at least once a day.",
+     "text": "Patient used to smoke about a pack a day for 25 years.",
      "segment_ids": [
-      "S114"
-     ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N22",
-     "section": "objective",
-     "text": "Patient's chest, saturations, and blood pressure were all okay during the examination.",
-     "segment_ids": [
-      "S120"
+      "S106",
+      "S107",
+      "S109"
      ],
      "link_method": "model",
      "support": 0.833,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S106",
+      "S107",
+      "S109"
+     ],
+     "quote": "it was about a pack a day. Back in the day ... that was a good 25 years."
+    },
+    {
+     "id": "N22",
+     "section": "subjective",
+     "text": "Patient quit smoking and does not drink alcohol.",
+     "segment_ids": [
+      "S103",
+      "S112"
+     ],
+     "link_method": "model",
+     "support": 0.75,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S103",
+      "S112"
+     ],
+     "quote": "Not anymore. ... I don't drink alcohol."
     },
     {
      "id": "N23",
+     "section": "subjective",
+     "text": "Patient exercises by walking to the shops once a day.",
+     "segment_ids": [
+      "S114",
+      "S116"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S114",
+      "S116"
+     ],
+     "quote": "I try and walk to the shops at least once a day."
+    },
+    {
+     "id": "N24",
+     "section": "objective",
+     "text": "Physical examination of the chest and saturations were normal.",
+     "segment_ids": [
+      "S120"
+     ],
+     "link_method": "model",
+     "support": 0.6,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S120"
+     ],
+     "quote": "having examined you your chest and your saturations and blood pressure all okay"
+    },
+    {
+     "id": "N25",
      "section": "assessment",
-     "text": "The patient is likely experiencing a flare-up of heart failure.",
+     "text": "Heart failure flare-up is suspected.",
      "segment_ids": [
       "S117",
       "S118"
      ],
      "link_method": "model",
-     "support": 0.6,
-     "status": "weak",
+     "support": 0.75,
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "failur",
-      "flare",
-      "heart"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S117",
+      "S118"
+     ],
+     "quote": "i wonder whether you've had a flare -up of your heart failure sir"
     },
     {
-     "id": "N24",
+     "id": "N26",
      "section": "plan",
-     "text": "Increase the dose of furosemide to two tablets daily for the first few days.",
+     "text": "Increase furosemide dose to two tablets daily for the first few days.",
      "segment_ids": [
-      "S120"
+      "S120",
+      "S121"
      ],
      "link_method": "model",
      "support": 0.778,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S120",
+      "S121"
+     ],
+     "quote": "increase your dose of frusamide maybe rather than one tablet day we can give you two tablets today"
     },
     {
-     "id": "N25",
+     "id": "N27",
      "section": "plan",
      "text": "Order a blood test to check for anemia and kidney function.",
      "segment_ids": [
@@ -1334,48 +1496,66 @@
      "support": 0.857,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N26",
-     "section": "plan",
-     "text": "Order an echocardiogram of the heart.",
-     "segment_ids": [
-      "S123",
-      "S126"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S128"
      ],
-     "link_method": "model",
-     "support": 0.667,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N27",
-     "section": "plan",
-     "text": "Patient should return for a follow-up appointment in about one week.",
-     "segment_ids": [
-      "S130"
-     ],
-     "link_method": "model",
-     "support": 0.4,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "let's get a blood test done we can check your full blood can look for signs of anemia we can have a check your kidney function"
     },
     {
      "id": "N28",
      "section": "plan",
-     "text": "Patient should call the office if symptoms worsen, such as increased breathlessness, chest pain, palpitations, or dizziness.",
+     "text": "Schedule an echocardiogram to evaluate heart pumping efficiency.",
+     "segment_ids": [
+      "S123",
+      "S125"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S123",
+      "S125"
+     ],
+     "quote": "maybe doing a couple of other tests like a blood test and maybe an echocardiogram of your heart"
+    },
+    {
+     "id": "N29",
+     "section": "plan",
+     "text": "Follow up in about a week to review progress.",
+     "segment_ids": [
+      "S130"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S130"
+     ],
+     "quote": "come back and see me in about a week's time to see how you're getting on"
+    },
+    {
+     "id": "N30",
+     "section": "plan",
+     "text": "Patient instructed to call sooner if symptoms worsen.",
      "segment_ids": [
       "S132",
       "S133"
      ],
      "link_method": "model",
-     "support": 0.7,
+     "support": 0.6,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S132",
+      "S133"
+     ],
+     "quote": "if you're getting more breathless or you're having any other symptoms like chest pain or palpitations or dizziness then you know send i want you to give me a call sooner"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -1386,22 +1566,31 @@
    "dropped": [],
    "trace": [
     {
-     "name": "search_guideline",
-     "arguments": {},
-     "result_summary": "{\"error\": \"bad arguments for search_guideline: search_guideline() missing 1 required positional argument: 'query'\"}"
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "furosemide",
+      "drug_b": "aspirin"
+     },
+     "result_summary": "{\"drug_a\": \"furosemide\", \"drug_b\": \"aspirin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
     },
     {
-     "name": "search_guideline",
+     "name": "lookup_interactions",
      "arguments": {
-      "query": "furosemide heart failure dose"
+      "drug_a": "furosemide",
+      "drug_b": "aspirin"
      },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p268:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 20. Sexually transmitted infections – gonococcal infection, PDF page 268\", \"section\": \"20. Sexually transmitted infections – gonococcal infection\", \"text\": \" Table 20.3 continued Ty..."
+     "result_summary": "{\"drug_a\": \"furosemide\", \"drug_b\": \"aspirin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
     }
    ],
-   "model": "google/medgemma-2-E4B-it"
+   "model": "google/medgemma-2-E4B-it",
+   "checked_drugs": [
+    "aspirin",
+    "furosemide"
+   ],
+   "unknown_drugs": []
   },
   "metrics": {
-   "sentences": 28,
+   "sentences": 30,
    "unsupported_share": 0.0,
    "flags": 0,
    "dropped_uncited_flags": 0

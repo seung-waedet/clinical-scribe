@@ -29,10 +29,11 @@ a public mock consultation with actors.
 1. Click the play button and let five seconds of audio play, then pause.
 2. In the note, click **"The patient has noticed a small amount of blood in her urine earlier today."**
    The transcript jumps to where the patient says it and highlights it.
-3. Point at an amber line: "Amber means it only partly matches the transcript, so check it. Red would
-   mean no source at all. There are none in this note."
-4. Scroll to **Plan review**. It is empty. Say: "Nothing flagged. The plan fits the sources, and the
-   checker is not allowed to raise a flag unless it can quote one."
+3. Point at an amber line and read the reason under it: "Amber means check this: it only partly
+   matches, a number is missing, or the transcript may say the opposite. Red would mean no source at
+   all. There are none in this note."
+4. Scroll to **Plan review**. Nothing is flagged. Say: "No flag is not a clean bill of health. It
+   only means nothing it could look up raised a problem it could quote. It lists what it checked."
 
 **0:45 – 1:05. The saved warfarin case.**
 Pick *Knee pain, takes warfarin* from the case list. It is a made-up consultation voiced by the Mac's
@@ -51,7 +52,7 @@ Now do the same consultation live. Click **Record**. You read the doctor, the do
 > Doctor: I think this is osteoarthritis. I'll start ibuprofen 400 milligrams three times a day for
 > one week, and see you again in two weeks.
 
-Click **Stop**. It takes about 40 seconds when warm. While it works, say: "It transcribes, writes the
+Click **Stop**. It takes under a minute when warm. While it works, say: "It transcribes, writes the
 note, then a second step reviews the plan with tools: the drug labels, a dose calculator done in code,
 and the WHO antibiotic book."
 
@@ -60,8 +61,9 @@ to what was just said.
 
 **1:40 – 2:00. How well it works.**
 Open `/results`. Say: "Measured on public data, not hand-picked: speech-to-text error about 13% on UK
-consultations and 15% on Nigerian-accented ones. On 30 hand-made test plans, run three times each, the
-checker found 58 of 60 known problems, 60 of its 63 flags were right, and it never flagged a clean plan. Every number is regenerated from saved outputs."
+consultations and 15% on Nigerian-accented ones. On 30 test plans written for this project, with 20 known problems, each
+run three times, the checker found 58 of the 60 chances, 60 of its 63 flags were right, and it never
+flagged a clean plan. Every number is regenerated from saved outputs."
 
 Then ask: "Where in your own work would a check like this save you time, and what would it need to
 get right for you to trust it?"

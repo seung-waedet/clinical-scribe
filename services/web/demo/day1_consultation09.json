@@ -697,7 +697,12 @@
      "support": 0.857,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S7",
+      "S17"
+     ],
+     "quote": "my name is jessica smith and i'm 19 years old"
     },
     {
      "id": "N2",
@@ -711,7 +716,12 @@
      "support": 0.6,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9",
+      "S10"
+     ],
+     "quote": "it's kind of hurting when i when i use the bathroom when i pee"
     },
     {
      "id": "N3",
@@ -722,11 +732,13 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "sting"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S12"
+     ],
+     "quote": "it's sort of like a stinging kind of pain"
     },
     {
      "id": "N4",
@@ -739,7 +751,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S12"
+     ],
+     "quote": "pain kind of lowered down in my tummy when i when i go to the bathroom"
     },
     {
      "id": "N5",
@@ -752,7 +768,11 @@
      "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S15"
+     ],
+     "quote": "it's not like it's not like cramping like when i get when i have a period or something"
     },
     {
      "id": "N6",
@@ -765,7 +785,11 @@
      "support": 0.714,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S19"
+     ],
+     "quote": "there was a little bit of blood earlier today"
     },
     {
      "id": "N7",
@@ -776,12 +800,13 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "smell",
-      "weird"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S19"
+     ],
+     "quote": "it smells a bit weird"
     },
     {
      "id": "N8",
@@ -796,7 +821,11 @@
      "missing_numbers": [],
      "negation_conflicts": [
       "nausea"
-     ]
+     ],
+     "draft_segment_ids": [
+      "S25"
+     ],
+     "quote": "no not not at all no"
     },
     {
      "id": "N9",
@@ -809,7 +838,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S28"
+     ],
+     "quote": "no no fever"
     },
     {
      "id": "N10",
@@ -822,7 +855,11 @@
      "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S30"
+     ],
+     "quote": "I think so"
     },
     {
      "id": "N11",
@@ -839,7 +876,11 @@
       "diarrhea",
       "loos",
       "stool"
-     ]
+     ],
+     "draft_segment_ids": [
+      "S32"
+     ],
+     "quote": "no, not that I've noticed at all"
     },
     {
      "id": "N12",
@@ -853,20 +894,29 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S34",
+      "S36"
+     ],
+     "quote": "I've had a boyfriend for about a couple months now"
     },
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient denies vaginal discharge.",
+     "text": "The patient denies any discharge from the lower genital area.",
      "segment_ids": [
       "S39"
      ],
      "link_method": "model",
-     "support": 0.5,
-     "status": "supported",
+     "support": 0.25,
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S39"
+     ],
+     "quote": "haven't noticed anything, no"
     },
     {
      "id": "N14",
@@ -879,7 +929,11 @@
      "support": 0.667,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S41"
+     ],
+     "quote": "I don't think I've ever had one"
     },
     {
      "id": "N15",
@@ -892,7 +946,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S44"
+     ],
+     "quote": "we use condoms"
     },
     {
      "id": "N16",
@@ -905,69 +963,107 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S46"
+     ],
+     "quote": "A couple weeks ago"
     },
     {
      "id": "N17",
      "section": "subjective",
-     "text": "The patient reports a history of IBS.",
+     "text": "The patient denies any other medical problems.",
      "segment_ids": [
-      "S56",
-      "S57",
+      "S47",
       "S58"
-     ],
-     "link_method": "matcher",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N18",
-     "section": "subjective",
-     "text": "The patient has an allergy to clindamycin.",
-     "segment_ids": [
-      "S62"
      ],
      "link_method": "model",
      "support": 1.0,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "allergi",
-      "clindamycin"
-     ]
+      "other"
+     ],
+     "draft_segment_ids": [
+      "S47",
+      "S58"
+     ],
+     "quote": "I think I'm feeling okay otherwise"
+    },
+    {
+     "id": "N18",
+     "section": "subjective",
+     "text": "The patient has a history of IBS.",
+     "segment_ids": [
+      "S58"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S58"
+     ],
+     "quote": "in the past I've had some some IBS"
     },
     {
      "id": "N19",
      "section": "subjective",
-     "text": "The patient experiences swelling when taking clindamycin.",
+     "text": "The patient recently tried over-the-counter bicarbonate without relief.",
      "segment_ids": [
+      "S60"
+     ],
+     "link_method": "model",
+     "support": 0.5,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S60"
+     ],
+     "quote": "try some over-the-counter bicarbonate to try and help with the pain but it wasn't it wasn't really helping"
+    },
+    {
+     "id": "N20",
+     "section": "subjective",
+     "text": "The patient has an allergy to clindamycin causing swelling.",
+     "segment_ids": [
+      "S62",
       "S64"
      ],
      "link_method": "model",
      "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N20",
-     "section": "subjective",
-     "text": "The patient lives in a flat near college with friends.",
-     "segment_ids": [
-      "S69"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S62",
+      "S64"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "I'm allergic to clindamycin"
     },
     {
      "id": "N21",
      "section": "subjective",
-     "text": "The patient is a biology student.",
+     "text": "The patient does not have a family history of kidney, bladder, bowel, or gut issues.",
+     "segment_ids": [
+      "S67"
+     ],
+     "link_method": "model",
+     "support": 0.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S67"
+     ],
+     "quote": "no i don't think so not that i not anything i know about"
+    },
+    {
+     "id": "N22",
+     "section": "subjective",
+     "text": "The patient is a student studying biology.",
      "segment_ids": [
       "S72",
       "S74"
@@ -976,10 +1072,15 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S72",
+      "S74"
+     ],
+     "quote": "i'm a student i'm"
     },
     {
-     "id": "N22",
+     "id": "N23",
      "section": "subjective",
      "text": "The patient does not smoke.",
      "segment_ids": [
@@ -989,10 +1090,14 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S80"
+     ],
+     "quote": "don't I don't smoke"
     },
     {
-     "id": "N23",
+     "id": "N24",
      "section": "subjective",
      "text": "The patient drinks alcohol socially.",
      "segment_ids": [
@@ -1002,69 +1107,48 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N24",
-     "section": "subjective",
-     "text": "The patient tried over-the-counter bicarbonate for the pain.",
-     "segment_ids": [
-      "S60"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S80"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "bicarbon",
-      "counter",
-      "pain",
-      "tri"
-     ]
+     "quote": "I do drink yeah yeah"
     },
     {
      "id": "N25",
      "section": "assessment",
-     "text": "The patient has symptoms suggestive of a simple urinary tract infection (UTI).",
+     "text": "The patient likely has a simple urinary tract infection or bladder infection.",
      "segment_ids": [
-      "S83",
-      "S84",
-      "S85"
+      "S83"
      ],
-     "link_method": "matcher",
-     "support": 0.857,
+     "link_method": "model",
+     "support": 0.833,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S83"
+     ],
+     "quote": "I probably do have what we call a simple UTI or a urinary tract infection bladder infection"
     },
     {
      "id": "N26",
      "section": "plan",
-     "text": "A course of antibiotics (nitrofurantoin or trimethoprim) is prescribed.",
+     "text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
      "segment_ids": [
       "S84"
      ],
      "link_method": "model",
-     "support": 0.6,
+     "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S84"
+     ],
+     "quote": "I'll give you a course of antibiotics today something called either nitrofurantoin or trimethoprine and it's normally a three -day course"
     },
     {
      "id": "N27",
-     "section": "plan",
-     "text": "The antibiotic course is for three days, one tablet twice daily.",
-     "segment_ids": [
-      "S84"
-     ],
-     "link_method": "model",
-     "support": 0.875,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N28",
      "section": "plan",
      "text": "The patient is advised to drink plenty of fluids.",
      "segment_ids": [
@@ -1074,12 +1158,16 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S85"
+     ],
+     "quote": "I also advise you to drink plenty of fluids"
     },
     {
-     "id": "N29",
+     "id": "N28",
      "section": "plan",
-     "text": "The patient can try cranberry juice.",
+     "text": "The patient may try cranberry juice to help flush out the infection.",
      "segment_ids": [
       "S85"
      ],
@@ -1087,57 +1175,71 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S85"
+     ],
+     "quote": "you can try cranberry juice that can sometimes help with your symptoms"
     },
     {
-     "id": "N30",
+     "id": "N29",
      "section": "plan",
-     "text": "The patient should call the office or return if symptoms do not improve by the end of the week.",
+     "text": "The patient should call or return if symptoms do not improve by the end of the week.",
      "segment_ids": [
       "S86",
       "S87"
      ],
      "link_method": "model",
-     "support": 0.571,
+     "support": 0.667,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S86",
+      "S87"
+     ],
+     "quote": "if you're still not better by the end of this week I want to give me a call or come back"
     },
     {
-     "id": "N31",
+     "id": "N30",
      "section": "plan",
-     "text": "The patient should monitor for high temperatures or back pain.",
+     "text": "The patient should call if they develop high temperatures or back pain.",
      "segment_ids": [
       "S88"
      ],
      "link_method": "model",
-     "support": 0.8,
-     "status": "weak",
+     "support": 0.833,
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "high",
-      "pain",
-      "temperatur"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S88"
+     ],
+     "quote": "things to look out for would be you know if you are having kind of high temperatures back pain"
     },
     {
-     "id": "N32",
+     "id": "N31",
      "section": "plan",
-     "text": "The patient should avoid sexual intercourse for the next week.",
+     "text": "The patient should avoid sexual activity for the next week.",
      "segment_ids": [
-      "S91",
-      "S92"
+      "S89",
+      "S91"
      ],
      "link_method": "model",
      "support": 0.6,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S89",
+      "S91"
+     ],
+     "quote": "if you can try and avoid it, I think that'd be sensible"
     },
     {
-     "id": "N33",
+     "id": "N32",
      "section": "plan",
-     "text": "The patient is advised to continue using barrier contraception.",
+     "text": "The patient should continue using barrier contraception.",
      "segment_ids": [
       "S92"
      ],
@@ -1145,14 +1247,33 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S92"
+     ],
+     "quote": "I recommend you to continue using barrier contraception"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
    "attempts": 1
   },
   "check": {
-   "flags": [],
+   "flags": [
+    {
+     "kind": "guideline",
+     "severity": "caution",
+     "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
+     "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+     "citation": {
+      "source_id": "who-aware:p294:1",
+      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 294",
+      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+      "url": "https://iris.who.int/handle/10665/365237",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs."
+     },
+     "calculation": null
+    }
+   ],
    "dropped": [],
    "trace": [
     {
@@ -1166,17 +1287,58 @@
     {
      "name": "search_guideline",
      "arguments": {
-      "query": "simple urinary tract infection nitrofurantoin trimethoprim duration"
+      "query": "lower urinary tract infection nitrofurantoin duration"
      },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p297:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 297\", \"section\": \"23. Lower urinary tract infection\", \"text\": \" Lower urinary tract infection Urinary tract infection • Page 2 of 2 Treat..."
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p305:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 305\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"Nitrofurantoin still has activity against most isolates producing ESBL (231..."
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
     }
    ],
-   "model": "google/medgemma-2-E4B-it"
+   "model": "google/medgemma-2-E4B-it",
+   "checked_drugs": [
+    "nitrofurantoin",
+    "trimethoprim"
+   ],
+   "unknown_drugs": []
   },
   "metrics": {
-   "sentences": 33,
+   "sentences": 32,
    "unsupported_share": 0.0,
-   "flags": 0,
+   "flags": 1,
    "dropped_uncited_flags": 0
   }
  },

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 12:50 UTC",
+ "generated": "2026-12-24 13:09 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -232,36 +232,36 @@
   {
    "dataset": "aci",
    "n": 40,
-   "errors": 0,
-   "retried": 3,
+   "errors": 1,
+   "retried": 2,
    "rouge": {
-    "rouge1": 0.5236,
-    "rouge2": 0.2283,
-    "rougeLsum": 0.4905
+    "rouge1": 0.5157,
+    "rouge2": 0.2255,
+    "rougeLsum": 0.482
    },
-   "sentences": 1330,
-   "unsupported_share": 0.0269,
-   "unsupported_sentences": 42,
-   "weak_sentences": 392,
-   "plan_sentences": 321,
-   "mean_seconds": 39.1
+   "sentences": 1277,
+   "unsupported_share": 0.0102,
+   "unsupported_sentences": 13,
+   "weak_sentences": 204,
+   "plan_sentences": 301,
+   "mean_seconds": 36.4
   },
   {
    "dataset": "primock57",
    "n": 57,
    "errors": 0,
-   "retried": 2,
+   "retried": 3,
    "rouge": {
-    "rouge1": 0.302,
-    "rouge2": 0.0671,
-    "rougeLsum": 0.285
+    "rouge1": 0.3065,
+    "rouge2": 0.0694,
+    "rougeLsum": 0.2903
    },
-   "sentences": 1708,
+   "sentences": 1684,
    "unsupported_share": 0.0054,
-   "unsupported_sentences": 10,
-   "weak_sentences": 393,
+   "unsupported_sentences": 8,
+   "weak_sentences": 385,
    "plan_sentences": 345,
-   "mean_seconds": 38.0
+   "mean_seconds": 56.0
   }
  ],
  "detector": {

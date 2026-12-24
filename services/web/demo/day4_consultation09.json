@@ -1,6 +1,6 @@
 {
  "id": "day4_consultation09",
- "title": "Wheeze, salbutamol and prednisolone (UK mock consultation)",
+ "title": "Wheeze, asthma inhalers (UK mock consultation)",
  "summary": "Source: PriMock57 (Babylon Health), CC BY 4.0. Mock consultation with actors.",
  "has_audio": true,
  "order": 3,
@@ -781,7 +781,12 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S10",
+      "S12"
+     ],
+     "quote": "my chest has been feeling really tight"
     },
     {
      "id": "N2",
@@ -794,7 +799,11 @@
      "support": 0.8,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S16"
+     ],
+     "quote": "a little bit short of breath not too bad"
     },
     {
      "id": "N3",
@@ -807,7 +816,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S18"
+     ],
+     "quote": "i'm feeling a bit wheezy as well there's coffee coughing"
     },
     {
      "id": "N4",
@@ -820,7 +833,11 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S21"
+     ],
+     "quote": "I had a cold last week and it's not as bad as it was"
     },
     {
      "id": "N5",
@@ -833,7 +850,11 @@
      "support": 0.667,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S23"
+     ],
+     "quote": "I mean, I feel worse, but the runny nose isn't as bad anymore"
     },
     {
      "id": "N6",
@@ -847,7 +868,12 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S29",
+      "S30"
+     ],
+     "quote": "Yeah, yeah, I have asthma. I've had it for a while now"
     },
     {
      "id": "N7",
@@ -860,7 +886,11 @@
      "support": 0.8,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S32"
+     ],
+     "quote": "Ventolin, it's called salbutamol, I got that one, and then I have a steroid"
     },
     {
      "id": "N8",
@@ -876,23 +906,33 @@
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "becaus"
-     ]
+      "past"
+     ],
+     "draft_segment_ids": [
+      "S36",
+      "S38",
+      "S40"
+     ],
+     "quote": "I haven't really in the past week, because, they ran out"
     },
     {
      "id": "N9",
      "section": "subjective",
-     "text": "The patient has no drug allergies.",
+     "text": "The patient has no known drug allergies.",
      "segment_ids": [
       "S43"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.667,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
       "allergi"
-     ]
+     ],
+     "draft_segment_ids": [
+      "S43"
+     ],
+     "quote": "no not allergic to anything just like just the dust and stuff"
     },
     {
      "id": "N10",
@@ -905,7 +945,11 @@
      "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S45"
+     ],
+     "quote": "my mom has eczema and my dad has asthma"
     },
     {
      "id": "N11",
@@ -920,74 +964,123 @@
      "support": 0.571,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S50",
+      "S60",
+      "S63"
+     ],
+     "quote": "when i was in high school i had to have a tube put down my throat"
     },
     {
      "id": "N12",
      "section": "subjective",
-     "text": "The patient denies any chest pain, stating the tightness is not pain.",
+     "text": "The patient denies any chest pain, stating the tightness is more like a feeling of not getting a full breath.",
      "segment_ids": [
       "S53",
       "S54"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 0.778,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "chest"
-     ]
+      "breath",
+      "chest",
+      "full"
+     ],
+     "draft_segment_ids": [
+      "S53",
+      "S54"
+     ],
+     "quote": "No, not really pain. It's more like tight"
     },
     {
      "id": "N13",
      "section": "subjective",
-     "text": "The patient is not short of breath at rest, but feels slightly short of breath when walking upstairs.",
+     "text": "The patient's shortness of breath is not present at rest but occurs when walking up stairs.",
      "segment_ids": [
       "S62",
-      "S63",
-      "S73"
+      "S72"
      ],
      "link_method": "model",
-     "support": 0.857,
-     "status": "supported",
+     "support": 0.714,
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S62",
+      "S72"
+     ],
+     "quote": "I'm definitely not short of breath at rest"
     },
     {
      "id": "N14",
-     "section": "assessment",
-     "text": "The patient has a cold with associated symptoms of wheezing and non-productive cough.",
+     "section": "objective",
+     "text": "The patient is 26 years old, born in 1992.",
      "segment_ids": [
-      "S11",
-      "S18",
-      "S21",
-      "S45"
+      "S13"
      ],
      "link_method": "model",
-     "support": 0.429,
+     "support": 0.4,
      "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "missing_numbers": [
+      "1992"
+     ],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S13"
+     ],
+     "quote": "so it makes you 26"
     },
     {
      "id": "N15",
      "section": "assessment",
-     "text": "The patient is experiencing an asthma exacerbation.",
+     "text": "The patient presents with symptoms of a cold and asthma exacerbation.",
      "segment_ids": [
-      "S45",
-      "S51",
-      "S56"
+      "S11",
+      "S24",
+      "S50",
+      "S51"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 0.4,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S11",
+      "S24",
+      "S50",
+      "S51"
+     ],
+     "quote": "you've got this this so you've still got symptoms of a cold"
     },
     {
      "id": "N16",
+     "section": "assessment",
+     "text": "The patient has a non-productive cough and shortness of breath.",
+     "segment_ids": [
+      "S18",
+      "S50",
+      "S51"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S18",
+      "S50",
+      "S51"
+     ],
+     "quote": "you've got wheezy with a cough, and it's non -productive cough"
+    },
+    {
+     "id": "N17",
      "section": "plan",
-     "text": "Prescribe Ventolin, Clenil, and Modulate inhalers.",
+     "text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
      "segment_ids": [
       "S51",
       "S56",
@@ -995,84 +1088,115 @@
       "S91"
      ],
      "link_method": "model",
-     "support": 0.6,
+     "support": 0.5,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N17",
-     "section": "plan",
-     "text": "Prescribe a five-day course of tablets for asthma response.",
-     "segment_ids": [
-      "S81"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S51",
+      "S56",
+      "S81",
+      "S91"
      ],
-     "link_method": "model",
-     "support": 0.571,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "give you a prescription for some more of the inhalers"
     },
     {
      "id": "N18",
      "section": "plan",
-     "text": "Instruct the patient to take two tablets of steroids in the morning for five days.",
+     "text": "The doctor will prescribe a five-day course of oral steroids.",
      "segment_ids": [
+      "S80",
       "S81"
      ],
      "link_method": "model",
-     "support": 0.875,
-     "status": "supported",
+     "support": 0.429,
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S80",
+      "S81"
+     ],
+     "quote": "give you a dose of steroids so this is these are tablets"
     },
     {
      "id": "N19",
      "section": "plan",
-     "text": "Advise the patient to use Ventolin as needed, and to seek medical attention if using it more than every three hours.",
+     "text": "The patient should take two tablets of the steroid in the morning for five days.",
      "segment_ids": [
-      "S82",
-      "S92",
-      "S94"
+      "S81"
      ],
      "link_method": "model",
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S81"
+     ],
+     "quote": "two tablets in the morning and that should just dampen down your asthmatic response"
     },
     {
      "id": "N20",
      "section": "plan",
-     "text": "Prescribe a spacer to help medication reach the lungs.",
+     "text": "The patient should use a spacer with the inhalers.",
      "segment_ids": [
       "S90",
-      "S95"
+      "S95",
+      "S99"
      ],
      "link_method": "model",
      "support": 0.667,
      "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S90",
+      "S95",
+      "S99"
+     ],
+     "quote": "send you some prescriptions for your inhalers are ongoing"
     },
     {
      "id": "N21",
      "section": "plan",
-     "text": "Instruct the patient to use the spacer with a couple of puffs and 5 to 10 breaths.",
+     "text": "The patient is advised to use Ventolin as needed (PRN).",
      "segment_ids": [
-      "S99",
-      "S100"
+      "S91",
+      "S92"
      ],
      "link_method": "model",
-     "support": 0.875,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S91",
+      "S92"
+     ],
+     "quote": "you can use the Clinomodulate in the morning with Ventolin as a PRN"
     },
     {
      "id": "N22",
      "section": "plan",
-     "text": "Advise the patient to self-certify for seven days of time off work and rest.",
+     "text": "The patient should seek medical attention if they use Ventolin more than every three hours.",
+     "segment_ids": [
+      "S94"
+     ],
+     "link_method": "model",
+     "support": 0.778,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S94"
+     ],
+     "quote": "if you should start to use the Ventolin more than every three hours at any time"
+    },
+    {
+     "id": "N23",
+     "section": "plan",
+     "text": "The patient may be self-certified for seven days off work.",
      "segment_ids": [
       "S103"
      ],
@@ -1080,20 +1204,28 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S103"
+     ],
+     "quote": "you can self -certify for seven days"
     },
     {
-     "id": "N23",
+     "id": "N24",
      "section": "plan",
-     "text": "The patient should seek further medical attention if symptoms worsen, including shortness of breath, chest pain, or lightheadedness.",
+     "text": "The patient was advised to seek further medical attention if symptoms worsen.",
      "segment_ids": [
       "S105"
      ],
      "link_method": "model",
-     "support": 0.818,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S105"
+     ],
+     "quote": "any deterioration your symptoms like worsening shortness of breath"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -1109,83 +1241,43 @@
       "drug_a": "Ventolin",
       "drug_b": "Clenil"
      },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
+     "result_summary": "{\"drug_a\": \"albuterol\", \"drug_b\": \"beclomethasone\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
     },
     {
      "name": "lookup_interactions",
      "arguments": {
       "drug_a": "Ventolin",
-      "drug_b": "Modulate"
+      "drug_b": "oral steroids"
      },
-     "result_summary": "{\"error\": \"no FDA label found for: Modulate\"}"
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "asthma exacerbation treatment guidelines"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \"Note Antibiotic treatment i..."
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "Clenil"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "Modulate"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Modulate\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "steroids"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: steroids\"}"
+     "result_summary": "{\"error\": \"no FDA label found for: oral steroids\"}"
     },
     {
      "name": "lookup_interactions",
      "arguments": {
       "drug_a": "Clenil",
-      "drug_b": "Modulate"
+      "drug_b": "oral steroids"
      },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil, Modulate\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Clenil",
-      "drug_b": "steroids"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Clenil, steroids\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Modulate",
-      "drug_b": "steroids"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: Modulate, steroids\"}"
+     "result_summary": "{\"error\": \"no FDA label found for: oral steroids\"}"
     },
     {
      "name": "search_guideline",
      "arguments": {
-      "query": "asthma exacerbation steroid treatment guideline"
+      "query": "asthma exacerbation oral steroids"
      },
      "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" No antibiotic care The co..."
     }
    ],
-   "model": "google/medgemma-2-E4B-it"
+   "model": "google/medgemma-2-E4B-it",
+   "checked_drugs": [
+    "albuterol",
+    "beclomethasone"
+   ],
+   "unknown_drugs": [
+    "oral steroids"
+   ]
   },
   "metrics": {
-   "sentences": 23,
+   "sentences": 24,
    "unsupported_share": 0.0,
    "flags": 0,
    "dropped_uncited_flags": 0

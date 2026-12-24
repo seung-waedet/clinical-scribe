@@ -10,6 +10,7 @@ Each run writes raw outputs to evals/results/ so scoring (evals/report.py) needs
 import argparse
 import json
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -35,8 +36,9 @@ def run_notes(dataset: str, limit: int | None) -> Path:
             note = write_note(transcript, client)
             return item_id, {"note": note.model_dump(mode="json"), "reference": reference,
                              "seconds": round(time.monotonic() - t0, 1)}  # fmt: skip
-        except Exception as e:  # recorded, counted as a failure in the report
-            return item_id, {"error": f"{type(e).__name__}: {e}", "reference": reference}
+        except Exception as e:  # recorded with its traceback, counted as a failure in the report
+            return item_id, {"error": f"{type(e).__name__}: {e}", "traceback": traceback.format_exc(),
+                             "reference": reference}  # fmt: skip
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         out = dict(pool.map(one, items))

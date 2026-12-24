@@ -172,25 +172,51 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S3",
+      "S4"
+     ],
+     "quote": "skin and i have been getting yellow for the past two weeks"
     },
     {
      "id": "N2",
      "section": "subjective",
-     "text": "The fatigue started gradually.",
+     "text": "Patient reports persistent tiredness.",
      "segment_ids": [
-      "S5"
+      "S4"
      ],
      "link_method": "model",
-     "support": 1.0,
+     "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S4"
+     ],
+     "quote": "this fatigue you're persistently getting tired right"
     },
     {
      "id": "N3",
      "section": "subjective",
-     "text": "The fatigue is present at all times of the day.",
+     "text": "Fatigue began gradually over two weeks.",
+     "segment_ids": [
+      "S5"
+     ],
+     "link_method": "model",
+     "support": 0.8,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S5"
+     ],
+     "quote": "it was gradual"
+    },
+    {
+     "id": "N4",
+     "section": "subjective",
+     "text": "Fatigue is present at all times of the day.",
      "segment_ids": [
       "S6"
      ],
@@ -198,31 +224,18 @@
      "support": 0.75,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N4",
-     "section": "subjective",
-     "text": "The yellowing of the skin and eyes was noticed by others.",
-     "segment_ids": [
-      "S7"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S6"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "eye",
-      "other",
-      "skin",
-      "yellow"
-     ]
+     "quote": "yes it is okay have you noticed that maybe it gets better when you rest"
     },
     {
      "id": "N5",
      "section": "subjective",
-     "text": "The yellowing of the skin and eyes has been constant.",
+     "text": "Yellowing of skin and eyes was noticed by others.",
      "segment_ids": [
+      "S6",
       "S7"
      ],
      "link_method": "model",
@@ -230,14 +243,35 @@
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "constant",
-      "eye",
-      "skin",
       "yellow"
-     ]
+     ],
+     "draft_segment_ids": [
+      "S6",
+      "S7"
+     ],
+     "quote": "the yellowing of your skin and eyes was it noticed by you first"
     },
     {
      "id": "N6",
+     "section": "subjective",
+     "text": "Yellowing has been constant.",
+     "segment_ids": [
+      "S3",
+      "S4",
+      "S5"
+     ],
+     "link_method": "matcher",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S7"
+     ],
+     "quote": "it has always been constant"
+    },
+    {
+     "id": "N7",
      "section": "subjective",
      "text": "Patient noticed a change in appetite.",
      "segment_ids": [
@@ -245,46 +279,52 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "appetit",
-      "chang"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S7"
+     ],
+     "quote": "you've noticed any change in your appetite so far"
     },
     {
-     "id": "N7",
+     "id": "N8",
      "section": "subjective",
-     "text": "Patient has noticed weight loss.",
+     "text": "Patient noticed weight loss.",
      "segment_ids": [
       "S8"
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": [
-      "loss",
-      "weight"
-     ]
-    },
-    {
-     "id": "N8",
-     "section": "subjective",
-     "text": "No fever has been reported.",
-     "segment_ids": [
-      "S9"
-     ],
-     "link_method": "model",
-     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S8"
+     ],
+     "quote": "yes notice weight loss"
     },
     {
      "id": "N9",
      "section": "subjective",
-     "text": "No cough, vomiting, or chest pain.",
+     "text": "Patient denied fever.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9"
+     ],
+     "quote": "no fever"
+    },
+    {
+     "id": "N10",
+     "section": "subjective",
+     "text": "Patient denied cough.",
      "segment_ids": [
       "S9"
      ],
@@ -293,28 +333,17 @@
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "chest",
-      "pain",
-      "vomit"
-     ]
-    },
-    {
-     "id": "N10",
-     "section": "subjective",
-     "text": "No abdominal pain.",
-     "segment_ids": [
+      "cough"
+     ],
+     "draft_segment_ids": [
       "S9"
      ],
-     "link_method": "model",
-     "support": 1.0,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "no have you had um have you been vomiting"
     },
     {
      "id": "N11",
      "section": "subjective",
-     "text": "No change in stool frequency or color.",
+     "text": "Patient denied chest pain.",
      "segment_ids": [
       "S9"
      ],
@@ -322,12 +351,67 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9"
+     ],
+     "quote": "no any chest pain"
     },
     {
      "id": "N12",
      "section": "subjective",
-     "text": "No change in urine.",
+     "text": "Patient denied abdominal pain.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9"
+     ],
+     "quote": "no abdominal pain"
+    },
+    {
+     "id": "N13",
+     "section": "subjective",
+     "text": "Patient denied changes in stool frequency or color.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9"
+     ],
+     "quote": "no i did i've noticed any change"
+    },
+    {
+     "id": "N14",
+     "section": "subjective",
+     "text": "Patient denied changes in urine.",
+     "segment_ids": [
+      "S9"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S9"
+     ],
+     "quote": "no also have you had any blood transfusion"
+    },
+    {
+     "id": "N15",
+     "section": "subjective",
+     "text": "Patient denied recent blood transfusion.",
      "segment_ids": [
       "S10"
      ],
@@ -335,71 +419,105 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N13",
-     "section": "subjective",
-     "text": "No recent blood transfusions or intravenous drug administration.",
-     "segment_ids": [
-      "S10",
-      "S11"
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S10"
      ],
-     "link_method": "model",
-     "support": 0.833,
-     "status": "supported",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N14",
-     "section": "subjective",
-     "text": "No contact with anyone exhibiting similar symptoms.",
-     "segment_ids": [
-      "S11"
-     ],
-     "link_method": "model",
-     "support": 0.6,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
-    },
-    {
-     "id": "N15",
-     "section": "subjective",
-     "text": "No history of past hospital admissions or surgeries.",
-     "segment_ids": [
-      "S12"
-     ],
-     "link_method": "model",
-     "support": 0.4,
-     "status": "weak",
-     "missing_numbers": [],
-     "negation_conflicts": []
+     "quote": "no okay have you had have you come in contact with"
     },
     {
      "id": "N16",
      "section": "subjective",
-     "text": "No history of hypertension, epilepsy, asthma, diabetes, sickle cell, or peptic ulcer disease.",
+     "text": "Patient denied intravenous drug use.",
+     "segment_ids": [
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "drug",
+      "intraven",
+      "use"
+     ],
+     "draft_segment_ids": [
+      "S11"
+     ],
+     "quote": "no okay have you had have you come in contact with"
+    },
+    {
+     "id": "N17",
+     "section": "subjective",
+     "text": "Patient denied exposure to similar symptoms.",
+     "segment_ids": [
+      "S11"
+     ],
+     "link_method": "model",
+     "support": 0.333,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S11"
+     ],
+     "quote": "no i've not"
+    },
+    {
+     "id": "N18",
+     "section": "subjective",
+     "text": "Patient has no history of hospital admissions.",
+     "segment_ids": [],
+     "link_method": "none",
+     "support": 0.0,
+     "status": "unsupported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S12"
+     ],
+     "quote": "no i'm not"
+    },
+    {
+     "id": "N19",
+     "section": "subjective",
+     "text": "Patient has no history of surgeries.",
      "segment_ids": [
       "S12"
      ],
      "link_method": "model",
-     "support": 0.9,
+     "support": 0.5,
      "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [
-      "asthma",
-      "cell",
-      "diabet",
-      "epilepsi",
-      "peptic",
-      "sickl",
-      "ulcer"
-     ]
+      "surgeri"
+     ],
+     "draft_segment_ids": [
+      "S12"
+     ],
+     "quote": "no i have not had any surgeries in the past"
     },
     {
-     "id": "N17",
+     "id": "N20",
+     "section": "subjective",
+     "text": "Patient denies hypertension, epilepsy, asthma, diabetes, sickle cell, or peptic ulcer disease.",
+     "segment_ids": [
+      "S12"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "hypertens"
+     ],
+     "draft_segment_ids": [
+      "S12"
+     ],
+     "quote": "i don't have"
+    },
+    {
+     "id": "N21",
      "section": "subjective",
      "text": "Father has liver disease.",
      "segment_ids": [
@@ -409,12 +527,16 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S15"
+     ],
+     "quote": "father has liver disease"
     },
     {
-     "id": "N18",
+     "id": "N22",
      "section": "subjective",
-     "text": "Patient drinks alcohol regularly.",
+     "text": "Patient drinks alcohol on a regular basis.",
      "segment_ids": [
       "S16"
      ],
@@ -422,23 +544,31 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S16"
+     ],
+     "quote": "i drink alcohol on a regular basis"
     },
     {
-     "id": "N19",
+     "id": "N23",
      "section": "subjective",
-     "text": "Patient drinks five to six beers daily for 20 years.",
+     "text": "Patient drinks five to six beers every day.",
      "segment_ids": [
       "S16"
      ],
      "link_method": "model",
-     "support": 0.857,
+     "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S16"
+     ],
+     "quote": "like five to six beers every day for like 20 years now"
     },
     {
-     "id": "N20",
+     "id": "N24",
      "section": "subjective",
      "text": "Patient does not smoke.",
      "segment_ids": [
@@ -448,25 +578,57 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S16"
+     ],
+     "quote": "but i do not smoke"
     },
     {
-     "id": "N21",
+     "id": "N25",
      "section": "subjective",
-     "text": "No current medications taken regularly.",
+     "text": "Patient is not currently taking any regularly prescribed medications.",
      "segment_ids": [
       "S17"
      ],
      "link_method": "model",
-     "support": 0.5,
-     "status": "supported",
+     "support": 0.8,
+     "status": "weak",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [
+      "current",
+      "take"
+     ],
+     "draft_segment_ids": [
+      "S17"
+     ],
+     "quote": "no i'm not an agent"
     },
     {
-     "id": "N22",
+     "id": "N26",
      "section": "subjective",
-     "text": "No drug allergies or food allergies.",
+     "text": "Patient denies any drug adverse reactions.",
+     "segment_ids": [
+      "S18"
+     ],
+     "link_method": "model",
+     "support": 1.0,
+     "status": "weak",
+     "missing_numbers": [],
+     "negation_conflicts": [
+      "advers",
+      "drug",
+      "reaction"
+     ],
+     "draft_segment_ids": [
+      "S18"
+     ],
+     "quote": "no okay what about any food that you take and then you have"
+    },
+    {
+     "id": "N27",
+     "section": "subjective",
+     "text": "Patient denies any food allergies.",
      "segment_ids": [
       "S18"
      ],
@@ -474,46 +636,67 @@
      "support": 1.0,
      "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": []
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S18"
+     ],
+     "quote": "there is no any food"
     },
     {
-     "id": "N23",
-     "section": "assessment",
-     "text": "The patient presents with fatigue, yellowing of the eyes, and weight loss.",
+     "id": "N28",
+     "section": "subjective",
+     "text": "Patient denies any known allergies.",
      "segment_ids": [
-      "S3",
-      "S4",
-      "S7",
-      "S8"
+      "S19"
      ],
      "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
+     "support": 0.5,
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "eye",
-      "loss",
-      "weight"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S19"
+     ],
+     "quote": "no problem it's a good thing you've come to the hospital"
     },
     {
-     "id": "N24",
+     "id": "N29",
+     "section": "assessment",
+     "text": "Yellowing of skin and eyes.",
+     "segment_ids": [
+      "S3",
+      "S4"
+     ],
+     "link_method": "model",
+     "support": 0.667,
+     "status": "supported",
+     "missing_numbers": [],
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S3",
+      "S4"
+     ],
+     "quote": "skin and i have been getting yellow for the past two weeks"
+    },
+    {
+     "id": "N30",
      "section": "plan",
-     "text": "The doctor will examine the patient.",
+     "text": "The physician will examine the patient.",
      "segment_ids": [
       "S20"
      ],
      "link_method": "model",
-     "support": 1.0,
-     "status": "weak",
+     "support": 0.5,
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "doctor",
-      "examin"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S20"
+     ],
+     "quote": "would examine you"
     },
     {
-     "id": "N25",
+     "id": "N31",
      "section": "plan",
      "text": "Investigations will be run to guide diagnosis.",
      "segment_ids": [
@@ -521,14 +704,13 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
-     "negation_conflicts": [
-      "diagnosi",
-      "guid",
-      "investig",
-      "run"
-     ]
+     "negation_conflicts": [],
+     "draft_segment_ids": [
+      "S20"
+     ],
+     "quote": "after that we're going to run some investigations that would guide us"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -537,12 +719,27 @@
   "check": {
    "flags": [],
    "dropped": [],
-   "trace": [],
-   "model": "google/medgemma-2-E4B-it"
+   "trace": [
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "alcohol",
+      "drug_b": "unknown"
+     },
+     "result_summary": "{\"error\": \"no FDA label found for: unknown\"}"
+    }
+   ],
+   "model": "google/medgemma-2-E4B-it",
+   "checked_drugs": [
+    "alcohol"
+   ],
+   "unknown_drugs": [
+    "unknown"
+   ]
   },
   "metrics": {
-   "sentences": 25,
-   "unsupported_share": 0.0,
+   "sentences": 31,
+   "unsupported_share": 0.032,
    "flags": 0,
    "dropped_uncited_flags": 0
   }

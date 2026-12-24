@@ -22,8 +22,8 @@ Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), al
 |---|---|
 | Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
 | Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
-| Note lines with no source in the transcript | 0.5% (PriMock57), 2.7% (ACI-Bench) |
-| Plan checker on 30 hand-made plans, 3 seeds | 60 of 63 flags right, 58 of 60 known problems found, 0 false flags on clean plans |
+| Note lines with no source in the transcript | 0.5% (PriMock57), 1.0% (ACI-Bench) |
+| Plan checker on 30 plans written for this project (20 known problems), each run 3 times | 60 of 63 flags right, 58 of 60 problem-runs found, 0 false flags on clean plans |
 
 Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
 with the warm-up steps and what to do if something fails, is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
