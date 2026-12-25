@@ -17,6 +17,7 @@ matcher and says so (a weak match is shown as weak, pointing at the best window)
 visibly flagged.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from contracts import Note, NoteSentence, Section, SupportStatus, Transcript, Verdict
@@ -150,24 +151,35 @@ def unsupported_share(note: Note) -> float:
     return bad / len(note.sentences)
 
 
-def relink(note: Note, transcript: Transcript) -> Note:
+def relink(
+    note: Note, transcript: Transcript, verdict_key: Callable[[NoteSentence, Transcript], str] | None = None
+) -> Note:
     """Score a saved note again with the current linker, from the model's own draft fields.
 
-    Stored second-check verdicts are applied again, so re-scoring never needs the model.
+    Stored second-check verdicts are applied again only where their fingerprint (scribe.verify.verdict_key,
+    passed in as verdict_key) still matches the line and its source window under the current check. A
+    verdict can turn a line green, so it must not survive a changed source or a changed check. Without
+    verdict_key every verdict is dropped.
     """
     drafts = [DraftSentence(s.section, s.text, tuple(s.draft_segment_ids), s.quote) for s in note.sentences]
     fresh = link(drafts, transcript, note.model).model_copy(update={"attempts": note.attempts})
-    if not note.verified:
+    if verdict_key is None:
         return fresh
-    # A verdict was made on the line's old source; if the link moved, it no longer applies.
     old = {s.id: s for s in note.sentences}
-    kept = {s.id: old[s.id].verdict for s in fresh.sentences
-            if old[s.id].verdict and old[s.id].segment_ids == s.segment_ids}  # fmt: skip
-    return apply_verdicts(fresh, kept)
+    keys = {s.id: verdict_key(s, transcript) for s in fresh.sentences if s.segment_ids}
+    kept = {i: old[i].verdict for i, k in keys.items() if old[i].verdict and old[i].verdict_key == k}
+    return apply_verdicts(fresh, kept, keys)
 
 
-def apply_verdicts(note: Note, verdicts: dict[str, Verdict]) -> Note:
-    """Record the second check. A line stays green only if the check agrees; it never turns a line green.
+def apply_verdicts(note: Note, verdicts: dict[str, Verdict], keys: dict[str, str] | None = None) -> Note:
+    """Record the second check. Where MedGemma gave a verdict, it decides the colour; the word check
+    only found the source.
+
+    Measured on 48 held-out lines (evals/verify_variants.py): the word check passed 16 of 24 wrong
+    lines and only 3 of 24 right ones, because right lines are usually reworded. MedGemma, made to
+    quote the deciding words (verify._evidence_holds checks what code can about the quote), passed
+    2 and 18. Two guards stay with code: a line with no source is never sent and stays red, and a
+    number the transcript does not contain keeps a line off green whatever MedGemma says.
 
     The note counts as verified when every line that has a source got a verdict.
     """
@@ -175,8 +187,11 @@ def apply_verdicts(note: Note, verdicts: dict[str, Verdict]) -> Note:
     for s in note.sentences:
         verdict = verdicts.get(s.id) if s.segment_ids else None  # red lines were never checked
         status = s.status
-        if status == SupportStatus.SUPPORTED and verdict in ("contradicted", "unclear"):
+        if verdict == "supported":
+            status = SupportStatus.WEAK if s.missing_numbers else SupportStatus.SUPPORTED
+        elif verdict in ("contradicted", "unclear"):
             status = SupportStatus.WEAK
-        out.append(s.model_copy(update={"verdict": verdict, "status": status}))
+        key = (keys or {}).get(s.id) if verdict else None
+        out.append(s.model_copy(update={"verdict": verdict, "verdict_key": key, "status": status}))
     linked = [s.id for s in note.sentences if s.segment_ids]
     return note.model_copy(update={"sentences": out, "verified": all(i in verdicts for i in linked)})

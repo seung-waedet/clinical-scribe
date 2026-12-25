@@ -178,7 +178,8 @@
       "S4"
      ],
      "quote": "skin and i have been getting yellow for the past two weeks",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ad7fb567170e4881"
     },
     {
      "id": "N2",
@@ -196,7 +197,8 @@
       "S4"
      ],
      "quote": "this fatigue you're persistently getting tired right",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b6c78ce2d36033ec"
     },
     {
      "id": "N3",
@@ -214,7 +216,8 @@
       "S5"
      ],
      "quote": "it was gradual",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "5f92c31200992ced"
     },
     {
      "id": "N4",
@@ -232,7 +235,8 @@
       "S6"
      ],
      "quote": "yes it is okay have you noticed that maybe it gets better when you rest",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "8c5c0609d67f5fec"
     },
     {
      "id": "N5",
@@ -244,7 +248,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "yellow"
@@ -254,7 +258,8 @@
       "S7"
      ],
      "quote": "the yellowing of your skin and eyes was it noticed by you first",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "49d910fc126aa12d"
     },
     {
      "id": "N6",
@@ -265,7 +270,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "yellow"
@@ -274,7 +279,8 @@
       "S7"
      ],
      "quote": "it has always been constant",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "0328c475e424d945"
     },
     {
      "id": "N7",
@@ -285,14 +291,15 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S7"
      ],
      "quote": "you've noticed any change in your appetite so far",
-     "verdict": "supported"
+     "verdict": "unclear",
+     "verdict_key": "08840407575efdd5"
     },
     {
      "id": "N8",
@@ -310,7 +317,8 @@
       "S8"
      ],
      "quote": "yes notice weight loss",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "56e6d69b523ff520"
     },
     {
      "id": "N9",
@@ -328,7 +336,8 @@
       "S9"
      ],
      "quote": "no fever",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a3f68541cd789d10"
     },
     {
      "id": "N10",
@@ -348,7 +357,8 @@
       "S9"
      ],
      "quote": "no have you had um have you been vomiting",
-     "verdict": "supported"
+     "verdict": "contradicted",
+     "verdict_key": "d6d5d8e08c2df0b3"
     },
     {
      "id": "N11",
@@ -366,7 +376,8 @@
       "S9"
      ],
      "quote": "no any chest pain",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "bee66755aa220058"
     },
     {
      "id": "N12",
@@ -384,7 +395,8 @@
       "S9"
      ],
      "quote": "no abdominal pain",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d623edc8607e0daf"
     },
     {
      "id": "N13",
@@ -395,14 +407,15 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S9"
      ],
      "quote": "no i did i've noticed any change",
-     "verdict": "supported"
+     "verdict": "contradicted",
+     "verdict_key": "ad9aea4d6a001a47"
     },
     {
      "id": "N14",
@@ -420,7 +433,8 @@
       "S9"
      ],
      "quote": "no also have you had any blood transfusion",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "81b5d73aa3c4a5f1"
     },
     {
      "id": "N15",
@@ -431,7 +445,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "recent"
@@ -440,7 +454,8 @@
       "S10"
      ],
      "quote": "no okay have you had have you come in contact with",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "4bb8cf6442de4bd3"
     },
     {
      "id": "N16",
@@ -451,7 +466,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "drug",
@@ -462,7 +477,8 @@
       "S11"
      ],
      "quote": "no okay have you had have you come in contact with",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "2671d01e1f515b7a"
     },
     {
      "id": "N17",
@@ -473,14 +489,15 @@
      ],
      "link_method": "model",
      "support": 0.333,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S11"
      ],
      "quote": "no i've not",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "58cf26c44a608746"
     },
     {
      "id": "N18",
@@ -496,7 +513,8 @@
       "S12"
      ],
      "quote": "no i'm not",
-     "verdict": null
+     "verdict": null,
+     "verdict_key": null
     },
     {
      "id": "N19",
@@ -507,7 +525,7 @@
      ],
      "link_method": "model",
      "support": 0.5,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "surgeri"
@@ -516,7 +534,8 @@
       "S12"
      ],
      "quote": "no i have not had any surgeries in the past",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "68d04acc67e6c7c3"
     },
     {
      "id": "N20",
@@ -527,7 +546,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "hypertens"
@@ -536,7 +555,8 @@
       "S12"
      ],
      "quote": "i don't have",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "0f7b95a9664db307"
     },
     {
      "id": "N21",
@@ -554,7 +574,8 @@
       "S15"
      ],
      "quote": "father has liver disease",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d0371be4b0e391ab"
     },
     {
      "id": "N22",
@@ -572,7 +593,8 @@
       "S16"
      ],
      "quote": "i drink alcohol on a regular basis",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "5a1e8343e90d6550"
     },
     {
      "id": "N23",
@@ -590,7 +612,8 @@
       "S16"
      ],
      "quote": "like five to six beers every day for like 20 years now",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "e8a367fbee2a734b"
     },
     {
      "id": "N24",
@@ -608,7 +631,8 @@
       "S16"
      ],
      "quote": "but i do not smoke",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d141faa0ba010147"
     },
     {
      "id": "N25",
@@ -619,7 +643,7 @@
      ],
      "link_method": "model",
      "support": 0.8,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "current",
@@ -629,7 +653,8 @@
       "S17"
      ],
      "quote": "no i'm not an agent",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "745d8ddd3e5fce77"
     },
     {
      "id": "N26",
@@ -640,7 +665,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "advers",
@@ -651,7 +676,8 @@
       "S18"
      ],
      "quote": "no okay what about any food that you take and then you have",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "0e49ff8186e4e74f"
     },
     {
      "id": "N27",
@@ -669,7 +695,8 @@
       "S18"
      ],
      "quote": "there is no any food",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "2c2fa3f7d3f03fc0"
     },
     {
      "id": "N28",
@@ -687,7 +714,8 @@
       "S19"
      ],
      "quote": "no problem it's a good thing you've come to the hospital",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "8ba8440f888dc710"
     },
     {
      "id": "N29",
@@ -707,7 +735,8 @@
       "S4"
      ],
      "quote": "skin and i have been getting yellow for the past two weeks",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d02daa6edc4f5159"
     },
     {
      "id": "N30",
@@ -725,7 +754,8 @@
       "S20"
      ],
      "quote": "would examine you",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "8735979366b724c6"
     },
     {
      "id": "N31",
@@ -743,7 +773,8 @@
       "S20"
      ],
      "quote": "after that we're going to run some investigations that would guide us",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d4d42b08235ba3fd"
     }
    ],
    "model": "google/medgemma-2-E4B-it",

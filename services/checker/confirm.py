@@ -6,14 +6,17 @@ usually recommended") and calls it a flag. This step asks MedGemma that one ques
 A flag it does not confirm is dropped and kept in the audit list. Dose flags skip this step:
 code has already computed that the dose exceeds the label maximum.
 
-Like scribe.verify, it can only remove, never add: a wrong answer can hide a flag, never invent one.
+It can only remove, never add: a wrong answer can hide a flag, never invent one.
 """
 
 import json
+import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from contracts import DroppedFlag, Flag
 from services.llm.client import ChatClient, chat_request
+
+log = logging.getLogger(__name__)
 
 ANSWERS = ("problem", "no_problem", "unclear")
 WORKERS = 4
@@ -69,6 +72,7 @@ def confirm_flags(
         try:  # boundary with the model service: a failed call keeps the flag (see docstring)
             choice = client.chat(build_request(flag, note_text, client.model, seed))["choices"][0]
         except Exception:  # noqa: BLE001
+            log.warning("flag check failed for %r", flag.plan_text, exc_info=True)
             return flag, None
         return flag, _answer(choice["message"]["content"] or "")
 

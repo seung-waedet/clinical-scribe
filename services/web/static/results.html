@@ -31,8 +31,9 @@
     <p id="detector"></p>
 
     <h3>A second check by MedGemma</h3>
-    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be. The check's instructions and these lines were written together, and some lines were modelled on the demo consultations, so treat this as a development result, not an independent test. On the real saved consultations the check rarely objects.</p>
-    <div class="table-wrap"><table id="verify"><thead><tr><th>Check</th><th class="num">Wrong lines shown as backed (lower is better)</th><th class="num">Right lines shown as backed (higher is better)</th></tr></thead><tbody></tbody></table></div>
+    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer, and it misses a line that says the same thing in other words. So MedGemma reads each note line next to the transcript lines it came from, with who said them, and decides the line's colour. It is shown six worked examples first, and it must copy the words that back the line. Code checks the one thing it can prove: the words were really said, in that order. Code cannot check that they are about the line or mean what it says; that judgement is MedGemma's, and the table below measures how often it gets it wrong. Code still owns two things: a line with no source stays red, and a number the transcript does not contain keeps a line off green.</p>
+    <p>Below, each way of asking was tried on the same lines. The <strong>held-out</strong> lines (<span id="verify-held-n"></span>) were written by a separate agent before any of these ran, and the prompt was not tuned on them, so they are the fairer test. The development lines were used while writing the check. Numbers are means over 3 runs; seconds are the median wall time for one line, 8 lines at a time, as in the app. All lines are invented; no clinician has reviewed the labels.</p>
+    <div class="table-wrap"><table id="verify"><thead><tr><th>Way of asking</th><th class="num">Held-out: wrong lines shown as backed (lower is better)</th><th class="num">Held-out: right lines shown as backed (higher is better)</th><th class="num">Development: wrong / right shown as backed</th><th class="num">Seconds per line</th></tr></thead><tbody></tbody></table></div>
 
     <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
     <p id="checker-intro">Hand-written plans with known problems, and plans with nothing wrong. A flag only counts if its quote matches the cited source word for word.</p>
@@ -80,10 +81,26 @@
         "Doctors' shorthand is hard to match word for word, so the first number is a floor for human notes, not a target.";
       const v = d.verify;
       const vt = document.querySelector("#verify tbody");
+      const VERIFY_NAMES = {
+        "word check only": "Word check alone, no MedGemma",
+        "before (words AND plain)": "Before: word check and plain question must both agree",
+        plain: "Plain question",
+        examples: "With worked examples",
+        quote: "Must quote the backing words",
+        "examples+quote": "Worked examples and quote",
+        think: "Thinking mode on",
+        "think+examples+quote": "Thinking, examples and quote",
+      };
       if (v) {
-        document.getElementById("verify-n").textContent = `${v.n_bad + v.n_good}`;
-        [["Word check only", "words_only"], ["Word check and MedGemma check", "with_check"]]
-          .forEach(([name, m]) => vt.append(row([[name], [`${v[`${m}_bad_green`]} of ${v.n_bad}`, 1], [`${v[`${m}_good_green`]} of ${v.n_good}`, 1]])));
+        const any = Object.values(v.rows)[0].heldout;
+        document.getElementById("verify-held-n").textContent = `${any.n_bad} wrong, ${any.n_good} right`;
+        Object.entries(v.rows).forEach(([name, r]) => {
+          const label = (VERIFY_NAMES[name] || name) + (name === v.chosen ? " (in use)" : "");
+          vt.append(row([[label], [`${r.heldout.bad_green} of ${r.heldout.n_bad}`, 1],
+            [`${r.heldout.good_green} of ${r.heldout.n_good}`, 1],
+            [`${r.dev.bad_green} of ${r.dev.n_bad} / ${r.dev.good_green} of ${r.dev.n_good}`, 1],
+            [r.heldout.median_seconds == null ? "-" : `${r.heldout.median_seconds}`, 1]]));
+        });
       } else {
         vt.append(row([["Pending: needs the MedGemma run"]]));
       }

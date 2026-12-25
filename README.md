@@ -10,7 +10,9 @@ A doctor records or uploads a consultation. The system:
    line links to the transcript lines it came from. Click a line and its source lights up.
    Code decides whether a line is backed by its source words. A line with no source is shown in
    red. It is never silently kept or dropped. Then MedGemma reads each line next to its source
-   lines, with who said them, as a second check; a line stays green only if both agree.
+   lines, with who said them, and decides its colour. It must copy the words that back the line,
+   and code checks those words are really in the transcript. A number the transcript lacks keeps a
+   line off green whatever MedGemma says.
 3. **Reviews the Plan.** MedGemma 2 calls tools to look up drug interactions and dose limits in
    official FDA drug labels and antibiotic guidance in the WHO AWaRe book. All dose maths
    happens in code. A flag is only shown when its quote matches the source word for word. No
@@ -23,8 +25,9 @@ Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), al
 |---|---|
 | Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
 | Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
-| Note lines with no source in the transcript | 0.5% (PriMock57), 0.8% (ACI-Bench) |
-| Labelled tricky note lines (16 wrong, 16 right; development set) | wrong lines shown as backed: 10 of 16 with the word check alone, 2 of 16 with the MedGemma check; right lines kept: 11 of 16 either way |
+| Note lines with no source in the transcript | 0.4% (PriMock57, 7 of 1,664), 0.8% (ACI-Bench, 10 of 1,285) |
+| Labelled tricky note lines, held out (24 wrong, 24 right; written by a separate agent before any variant ran) | wrong lines shown as backed: 2 of 24 (was 4.7 with the old rule); right lines shown as backed: 18 of 24 (was 3); mean of 3 runs |
+| Note lines marked "check this" on real notes | 85 of 1,664 (PriMock57) and 76 of 1,285 (ACI-Bench), down from 410 and 220 under the old rule |
 | Plan checker on 30 plans written for this project (20 known problems; development set), each run 3 times | 58 of 59 flags right, 56 of 60 problem-runs found, 1 false flag in 30 clean-plan runs |
 
 Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
@@ -111,7 +114,9 @@ uv run modal run -m evals.modal_app::asr_sweep   # Whisper decode presets side b
 uv run python -m evals.run_llm_evals notes --dataset primock57
 uv run python -m evals.run_llm_evals notes --dataset aci
 uv run python -m evals.run_llm_evals checker
-uv run python -m evals.run_llm_evals verify                # second check on labelled tricky lines
+uv run python -m evals.verify_variants run                # ways of asking MedGemma to check a line, dev + held-out lines
+uv run python -m evals.run_llm_evals reverify --dataset primock57   # re-run only the line check on saved notes
+uv run python -m evals.sample_objections                  # fixed sample of real-note objections, with hand judgements
 uv run python -m evals.report                             # scores everything, writes RESULTS.md
 ```
 
@@ -142,25 +147,47 @@ guideline and accent data.
   what it omits: in the saved UTI case the pregnancy question and the medication history did not
   make it into the note. A clinician must still read the consultation, or at least skim the
   transcript, before signing.
-- **Both test sets are development sets.** The labelled note lines and the 30 test plans were used
-  while building the checks. A held-out set would give a fairer number.
-- **Source checking is lexical.** It catches invented facts, wrong numbers and flipped
-  negations, but not every paraphrase. Doctors' shorthand ("3/7 hx") often scores as
-  *check this* even when right. See the sanity test in RESULTS.md.
+- **The test sets are small and invented.** The line check has a held-out set of 48 lines (written by a
+  separate agent before any variant ran; the prompt was not tuned on them, but this repo alone cannot prove that) and a development set of 32 used while building
+  it. The 30 checker plans are a development set. No clinician has reviewed any of the labels.
+- **Word matching only finds the source.** It catches invented quotes and wrong numbers, but on its
+  own it passed 16 of 24 wrong held-out lines and only 3 of 24 right ones, because right lines are
+  usually reworded. That is why MedGemma, not word overlap, now decides a linked line's colour.
 - **The checker knows only what its sources say.** 51 frozen FDA labels (US labelling, so
   some UK doses differ), and only the primary-care antibiotic chapters of the WHO book. A
   drug outside the snapshot is fetched live from openFDA. No flag does not mean no problem.
 - **WHO, not NICE.** Guideline flags come from the WHO AWaRe book. UK practice differs in places
   (NICE NG109: nitrofurantoin for 3 days in non-pregnant women; WHO says 5), so a guideline flag
   is a prompt to check local guidance, not a correction.
-- **The second check is not perfect.** On the labelled set it still passes a relative's history
-  written as the patient's ("my dad had a heart attack") and a denial buried in one-microphone
-  run-on speech. Its instructions and that set were written together, so it is a development
-  result, not an independent test; a few lines were modelled on the demo consultations. On the
-  real saved consultations it rarely objects (it marked one line in about 124 as unclear and
-  none as contradicted), so most of its value shows on the labelled set, not yet on real notes. On real
-  notes it judges lines only from the few transcript lines around their source, and it cannot
-  spot a speech-to-text error the transcript really contains ("coffee cough" for "chesty cough").
+- **The line check is not perfect.** On held-out lines it still shows 2 of 24 wrong lines as backed,
+  both guesses written as facts ("maybe the start of October" as a firm date; "can't rule out a
+  fracture" as a fracture). Of the 24 right lines, 18 are green, 2 amber, and 4 red: for those 4 the
+  word check found no source, so MedGemma never saw them (heavy rewording such as "appendicectomy in
+  childhood" for "had my appendix out when I was nine"). On real notes it objects to about 4% of
+  lines (60 of 1,657 checked PriMock57 lines, 50 of 1,275 ACI-Bench). A fixed sample of 16 objections, judged by hand against the transcript
+  ([evals/results/objections_sample.md](evals/results/objections_sample.md)): 3 real note errors
+  ("no medical problems" when the patient had IBS; "difficulty looking at the light" when she
+  said light does not bother her; "no aspirations for a career" after "maybe a doctor someday"),
+  7 fair to check (the patient's answer was unclear or the detail is not in the lines shown), 6
+  false alarms. No clinician has checked these judgements. It judges a line only from the few
+  transcript lines around its source, and it cannot spot a speech-to-text error the transcript really contains ("coffee cough" for "chesty cough").
+- **What code can and cannot prove about MedGemma's quote.** Code checks one thing: the quoted words
+  were really said, in that order, in the lines MedGemma was shown. It cannot check that the quote is
+  about the line or means what the line says: "no" after "any chest pain?" passes for "has chest
+  pain", and so would an unrelated "okay". That judgement is MedGemma's, measured above. (A rule
+  requiring the quote to share a word with the line was tried and removed: strict, it turned correct
+  "No." answers amber; loose, it passed almost anything.)
+- **Ways of asking MedGemma, compared** (evals/verify_variants.py, same MedGemma 2 E4B model, 3 runs
+  each; held-out wrong lines left green / right lines green): plain question 5.7 / 19; worked
+  examples 2.7 / 18; quote only 3.3 / 18; examples and quote (in use) 2.0 / 18; thinking mode with
+  examples and quote 0.3 / 18; word check alone 16 / 3. Thinking is the most accurate but slower:
+  the median line takes 5.4 s against 1.4 s (8 lines at a time, as in the app), so for a 30-line note
+  we estimate (not measured on whole notes) roughly 20 s instead of 6 s for this step. It is off for the live demo and is one switch
+  (`DEFAULT` in services/scribe/verify.py). Thinking without examples ran out of its 4,000-token
+  budget on 2 of 225 line checks (those lines stay unchecked); with examples and quote, none did. The worked examples
+  cover the same error types the held-out lines test (a relative's condition, a stopped habit, a
+  changed dose); both were written after the error list was chosen, so the held-out set is
+  independent of the prompt wording but not of that list.
 - **The plan flag check trades a little recall for precision.** Asking MedGemma whether each
   quoted passage really shows a problem cut wrong flags from 3 to 1 on the test plans, but also
   dropped 2 real ones (ibuprofen with lithium; a 10-day antibiotic course for a likely viral

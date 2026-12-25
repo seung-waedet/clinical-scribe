@@ -787,7 +787,8 @@
       "S12"
      ],
      "quote": "my chest has been feeling really tight",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "6ab066d4bc9b8721"
     },
     {
      "id": "N2",
@@ -805,7 +806,8 @@
       "S16"
      ],
      "quote": "a little bit short of breath not too bad",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "469a56f0244f7558"
     },
     {
      "id": "N3",
@@ -823,7 +825,8 @@
       "S18"
      ],
      "quote": "i'm feeling a bit wheezy as well there's coffee coughing",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "6492a8c648e2b353"
     },
     {
      "id": "N4",
@@ -841,7 +844,8 @@
       "S21"
      ],
      "quote": "I had a cold last week and it's not as bad as it was",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "1b7052524f9cab97"
     },
     {
      "id": "N5",
@@ -859,7 +863,8 @@
       "S23"
      ],
      "quote": "I mean, I feel worse, but the runny nose isn't as bad anymore",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "3f9aaa89cae6dded"
     },
     {
      "id": "N6",
@@ -879,7 +884,8 @@
       "S30"
      ],
      "quote": "Yeah, yeah, I have asthma. I've had it for a while now",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ce2a65ef0766a8d4"
     },
     {
      "id": "N7",
@@ -897,7 +903,8 @@
       "S32"
      ],
      "quote": "Ventolin, it's called salbutamol, I got that one, and then I have a steroid",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b978e19413d21196"
     },
     {
      "id": "N8",
@@ -910,7 +917,7 @@
      ],
      "link_method": "model",
      "support": 0.667,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "past"
@@ -921,7 +928,8 @@
       "S40"
      ],
      "quote": "I haven't really in the past week, because, they ran out",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a15aa0c505bab78f"
     },
     {
      "id": "N9",
@@ -932,7 +940,7 @@
      ],
      "link_method": "model",
      "support": 0.667,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "allergi"
@@ -941,7 +949,8 @@
       "S43"
      ],
      "quote": "no not allergic to anything just like just the dust and stuff",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "0e6a34c334ce8fd2"
     },
     {
      "id": "N10",
@@ -959,7 +968,8 @@
       "S45"
      ],
      "quote": "my mom has eczema and my dad has asthma",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "188eb73780ac7784"
     },
     {
      "id": "N11",
@@ -981,7 +991,8 @@
       "S63"
      ],
      "quote": "when i was in high school i had to have a tube put down my throat",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b029d956764094cb"
     },
     {
      "id": "N12",
@@ -993,7 +1004,7 @@
      ],
      "link_method": "model",
      "support": 0.778,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "breath",
@@ -1004,7 +1015,8 @@
       "S54"
      ],
      "quote": "No, not really pain. It's more like tight",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "006134ef1581e1cc"
     },
     {
      "id": "N13",
@@ -1016,7 +1028,7 @@
      ],
      "link_method": "model",
      "support": 0.714,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1024,7 +1036,8 @@
       "S72"
      ],
      "quote": "I'm definitely not short of breath at rest",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "55037eff7a0d7c8a"
     },
     {
      "id": "N14",
@@ -1044,7 +1057,8 @@
       "S13"
      ],
      "quote": "so it makes you 26",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d46b8d8972f7e08e"
     },
     {
      "id": "N15",
@@ -1068,7 +1082,8 @@
       "S51"
      ],
      "quote": "you've got this this so you've still got symptoms of a cold",
-     "verdict": "supported"
+     "verdict": "unclear",
+     "verdict_key": "1e1c3a4a679db325"
     },
     {
      "id": "N16",
@@ -1090,7 +1105,8 @@
       "S51"
      ],
      "quote": "you've got wheezy with a cough, and it's non -productive cough",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "825c9362681f2c53"
     },
     {
      "id": "N17",
@@ -1104,7 +1120,7 @@
      ],
      "link_method": "model",
      "support": 0.5,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1114,7 +1130,8 @@
       "S91"
      ],
      "quote": "give you a prescription for some more of the inhalers",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "fb474e940ec19203"
     },
     {
      "id": "N18",
@@ -1126,7 +1143,7 @@
      ],
      "link_method": "model",
      "support": 0.429,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1134,7 +1151,8 @@
       "S81"
      ],
      "quote": "give you a dose of steroids so this is these are tablets",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "82a90dfa14bea10c"
     },
     {
      "id": "N19",
@@ -1152,7 +1170,8 @@
       "S81"
      ],
      "quote": "two tablets in the morning and that should just dampen down your asthmatic response",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "cb2b7cdf64e8e5b4"
     },
     {
      "id": "N20",
@@ -1165,7 +1184,7 @@
      ],
      "link_method": "model",
      "support": 0.667,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1174,7 +1193,8 @@
       "S99"
      ],
      "quote": "send you some prescriptions for your inhalers are ongoing",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "1e582fc12c1bbb46"
     },
     {
      "id": "N21",
@@ -1194,7 +1214,8 @@
       "S92"
      ],
      "quote": "you can use the Clinomodulate in the morning with Ventolin as a PRN",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "8503136d088c2d5c"
     },
     {
      "id": "N22",
@@ -1212,7 +1233,8 @@
       "S94"
      ],
      "quote": "if you should start to use the Ventolin more than every three hours at any time",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "189aac6dc7f0baa6"
     },
     {
      "id": "N23",
@@ -1230,7 +1252,8 @@
       "S103"
      ],
      "quote": "you can self -certify for seven days",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "92abd92b90e25450"
     },
     {
      "id": "N24",
@@ -1248,7 +1271,8 @@
       "S105"
      ],
      "quote": "any deterioration your symptoms like worsening shortness of breath",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "2d05d7cf3d813ac9"
     }
    ],
    "model": "google/medgemma-2-E4B-it",

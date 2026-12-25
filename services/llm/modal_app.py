@@ -13,12 +13,9 @@ import time
 
 import modal
 
-from services.llm.client import APP_NAME, MODEL_ID
+from services.llm.client import APP_NAME, MODEL_ID, SERVER_FLAGS, VLLM_VERSION
 
-MODEL_REVISION = "394ee9f08c07a240872abc64a7b63e0bb8cbc13b"
-VLLM_VERSION = "0.35.0"
 PORT = 8000
-MAX_MODEL_LEN = 32768
 # 40 GB+ each: E4B weights (~16 GB bf16) plus KV cache and audio encoder. Preference order; Modal
 # falls back when a type has no capacity (24 GB A10G/L4 are too tight for 32k context).
 GPU = ["L40S", "A100-40GB", "A100-80GB"]
@@ -52,23 +49,7 @@ class MedGemma:
     def start(self) -> None:
         import httpx
 
-        cmd = [
-            "vllm", "serve", MODEL_ID,
-            "--revision", MODEL_REVISION,
-            "--served-model-name", MODEL_ID,
-            "--host", "127.0.0.1",
-            "--port", str(PORT),
-            "--max-model-len", str(MAX_MODEL_LEN),
-            "--gpu-memory-utilization", "0.90",
-            "--enable-auto-tool-choice",
-            "--tool-call-parser", "gemma4",
-            "--reasoning-parser", "gemma4",
-            "--limit-mm-per-prompt", '{"image": 0, "audio": 1}',
-            "--enable-prefix-caching",
-            # llguidance: honours a schema's top-level "x-guidance" block, which the note schema uses
-            # to bound JSON whitespace (services/scribe/note.py). xgrammar has only on/off.
-            "--structured-outputs-config", '{"backend": "guidance"}',
-        ]  # fmt: skip
+        cmd = ["vllm", "serve", MODEL_ID, *SERVER_FLAGS, "--host", "127.0.0.1", "--port", str(PORT)]
         self.proc = subprocess.Popen(cmd)
         deadline = time.monotonic() + 20 * 60
         while time.monotonic() < deadline:

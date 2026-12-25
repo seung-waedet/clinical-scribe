@@ -100,3 +100,19 @@ def test_a_verified_model_quote_keeps_its_link(uti_transcript):
                                "nitrofurantoin 100 mg twice a day")], uti_transcript, "m")  # fmt: skip
     assert note.sentences[0].segment_ids[0] == "S10"
     assert note.sentences[0].link_method == "model"
+
+
+def test_spoken_numbers_are_read_as_one_number():
+    """A note's "31" or "1992" must match speech-to-text's "thirty one" or "nineteen ninety two", or the
+    missing-number guard keeps a correct line off green."""
+    from services.scribe.text import numbers
+
+    assert numbers("I'm thirty one") == {"31"}
+    assert numbers("the sixteenth of May nineteen eighty two") == {"1982"}
+    assert numbers("twenty twenty six") == {"2026"}
+    assert numbers("two hundred and fifty milligrams") == {"250"}
+    assert numbers("one hundred and twenty five") == {"125"}
+    assert numbers("four hundred milligrams three times a day") == {"400", "3"}
+    assert numbers("one or two tablets") == {"1", "2"}
+    assert numbers("twice a day for twenty days") == {"2", "20"}
+    assert numbers("20 20 vision") == {"20"}  # digits already written are not joined

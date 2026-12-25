@@ -1001,7 +1001,8 @@
       "S11"
      ],
      "quote": "I'm contacting you because I've been quite short of breath lately.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "c0f7ebe7e15e0e5c"
     },
     {
      "id": "N2",
@@ -1023,7 +1024,8 @@
       "S21"
      ],
      "quote": "it seems to have been slowly getting worse over the last couple of weeks.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "653dd7914b3ef0a2"
     },
     {
      "id": "N3",
@@ -1034,7 +1036,7 @@
      ],
      "link_method": "model",
      "support": 0.833,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "catch",
@@ -1044,7 +1046,8 @@
       "S11"
      ],
      "quote": "now I'm having to sort of sit down and catch my breath",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b7a57d632e66434c"
     },
     {
      "id": "N4",
@@ -1055,14 +1058,15 @@
      ],
      "link_method": "model",
      "support": 0.333,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S13"
      ],
      "quote": "it's got me worried don't you know what's going on",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ce50009f31807c92"
     },
     {
      "id": "N5",
@@ -1082,7 +1086,8 @@
       "S16"
      ],
      "quote": "I've got um heart failure I was told that a",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ce38515ed57301d8"
     },
     {
      "id": "N6",
@@ -1093,14 +1098,15 @@
      ],
      "link_method": "model",
      "support": 0.333,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S18"
      ],
      "quote": "I got a bit breathless when I was first diagnosed and put on some that that helped",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "08b2e90b4cb77cf6"
     },
     {
      "id": "N7",
@@ -1118,7 +1124,8 @@
       "S26"
      ],
      "quote": "I've got a bit of a dry cough but it's not too troublesome",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b632f4645f8547b2"
     },
     {
      "id": "N8",
@@ -1136,7 +1143,8 @@
       "S29"
      ],
      "quote": "i'm feeling a little run down um but otherwise otherwise pretty normal",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b83b4a7b5db70eee"
     },
     {
      "id": "N9",
@@ -1160,7 +1168,8 @@
       "S38"
      ],
      "quote": "I've noticed my ankles have gotten bigger uh ... both ankles yeah it's a bit embarrassing",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "c5beb5559192f011"
     },
     {
      "id": "N10",
@@ -1182,7 +1191,8 @@
       "S45"
      ],
      "quote": "no chest pain ... not really ... No",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ea3037cf51181331"
     },
     {
      "id": "N11",
@@ -1197,7 +1207,7 @@
      ],
      "link_method": "model",
      "support": 0.5,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1208,7 +1218,8 @@
       "S51"
      ],
      "quote": "and your water works are you passing urine okay yeah ... I usually pee a lot",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "4d5bd11f34f3b10b"
     },
     {
      "id": "N12",
@@ -1228,7 +1239,8 @@
       "S54"
      ],
      "quote": "I was told I had like, they called it like a small heart attack about five years ago",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "2587fbb21545efc4"
     },
     {
      "id": "N13",
@@ -1239,14 +1251,15 @@
      ],
      "link_method": "model",
      "support": 0.4,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S59"
      ],
      "quote": "it seemed it was like more than angina",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "682ecd4ceb7b816f"
     },
     {
      "id": "N14",
@@ -1266,7 +1279,8 @@
       "S70"
      ],
      "quote": "I take something called furosemide i ... yeah i take aspirin",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a2d47d5bbd609ca5"
     },
     {
      "id": "N15",
@@ -1286,7 +1300,8 @@
       "S77"
      ],
      "quote": "allergies uh",
-     "verdict": "unclear"
+     "verdict": "unclear",
+     "verdict_key": "f93ed804102987b9"
     },
     {
      "id": "N16",
@@ -1306,7 +1321,8 @@
       "S81"
      ],
      "quote": "my father died of a of a heart attack ... he was um early 60s",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "403105874adec507"
     },
     {
      "id": "N17",
@@ -1326,7 +1342,8 @@
       "S87"
      ],
      "quote": "my mother mother had osteoporosis ... she's still living",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "10e6a89329c41df6"
     },
     {
      "id": "N18",
@@ -1339,7 +1356,7 @@
      ],
      "link_method": "model",
      "support": 0.857,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1348,7 +1365,8 @@
       "S93"
      ],
      "quote": "i live on my own and i got two cats ... they're called um they're called holly and tim",
-     "verdict": "supported"
+     "verdict": "unclear",
+     "verdict_key": "ff248ea08542b355"
     },
     {
      "id": "N19",
@@ -1366,7 +1384,8 @@
       "S95"
      ],
      "quote": "i work part -time as a uh lorry driver",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "4ddb2adfa1cc6b2a"
     },
     {
      "id": "N20",
@@ -1377,7 +1396,7 @@
      ],
      "link_method": "model",
      "support": 1.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "drive",
@@ -1387,7 +1406,8 @@
       "S100"
      ],
      "quote": "Oh, no, I only take shifts during the day.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d08c95f943760713"
     },
     {
      "id": "N21",
@@ -1409,7 +1429,8 @@
       "S109"
      ],
      "quote": "it was about a pack a day. Back in the day ... that was a good 25 years.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "55d3e10b0bba97eb"
     },
     {
      "id": "N22",
@@ -1421,7 +1442,7 @@
      ],
      "link_method": "model",
      "support": 0.75,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [
       "smoke"
@@ -1431,7 +1452,8 @@
       "S112"
      ],
      "quote": "Not anymore. ... I don't drink alcohol.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ef40286c54ea0f1a"
     },
     {
      "id": "N23",
@@ -1451,7 +1473,8 @@
       "S116"
      ],
      "quote": "I try and walk to the shops at least once a day.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "f781dc52f083a0e8"
     },
     {
      "id": "N24",
@@ -1469,7 +1492,8 @@
       "S120"
      ],
      "quote": "having examined you your chest and your saturations and blood pressure all okay",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "febe71e4dcd459b0"
     },
     {
      "id": "N25",
@@ -1489,7 +1513,8 @@
       "S118"
      ],
      "quote": "i wonder whether you've had a flare -up of your heart failure sir",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "85d99957ff0d2904"
     },
     {
      "id": "N26",
@@ -1509,7 +1534,8 @@
       "S121"
      ],
      "quote": "increase your dose of frusamide maybe rather than one tablet day we can give you two tablets today",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "1d09d7f9cf799184"
     },
     {
      "id": "N27",
@@ -1527,7 +1553,8 @@
       "S128"
      ],
      "quote": "let's get a blood test done we can check your full blood can look for signs of anemia we can have a check your kidney function",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d253337d452da94b"
     },
     {
      "id": "N28",
@@ -1547,7 +1574,8 @@
       "S125"
      ],
      "quote": "maybe doing a couple of other tests like a blood test and maybe an echocardiogram of your heart",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "bbc90bb0c451d52c"
     },
     {
      "id": "N29",
@@ -1565,7 +1593,8 @@
       "S130"
      ],
      "quote": "come back and see me in about a week's time to see how you're getting on",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a406252cb785849b"
     },
     {
      "id": "N30",
@@ -1585,7 +1614,8 @@
       "S133"
      ],
      "quote": "if you're getting more breathless or you're having any other symptoms like chest pain or palpitations or dizziness then you know send i want you to give me a call sooner",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "9b43e59f1704b63a"
     }
    ],
    "model": "google/medgemma-2-E4B-it",

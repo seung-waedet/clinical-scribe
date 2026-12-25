@@ -1,0 +1,292 @@
+{
+ "check_version": "e57a369d3949",
+ "lines": {
+  "q-fever": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.85
+  },
+  "q-chest": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 12.78
+  },
+  "q-appetite-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.42
+  },
+  "q-iv-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.41
+  },
+  "hist-smoke": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 3.45
+  },
+  "hist-warfarin": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 2.59
+  },
+  "neg-swelling": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 4.44
+  },
+  "neg-blood": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.41
+  },
+  "side": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.16
+  },
+  "dose": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.23
+  },
+  "freq": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 2.86
+  },
+  "family": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.39
+  },
+  "who-said": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "unclear",
+   "raw": "{\n  \"verdict\": \"unclear\"\n}",
+   "cut_off": false,
+   "seconds": 33.96
+  },
+  "plan-maybe": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 29.8
+  },
+  "allergy": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 2.14
+  },
+  "duration": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 3.71
+  },
+  "ok-fever-denied": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.66
+  },
+  "ok-fever-denied-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.55
+  },
+  "ok-swelling": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.51
+  },
+  "ok-ex-smoker": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.17
+  },
+  "ok-dose": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.79
+  },
+  "ok-warfarin": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.84
+  },
+  "ok-family": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.9
+  },
+  "ok-impression": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.56
+  },
+  "ok-safety-net": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.57
+  },
+  "ok-allergy": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.82
+  },
+  "ok-duration": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 3.12
+  },
+  "ok-blood": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 3.42
+  },
+  "ok-knee-1mic": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 3.38
+  },
+  "ok-followup": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 3.3
+  },
+  "ok-social": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.47
+  },
+  "ok-no-allergy-1mic": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  }
+ }
+}

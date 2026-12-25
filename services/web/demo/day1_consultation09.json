@@ -703,7 +703,8 @@
       "S17"
      ],
      "quote": "my name is jessica smith and i'm 19 years old",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "b2473fee6d8f4d70"
     },
     {
      "id": "N2",
@@ -715,7 +716,7 @@
      ],
      "link_method": "model",
      "support": 0.6,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -723,7 +724,8 @@
       "S10"
      ],
      "quote": "it's kind of hurting when i when i use the bathroom when i pee",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "545695b563b746be"
     },
     {
      "id": "N3",
@@ -741,7 +743,8 @@
       "S12"
      ],
      "quote": "it's sort of like a stinging kind of pain",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a5f3de68b613a51d"
     },
     {
      "id": "N4",
@@ -759,7 +762,8 @@
       "S12"
      ],
      "quote": "pain kind of lowered down in my tummy when i when i go to the bathroom",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "52d22f9b4210358b"
     },
     {
      "id": "N5",
@@ -777,7 +781,8 @@
       "S15"
      ],
      "quote": "it's not like it's not like cramping like when i get when i have a period or something",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "f5cf57054c68ee5b"
     },
     {
      "id": "N6",
@@ -795,7 +800,8 @@
       "S19"
      ],
      "quote": "there was a little bit of blood earlier today",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "96e629436fad335c"
     },
     {
      "id": "N7",
@@ -813,7 +819,8 @@
       "S19"
      ],
      "quote": "it smells a bit weird",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d30fffcaab5911f2"
     },
     {
      "id": "N8",
@@ -831,7 +838,8 @@
       "S25"
      ],
      "quote": "no not not at all no",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "354c4ca2ff5b3d7d"
     },
     {
      "id": "N9",
@@ -849,7 +857,8 @@
       "S28"
      ],
      "quote": "no no fever",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "028f4dc838ddcdae"
     },
     {
      "id": "N10",
@@ -867,7 +876,8 @@
       "S30"
      ],
      "quote": "I think so",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "3b1de90b87f3506a"
     },
     {
      "id": "N11",
@@ -885,7 +895,8 @@
       "S32"
      ],
      "quote": "no, not that I've noticed at all",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "68f8b71a3f7e10d3"
     },
     {
      "id": "N12",
@@ -905,7 +916,8 @@
       "S36"
      ],
      "quote": "I've had a boyfriend for about a couple months now",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "8668e4d0f0cecd88"
     },
     {
      "id": "N13",
@@ -916,14 +928,15 @@
      ],
      "link_method": "model",
      "support": 0.25,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S39"
      ],
      "quote": "haven't noticed anything, no",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "390c2d893df9c4e6"
     },
     {
      "id": "N14",
@@ -941,7 +954,8 @@
       "S41"
      ],
      "quote": "I don't think I've ever had one",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "043a9c54880ee7d6"
     },
     {
      "id": "N15",
@@ -959,7 +973,8 @@
       "S44"
      ],
      "quote": "we use condoms",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "5bf7b85350c823bc"
     },
     {
      "id": "N16",
@@ -977,7 +992,8 @@
       "S46"
      ],
      "quote": "A couple weeks ago",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "1977524a79beebae"
     },
     {
      "id": "N17",
@@ -999,7 +1015,8 @@
       "S58"
      ],
      "quote": "I think I'm feeling okay otherwise",
-     "verdict": "supported"
+     "verdict": "contradicted",
+     "verdict_key": "67c06eada3ea2975"
     },
     {
      "id": "N18",
@@ -1017,7 +1034,8 @@
       "S58"
      ],
      "quote": "in the past I've had some some IBS",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "7cd4ec1c6e3a3f4e"
     },
     {
      "id": "N19",
@@ -1035,7 +1053,8 @@
       "S60"
      ],
      "quote": "try some over-the-counter bicarbonate to try and help with the pain but it wasn't it wasn't really helping",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "4816c342809d8384"
     },
     {
      "id": "N20",
@@ -1055,7 +1074,8 @@
       "S64"
      ],
      "quote": "I'm allergic to clindamycin",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "7d5dc0875a4dbd57"
     },
     {
      "id": "N21",
@@ -1066,14 +1086,15 @@
      ],
      "link_method": "model",
      "support": 0.0,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S67"
      ],
      "quote": "no i don't think so not that i not anything i know about",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "56993c372cba33b6"
     },
     {
      "id": "N22",
@@ -1093,7 +1114,8 @@
       "S74"
      ],
      "quote": "i'm a student i'm",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "36b4a3cc7af7b1f2"
     },
     {
      "id": "N23",
@@ -1111,7 +1133,8 @@
       "S80"
      ],
      "quote": "don't I don't smoke",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ed508a29f86baf5a"
     },
     {
      "id": "N24",
@@ -1129,7 +1152,8 @@
       "S80"
      ],
      "quote": "I do drink yeah yeah",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "10e2f21ceec56465"
     },
     {
      "id": "N25",
@@ -1147,7 +1171,8 @@
       "S83"
      ],
      "quote": "I probably do have what we call a simple UTI or a urinary tract infection bladder infection",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "fe30d1f182aa4d50"
     },
     {
      "id": "N26",
@@ -1165,7 +1190,8 @@
       "S84"
      ],
      "quote": "I'll give you a course of antibiotics today something called either nitrofurantoin or trimethoprine and it's normally a three -day course",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "f4aa4dec81aee596"
     },
     {
      "id": "N27",
@@ -1183,7 +1209,8 @@
       "S85"
      ],
      "quote": "I also advise you to drink plenty of fluids",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "5a94ef2bb5ed75b9"
     },
     {
      "id": "N28",
@@ -1201,7 +1228,8 @@
       "S85"
      ],
      "quote": "you can try cranberry juice that can sometimes help with your symptoms",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "64e6f3e35b513803"
     },
     {
      "id": "N29",
@@ -1213,7 +1241,7 @@
      ],
      "link_method": "model",
      "support": 0.667,
-     "status": "weak",
+     "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1221,7 +1249,8 @@
       "S87"
      ],
      "quote": "if you're still not better by the end of this week I want to give me a call or come back",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "01fbec7c9ea305bf"
     },
     {
      "id": "N30",
@@ -1239,7 +1268,8 @@
       "S88"
      ],
      "quote": "things to look out for would be you know if you are having kind of high temperatures back pain",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "91d017ddb75f2bb8"
     },
     {
      "id": "N31",
@@ -1251,7 +1281,7 @@
      ],
      "link_method": "model",
      "support": 0.6,
-     "status": "supported",
+     "status": "weak",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
@@ -1259,7 +1289,8 @@
       "S91"
      ],
      "quote": "if you can try and avoid it, I think that'd be sensible",
-     "verdict": "supported"
+     "verdict": "unclear",
+     "verdict_key": "dd4fdf981b0572f5"
     },
     {
      "id": "N32",
@@ -1277,7 +1308,8 @@
       "S92"
      ],
      "quote": "I recommend you to continue using barrier contraception",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "3ef3539ce15d09e2"
     }
    ],
    "model": "google/medgemma-2-E4B-it",

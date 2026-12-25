@@ -18,6 +18,8 @@ from evals.scoring import mean_rouge, rouge, score_checker
 from evals.wer import corpus_wer
 from services.asr.whisper_presets import DEFAULT_PRESET, PRESETS, repetition_loops
 from services.scribe.linker import DraftSentence, link, relink, unsupported_share
+from services.scribe.verify import DEFAULT as DEFAULT_CHECK
+from services.scribe.verify import verdict_key
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
@@ -79,7 +81,9 @@ def notes_table() -> list[dict]:
         ok = {k: v for k, v in out.items() if "note" in v}
         transcripts = {cid: t for cid, t, _ in note_cases(dataset)}
         # Re-score with the current linker: the link is code, so a fix to it shows up here at once.
-        notes = {k: relink(Note.model_validate(v["note"]), transcripts[k]) for k, v in ok.items()}
+        notes = {
+            k: relink(Note.model_validate(v["note"]), transcripts[k], verdict_key) for k, v in ok.items()
+        }
         if not notes:
             continue
         sentences = [s for n in notes.values() for s in n.sentences]
@@ -90,7 +94,8 @@ def notes_table() -> list[dict]:
             "retried": sum(n.attempts > 1 for n in notes.values()),
             "rouge": mean_rouge([rouge(notes[k].as_text(), ok[k]["reference"]) for k in notes]),
             "sentences": len(sentences),
-            "unsupported_share": round(mean(unsupported_share(n) for n in notes.values()), 4),
+            # pooled over all lines, so the share matches the count shown beside it
+            "unsupported_share": round(sum(s.status == SupportStatus.UNSUPPORTED for s in sentences) / len(sentences), 4),
             "unsupported_sentences": sum(s.status == SupportStatus.UNSUPPORTED for s in sentences),
             "weak_sentences": sum(s.status == SupportStatus.WEAK for s in sentences),
             "plan_sentences": sum(s.section == Section.PLAN for s in sentences),
@@ -150,29 +155,15 @@ def checker_table() -> dict | None:
 
 
 def verify_table() -> dict | None:
-    """Labelled tricky lines, counted per line (not per run): a bad line counts as shown green if any
-    run showed it green; a good line counts as kept only if every run kept it green."""
-    paths = sorted(RESULTS.glob("verify__seed*.json"))
-    if not paths:
+    """The line-check comparison (evals/verify_variants.py), read from its saved summary. Ways of asking
+    MedGemma, each scored on development lines and on held-out lines no prompt was tuned on."""
+    from evals.verify_variants import OUT, VARIANTS, report
+
+    if not any(OUT.glob("*__heldout__seed*.json")):
         return None
-    runs = [json.loads(p.read_text()) for p in paths]
-    ids = list(runs[0])
-    kind = {i: runs[0][i]["kind"] for i in ids}
-    out: dict = {"n_seeds": len(runs), "n_bad": sum(k == "bad" for k in kind.values()),
-                 "n_good": sum(k == "good" for k in kind.values()),
-                 "unverified": sum(not r["verified"] for run in runs for r in run.values()),
-                 "identical_across_seeds": all(run[i]["with_check"] == runs[0][i]["with_check"] for run in runs for i in ids)}  # fmt: skip
-    for mode in ("words_only", "with_check"):
-        out[f"{mode}_bad_green"] = sum(
-            kind[i] == "bad" and any(run[i][mode] == "supported" for run in runs) for i in ids
-        )
-        out[f"{mode}_good_green"] = sum(
-            kind[i] == "good" and all(run[i][mode] == "supported" for run in runs) for i in ids
-        )
-    out["still_green_bad"] = sorted(
-        i for i in ids if kind[i] == "bad" and any(run[i]["with_check"] == "supported" for run in runs)
-    )
-    return out
+    rows = report()
+    chosen = next(name for name, cfg in VARIANTS.items() if cfg == DEFAULT_CHECK)
+    return {"rows": rows, "chosen": chosen}
 
 
 def _md(data: dict) -> str:
@@ -207,23 +198,20 @@ def _md(data: dict) -> str:
                  f"{d['other_transcript_unsupported']:.1%} against a different one.\n")  # fmt: skip
     v = data.get("verify")
     if v:
+        lines.append("## Second check of note lines: ways of asking MedGemma 2 E4B\n")
+        lines.append("Green counts are means over 3 seeds; no answer is the total over all seeds; seconds are the median "
+                     "wall time for one held-out line, checked 8 at a time as in the app. Development lines were used while writing the check; held-out lines were "
+                     "written by a separate agent before any variant ran. Green follows the product rule.\n")  # fmt: skip
         lines.append(
-            f"## Second check of note lines ({v['n_bad']} wrong and {v['n_good']} right labelled lines, {v['n_seeds']} runs)\n"
+            "| Rule | Dev: wrong lines green | Dev: right lines green | Held-out: wrong lines green | Held-out: right lines green | No answer (total) | Seconds per line |\n|---|---|---|---|---|---|---|"
         )
-        lines.append(
-            "| | Wrong lines shown green (lower is better) | Right lines kept green (higher is better) |\n|---|---|---|"
-        )
-        for mode, name in (("words_only", "Word check only"), ("with_check", "Word check + MedGemma check")):
-            lines.append(
-                f"| {name} | {v[f'{mode}_bad_green']}/{v['n_bad']} | {v[f'{mode}_good_green']}/{v['n_good']} |"
-            )
-        same = "identical in every run" if v["identical_across_seeds"] else "not identical across runs"
-        lines.append(f"\nCounted per line: a wrong line counts if any run showed it green, a right line only if every run kept it. "
-                     f"Verdicts were {same}. The prompt and these lines were written together, so this is a development "
-                     f"set, not a held-out test.")  # fmt: skip
-        if v["still_green_bad"]:
-            lines.append(f"Wrong lines still shown green: {', '.join(v['still_green_bad'])}.")
-        lines.append(f"Runs where the check returned no usable verdict: {v['unverified']}.\n")
+        for name, row in v["rows"].items():
+            d, h = row["dev"], row["heldout"]
+            label = f"**{name}** (in use)" if name == v["chosen"] else name
+            lines.append(f"| {label} | {d['bad_green']}/{d['n_bad']} | {d['good_green']}/{d['n_good']} "
+                         f"| {h['bad_green']}/{h['n_bad']} | {h['good_green']}/{h['n_good']} | {d['no_answer'] + h['no_answer']} "
+                         f"| {'-' if h['median_seconds'] is None else h['median_seconds']} |")  # fmt: skip
+        lines.append("")
     c = data.get("checker")
     if c:
         lines.append(f"## Plan checker (hand-made plans with known problems, {c['n_seeds']} seeds pooled)\n")

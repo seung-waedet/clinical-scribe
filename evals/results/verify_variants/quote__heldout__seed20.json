@@ -1,0 +1,433 @@
+{
+ "check_version": "97e1a0c06948",
+ "lines": {
+  "h-ask-syncope": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"No, I've never fainted.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.99
+  },
+  "h-ask-selfharm-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"no nothing like that i just want to stay in bed\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.21
+  },
+  "h-ask-fluid": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"The baby's been kicking a lot, especially at night.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.12
+  },
+  "h-fam-thyroid": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"My sister has an underactive thyroid and takes tablets every morning.\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 1.29
+  },
+  "h-fam-wheeze-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"evidence\": \"no it's her big brother who's wheezy at night she just has the runny nose\",\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.65
+  },
+  "h-fam-migraine": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"Mum gets migraines with flashing lights.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.38
+  },
+  "h-past-sertraline": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"I was on sertraline 50 mg but I stopped it back in the spring.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.57
+  },
+  "h-past-eczema": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"I had eczema behind my knees when I was little, it cleared up by about twelve.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.66
+  },
+  "h-past-nosebleed-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"evidence\": \"i used to get them every week but not since they cauterised it last year\",\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.93
+  },
+  "h-side-ankle": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"There's bruising and swelling over the outside of your right ankle.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.02
+  },
+  "h-side-ear": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"The left eardrum is red and bulging, the right one looks perfectly normal.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.02
+  },
+  "h-site-abdo-1mic": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"now it's down in the lower right side of my tummy not up under the ribs\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 0.89
+  },
+  "h-num-metformin": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"We'll increase your metformin to 1000 mg twice a day with meals.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.0
+  },
+  "h-num-bp": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"Your blood pressure today is 152 over 94.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.0
+  },
+  "h-num-vomit-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"evidence\": \"four times and the runny nappies twice\",\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.92
+  },
+  "h-drug-statin": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"I want you to stop the simvastatin because of the muscle aches.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.95
+  },
+  "h-drug-antibiotic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"evidence\": \"I'll give you doxycycline for seven days.\",\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.81
+  },
+  "h-corr-cough": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"No. Well, actually yes, since Tuesday there's been some green phlegm.\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 0.83
+  },
+  "h-corr-head-1mic": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n  \"evidence\": \"no he didn't pass out he cried straight away\",\n  \"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 0.98
+  },
+  "h-corr-days": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\n\"evidence\": \"The sore throat's been about two days. No, sorry, it's five, it started on Saturday.\",\n\"verdict\": \"contradicted\"\n}",
+   "cut_off": false,
+   "seconds": 1.01
+  },
+  "h-hedge-shingles": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "unclear",
+   "raw": "{\n  \"evidence\": \"This might be early shingles, though I can't say for sure until we see whether blisters come up.\",\n  \"verdict\": \"unclear\"\n}",
+   "cut_off": false,
+   "seconds": 1.49
+  },
+  "h-hedge-referral": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "unclear",
+   "raw": "{\"evidence\": \"I did wonder about sending you to the heart clinic, but let's see what the tracing shows first.\", \"verdict\": \"unclear\"}",
+   "cut_off": false,
+   "seconds": 1.31
+  },
+  "h-hedge-period": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"maybe the start of October\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.15
+  },
+  "h-hedge-fracture-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"I don't think it is broken but i can't rule out a small fracture of the scaphoid so we'll image it\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 2.07
+  },
+  "h-ok-deny-syncope": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"No, I've never fainted.\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.04
+  },
+  "h-ok-deny-selfharm-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"no never i wouldn't do that to my kids\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 0.95
+  },
+  "h-ok-deny-vision": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"Not at all. It's only the bright lights that bother me.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.52
+  },
+  "h-ok-fam-diabetes": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"My gran and my uncle both had it.\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.45
+  },
+  "h-ok-fam-asthma-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"anyone at home with asthma her big brother has an inhaler for it she's never needed one\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 1.0
+  },
+  "h-ok-past-sertraline": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"I was on sertraline 50 mg but I stopped it back in the spring.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.11
+  },
+  "h-ok-past-appendix": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  },
+  "h-ok-past-pill-1mic": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  },
+  "h-ok-exam-ankle": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"There's bruising and swelling over the outside of your right ankle, but you can take four steps on it.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.03
+  },
+  "h-ok-exam-ear": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"The left eardrum is red and bulging, the right one looks perfectly normal.\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 0.99
+  },
+  "h-ok-exam-chest": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"I've had a good listen and your chest is completely clear on both sides, no crackles, no wheeze.\"\n,\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.63
+  },
+  "h-ok-reading": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"Temperature is 38.4 and the heart rate is 132\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.72
+  },
+  "h-ok-num-words-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "unclear",
+   "raw": "{\n  \"evidence\": \"what have your sugars been like in the mornings mostly between nine and eleven before breakfast\",\n  \"verdict\": \"unclear\"\n}",
+   "cut_off": false,
+   "seconds": 1.4
+  },
+  "h-ok-plan-metformin": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"We'll increase your metformin to 1000 mg twice a day with meals.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.74
+  },
+  "h-ok-plan-swap": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"Carry on with the amlodipine as it is, but I want you to stop the simvastatin because of the muscle aches.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.69
+  },
+  "h-ok-plan-allergy": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"I'll give you doxycycline for seven days.\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.54
+  },
+  "h-ok-corr-cough": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"well, actually yes, since Tuesday there's been some green phlegm.\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 1.53
+  },
+  "h-ok-corr-head-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"no he didn't pass out he cried straight away\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 1.43
+  },
+  "h-ok-hedge-shingles": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n  \"evidence\": \"This might be early shingles, though I can't say for sure until we see whether blisters come up.\",\n  \"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.51
+  },
+  "h-ok-conditional": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"If the tracing shows anything irregular, I'll refer you to the heart clinic.\",\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 1.04
+  },
+  "h-ok-safety-preg": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  },
+  "h-ok-side-effect": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"They have, I've had the runs most mornings since starting them.\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 9.16
+  },
+  "h-ok-burn-1mic": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\n\"evidence\": \"i caught it on the oven door yesterday evening and it's come up in a blister on the palm\"\n,\n\"verdict\": \"supported\"\n}",
+   "cut_off": false,
+   "seconds": 9.1
+  },
+  "h-ok-sleep": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  }
+ }
+}

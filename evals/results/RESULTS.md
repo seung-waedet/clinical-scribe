@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-25 11:11 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-25 17:00 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -30,21 +30,25 @@ Generated 2026-12-25 11:11 UTC. Regenerate with `uv run python -m evals.report`.
 
 | Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
 |---|---|---|---|---|---|---|---|---|
-| aci | 39/40 | 2 | 0.518 | 0.225 | 0.484 | 0.8% (12/1285) | 220 | 43.1 |
-| primock57 | 57/57 | 2 | 0.304 | 0.067 | 0.288 | 0.5% (7/1664) | 410 | 41.6 |
+| aci | 39/40 | 2 | 0.518 | 0.225 | 0.484 | 0.8% (10/1285) | 76 | 43.1 |
+| primock57 | 57/57 | 2 | 0.304 | 0.067 | 0.288 | 0.4% (7/1664) | 85 | 41.6 |
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 
-## Second check of note lines (16 wrong and 16 right labelled lines, 3 runs)
+## Second check of note lines: ways of asking MedGemma 2 E4B
 
-| | Wrong lines shown green (lower is better) | Right lines kept green (higher is better) |
-|---|---|---|
-| Word check only | 10/16 | 11/16 |
-| Word check + MedGemma check | 2/16 | 11/16 |
+Green counts are means over 3 seeds; no answer is the total over all seeds; seconds are the median wall time for one held-out line, checked 8 at a time as in the app. Development lines were used while writing the check; held-out lines were written by a separate agent before any variant ran. Green follows the product rule.
 
-Counted per line: a wrong line counts if any run showed it green, a right line only if every run kept it. Verdicts were identical in every run. The prompt and these lines were written together, so this is a development set, not a held-out test.
-Wrong lines still shown green: family, q-iv-1mic.
-Runs where the check returned no usable verdict: 0.
+| Rule | Dev: wrong lines green | Dev: right lines green | Held-out: wrong lines green | Held-out: right lines green | No answer (total) | Seconds per line |
+|---|---|---|---|---|---|---|
+| word check only | 10.0/16 | 11.0/16 | 16.0/24 | 3.0/24 | 0 | - |
+| before (words AND plain) | 2.0/16 | 11.0/16 | 4.67/24 | 3.0/24 | 0 | 0.8 |
+| plain | 2.0/16 | 15.0/16 | 5.67/24 | 19.0/24 | 0 | 0.8 |
+| examples | 0.0/16 | 15.0/16 | 2.67/24 | 18.0/24 | 0 | 1.3 |
+| quote | 1.0/16 | 15.0/16 | 3.33/24 | 18.0/24 | 0 | 1.6 |
+| **examples+quote** (in use) | 0.0/16 | 15.0/16 | 2.0/24 | 18.0/24 | 0 | 1.4 |
+| think | 0.67/16 | 15.0/16 | 1.0/24 | 18.0/24 | 2 | 4.1 |
+| think+examples+quote | 0.0/16 | 15.0/16 | 0.33/24 | 18.0/24 | 0 | 5.4 |
 
 ## Plan checker (hand-made plans with known problems, 3 seeds pooled)
 

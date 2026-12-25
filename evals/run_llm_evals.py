@@ -9,16 +9,16 @@ Each run writes raw outputs to evals/results/ so scoring (evals/report.py) needs
 
 import argparse
 import json
+import logging
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from contracts import Note, NoteSentence, Section, Segment, SupportStatus, Transcript
+from contracts import Note, NoteSentence, Section, SupportStatus
 from evals.datasets import note_cases
 from services.checker.agent import check_plan
 from services.llm.client import ModalChatClient
-from services.scribe.linker import DraftSentence, link
 from services.scribe.note import write_note
 from services.scribe.verify import verify_note
 
@@ -49,6 +49,30 @@ def run_notes(dataset: str, limit: int | None) -> Path:
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     errors = sum("error" in v for v in out.values())
     print(f"{len(out)} notes ({errors} errors) -> {path}")
+    return path
+
+
+def reverify_notes(dataset: str) -> Path:
+    """Saved notes with only the line check re-run, so a change to the check is measured on the same
+    notes. The note text and its ROUGE score do not change."""
+    from services.scribe.pipeline import reverify
+
+    client = ModalChatClient()
+    path = RESULTS / f"notes__{dataset}.json"
+    saved = json.loads(path.read_text())
+    transcripts = {item_id: t for item_id, t, _ in note_cases(dataset)}
+
+    def one(item_id):
+        row = saved[item_id]
+        if "note" not in row:
+            return item_id, row
+        note = reverify(Note.model_validate(row["note"]), transcripts[item_id], client)
+        return item_id, {**row, "note": note.model_dump(mode="json")}
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        out = dict(pool.map(one, saved))
+    path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(f"{len(out)} notes re-checked -> {path}")
     return path
 
 
@@ -83,40 +107,8 @@ def run_checker(base_seed: int) -> Path:
     return path
 
 
-VERIFY_CASES = Path(__file__).resolve().parent / "verify_cases.json"
-VERIFY_SEEDS = (0, 10, 20)
-
-
-def verify_case_note(case: dict) -> tuple[Transcript, Note]:
-    """One labelled case as a one-line note citing every transcript line it comes with."""
-    segs = [Segment(id=f"S{i}", speaker=sp, start=i * 5.0, end=i * 5.0 + 4.5, text=t)
-            for i, (sp, t) in enumerate(case["segments"], start=1)]  # fmt: skip
-    transcript = Transcript(segments=segs, asr_model="verify-cases")
-    draft = DraftSentence(Section(case["section"]), case["line"], tuple(s.id for s in segs))
-    return transcript, link([draft], transcript, model="verify-cases")
-
-
-def run_verify(seed: int) -> Path:
-    """Each labelled line through the word check, then the MedGemma check: which ones end up green."""
-    client = ModalChatClient()
-    cases = json.loads(VERIFY_CASES.read_text())["cases"]
-
-    def one(case):
-        transcript, note = verify_case_note(case)
-        checked = verify_note(note, transcript, client, seed=seed)
-        return case["id"], {"kind": case["kind"], "words_only": note.sentences[0].status.value,
-                            "with_check": checked.sentences[0].status.value,
-                            "verdict": checked.sentences[0].verdict, "verified": checked.verified}  # fmt: skip
-
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        out = dict(pool.map(one, cases))
-    path = RESULTS / f"verify__seed{seed}.json"
-    path.write_text(json.dumps(out, indent=1))
-    print(f"{len(out)} lines checked -> {path}")
-    return path
-
-
 def main() -> None:
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     n = sub.add_parser("notes")
@@ -124,14 +116,13 @@ def main() -> None:
     n.add_argument("--limit", type=int, default=None)
     c = sub.add_parser("checker")
     c.add_argument("--seeds", type=int, nargs="+", default=list(CHECKER_SEEDS))
-    v = sub.add_parser("verify")
-    v.add_argument("--seeds", type=int, nargs="+", default=list(VERIFY_SEEDS))
+    rv = sub.add_parser("reverify", help="re-run only the line check on saved notes")
+    rv.add_argument("--dataset", choices=["primock57", "aci"], required=True)
     args = ap.parse_args()
     if args.cmd == "notes":
         run_notes(args.dataset, args.limit)
-    elif args.cmd == "verify":
-        for seed in args.seeds:
-            run_verify(seed)
+    elif args.cmd == "reverify":
+        reverify_notes(args.dataset)
     else:
         for seed in args.seeds:
             run_checker(seed)

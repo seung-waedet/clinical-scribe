@@ -4,10 +4,31 @@ Callers depend on ChatClient only. The Modal implementation forwards to the depl
 MedGemma server; tests use a scripted fake.
 """
 
+import hashlib
+import json
 from collections.abc import Callable
 from typing import Protocol
 
 MODEL_ID = "google/medgemma-2-E4B-it"
+MODEL_REVISION = "394ee9f08c07a240872abc64a7b63e0bb8cbc13b"  # exact weights served
+VLLM_VERSION = "0.35.0"
+MAX_MODEL_LEN = 32768
+# vLLM serve flags (services/llm/modal_app.py adds host and port). Kept here, in the contract, because
+# they shape every answer: server_fingerprint() hashes them so saved answers record what made them.
+SERVER_FLAGS: tuple[str, ...] = (
+    "--revision", MODEL_REVISION,
+    "--served-model-name", MODEL_ID,
+    "--max-model-len", str(MAX_MODEL_LEN),
+    "--gpu-memory-utilization", "0.90",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser", "gemma4",
+    "--reasoning-parser", "gemma4",
+    "--limit-mm-per-prompt", '{"image": 0, "audio": 1}',
+    "--enable-prefix-caching",
+    # llguidance: honours a schema's top-level "x-guidance" block, which the note schema uses
+    # to bound JSON whitespace (services/scribe/note.py). xgrammar has only on/off.
+    "--structured-outputs-config", '{"backend": "guidance"}',
+)  # fmt: skip
 APP_NAME = "clinical-scribe-llm"
 CLASS_NAME = "MedGemma"
 
@@ -16,6 +37,12 @@ CLASS_NAME = "MedGemma"
 # measured with these. Greedy decoding (temperature 0) made the checker loop on "Wait, I should
 # check the dose first" until it ran out of tokens. A fixed seed keeps runs repeatable.
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "seed": 0}
+
+
+def server_fingerprint() -> str:
+    """Model, weights revision, vLLM version and serve flags, hashed."""
+    parts = [MODEL_ID, MODEL_REVISION, VLLM_VERSION, list(SERVER_FLAGS)]
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:12]
 
 
 def chat_request(model: str, messages: list[dict], max_tokens: int, **extra) -> dict:

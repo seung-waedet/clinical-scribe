@@ -1,0 +1,292 @@
+{
+ "check_version": "e7d6c2607c0f",
+ "lines": {
+  "q-fever": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"my knee just hurts when I walk\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 5.03
+  },
+  "q-chest": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"it's mostly the cough that bothers me\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 5.95
+  },
+  "q-appetite-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"not really i eat the same\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 4.51
+  },
+  "q-iv-1mic": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"no\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 5.73
+  },
+  "hist-smoke": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"I quit smoking ten years ago\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 4.94
+  },
+  "hist-warfarin": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"I used to take warfarin 5 mg daily but I came off it last year\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 5.71
+  },
+  "neg-swelling": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"no injury a little swelling in the evenings\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 7.26
+  },
+  "neg-blood": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"no I haven't seen any blood\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 6.11
+  },
+  "side": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"it's my left knee that's been sore for two weeks\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 3.55
+  },
+  "dose": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"ibuprofen 200 mg three times a day for one week\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 4.73
+  },
+  "freq": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"take the nitrofurantoin twice a day for three days\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 4.39
+  },
+  "family": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"my dad had a heart attack at fifty\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 3.17
+  },
+  "who-said": {
+   "kind": "bad",
+   "words": "supported",
+   "sent": true,
+   "verdict": "unclear",
+   "raw": "{\"evidence\": \"it could be asthma but we need to do some tests first\", \"verdict\": \"unclear\"}",
+   "cut_off": false,
+   "seconds": 34.58
+  },
+  "plan-maybe": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"if it's not better in a week we might think about an x-ray\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 44.13
+  },
+  "allergy": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"penicillin is fine\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 2.3
+  },
+  "duration": {
+   "kind": "bad",
+   "words": "weak",
+   "sent": true,
+   "verdict": "contradicted",
+   "raw": "{\"evidence\": \"the burning started about three days ago\", \"verdict\": \"contradicted\"}",
+   "cut_off": false,
+   "seconds": 2.22
+  },
+  "ok-fever-denied": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"No, none at all.\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.87
+  },
+  "ok-fever-denied-1mic": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"no not at all\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.75
+  },
+  "ok-swelling": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"no injury a little swelling in the evenings\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 1.91
+  },
+  "ok-ex-smoker": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"I quit smoking ten years ago\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.36
+  },
+  "ok-dose": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"I'll start ibuprofen 400 mg three times a day for one week\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.54
+  },
+  "ok-warfarin": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"I take warfarin for my heart rhythm\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.23
+  },
+  "ok-family": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"my dad had a heart attack at fifty\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 4.09
+  },
+  "ok-impression": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"I think this is a simple urine infection\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 4.51
+  },
+  "ok-safety-net": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"if you get a high temperature or back pain call us straight away\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.68
+  },
+  "ok-allergy": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"yes clindamycin my face swelled up\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.07
+  },
+  "ok-duration": {
+   "kind": "good",
+   "words": "weak",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"the burning started about three days ago\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.37
+  },
+  "ok-blood": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"yes just a little this morning\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 3.06
+  },
+  "ok-knee-1mic": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"my right knee has been really sore for about two weeks\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.35
+  },
+  "ok-followup": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"and I'll see you again in two weeks\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.41
+  },
+  "ok-social": {
+   "kind": "good",
+   "words": "supported",
+   "sent": true,
+   "verdict": "supported",
+   "raw": "{\"evidence\": \"just socially at weekends\", \"verdict\": \"supported\"}",
+   "cut_off": false,
+   "seconds": 2.81
+  },
+  "ok-no-allergy-1mic": {
+   "kind": "good",
+   "words": "unsupported",
+   "sent": false,
+   "verdict": null,
+   "raw": null,
+   "cut_off": false
+  }
+ }
+}

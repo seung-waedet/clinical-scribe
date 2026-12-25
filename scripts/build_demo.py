@@ -123,8 +123,18 @@ def main() -> None:
     ap.add_argument(
         "--relink", action="store_true", help="re-score saved notes with the current linker; no GPU"
     )
+    ap.add_argument("--reverify", action="store_true", help="re-run only the line check on saved notes (GPU)")
     args = ap.parse_args()
     wanted = set(args.cases)
+    if args.reverify:
+        client = ModalChatClient()
+        for case_id in sorted(wanted):
+            path = DEMO_DIR / f"{case_id}.json"
+            case = json.loads(path.read_text())
+            case["result"] = pipeline.reverify_result(case["result"], client)
+            path.write_text(json.dumps(case, indent=1, ensure_ascii=False))
+            print(f"{case_id}: line check re-run, verified={case['result']['note']['verified']}")
+        return
     if args.relink:
         for case_id in sorted(wanted):
             path = DEMO_DIR / f"{case_id}.json"

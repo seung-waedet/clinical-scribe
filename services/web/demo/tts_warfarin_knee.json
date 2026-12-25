@@ -78,7 +78,8 @@
       "S2"
      ],
      "quote": "My right knee has been really sore for about two weeks.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "a7dd4fc3c683683b"
     },
     {
      "id": "N2",
@@ -96,7 +97,8 @@
       "S3"
      ],
      "quote": "I take warfarin for my heart rhythm.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "c7ec3e3209774054"
     },
     {
      "id": "N3",
@@ -114,7 +116,8 @@
       "S5"
      ],
      "quote": "No injury, a little swelling in the evenings.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "ed346aaead0e899c"
     },
     {
      "id": "N4",
@@ -132,7 +135,8 @@
       "S5"
      ],
      "quote": "a little swelling in the evenings.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "6f0b240f739ca95f"
     },
     {
      "id": "N5",
@@ -150,7 +154,8 @@
       "S6"
      ],
      "quote": "I think this is osteoarthritis.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "d53899784dbf3799"
     },
     {
      "id": "N6",
@@ -168,7 +173,8 @@
       "S7"
      ],
      "quote": "I will start ibuprofen 400 milligrams three times a day for one week",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "600a976a3c69cbf1"
     },
     {
      "id": "N7",
@@ -186,7 +192,8 @@
       "S7"
      ],
      "quote": "and I will see you again in two weeks.",
-     "verdict": "supported"
+     "verdict": "supported",
+     "verdict_key": "fdfa1e45b831d330"
     }
    ],
    "model": "google/medgemma-2-E4B-it",

@@ -7,7 +7,7 @@ from services.checker.agent import check_plan
 from services.llm.client import ChatClient
 from services.scribe.linker import relink, unsupported_share
 from services.scribe.note import write_note
-from services.scribe.verify import verify_note
+from services.scribe.verify import verdict_key, verify_note
 
 Progress = Callable[[str], None]
 
@@ -25,7 +25,21 @@ def run(transcript: Transcript, client: ChatClient, progress: Progress = lambda 
 def relink_result(result: dict) -> dict:
     """Re-score a saved result's note with the current linker. No model call; the plan check is kept."""
     transcript = Transcript.model_validate(result["transcript"])
-    note = relink(Note.model_validate(result["note"]), transcript)
+    note = relink(Note.model_validate(result["note"]), transcript, verdict_key)
+    return _result(transcript, note, CheckResult.model_validate(result["check"]))
+
+
+def reverify(note: Note, transcript: Transcript, client: ChatClient) -> Note:
+    """Drop a saved note's line verdicts and run the current line check again. The note text is kept."""
+    return verify_note(
+        relink(note, transcript), transcript, client
+    )  # relink without a key drops all verdicts
+
+
+def reverify_result(result: dict, client: ChatClient) -> dict:
+    """A saved result with its line check re-run (GPU, one short call per line). The plan check is kept."""
+    transcript = Transcript.model_validate(result["transcript"])
+    note = reverify(Note.model_validate(result["note"]), transcript, client)
     return _result(transcript, note, CheckResult.model_validate(result["check"]))
 
 

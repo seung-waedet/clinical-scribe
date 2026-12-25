@@ -1,12 +1,16 @@
 """Deterministic text normalisation shared by the linker and the evals."""
 
 import re
+import threading
 import unicodedata
 from functools import lru_cache
 
 import snowballstemmer
 
-_STEMMER = snowballstemmer.stemmer("english")
+# A snowball stemmer keeps the word it is working on in the object, so one shared stemmer gives wrong
+# stems, or an IndexError, when lines are scored from several threads (verify, the evals and the web
+# server all do). One stemmer per thread.
+_local = threading.local()
 
 NUMBER_WORDS = {
     "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
@@ -225,18 +229,60 @@ def expand_shorthand(text: str) -> str:
 
 @lru_cache(maxsize=65536)
 def _stem(word: str) -> str:
-    return _STEMMER.stemWord(word)
+    stemmer = getattr(_local, "stemmer", None)
+    if stemmer is None:
+        stemmer = _local.stemmer = snowballstemmer.stemmer("english")
+    return stemmer.stemWord(word)
 
 
 def words(text: str) -> list[str]:
     return _WORD_RE.findall(normalise(expand_shorthand(text)))
 
 
+def _number_words(tokens: list[str]) -> list[str]:
+    """Number words as digits, with spoken compounds joined: "thirty one" -> 31, "two hundred and fifty"
+    -> 250, and spoken years "nineteen eighty two" -> 1982, "twenty twenty six" -> 2026. Only words
+    join; digits the speech-to-text already wrote ("20 20") are left alone."""
+    out: list[str] = []
+    spoken: list[bool] = []  # out[i] came from number words
+    i = 0
+    while i < len(tokens):
+        w = tokens[i]
+        if w not in NUMBER_WORDS or w in ("once", "twice", "single", "couple"):
+            out.append(NUMBER_WORDS.get(w, w))
+            spoken.append(False)
+            i += 1
+            continue
+        value, i = int(NUMBER_WORDS[w]), i + 1
+
+        def peek(j: int) -> int | None:
+            return int(NUMBER_WORDS[tokens[j]]) if j < len(tokens) and tokens[j] in NUMBER_WORDS else None
+
+        if value < 10 and peek(i) == 100:  # two hundred (and) fifty
+            value, i = value * 100, i + 1
+            j = i + 1 if i < len(tokens) and tokens[i] == "and" else i
+            tens = peek(j)
+            if tens is not None and tens < 100:
+                value, i = value + tens, j + 1
+                unit = peek(i)
+                if tens >= 20 and tens % 10 == 0 and unit is not None and unit < 10:
+                    value, i = value + unit, i + 1
+        elif value >= 20 and value % 10 == 0 and value < 100:  # thirty one
+            unit = peek(i)
+            if unit is not None and unit < 10:
+                value, i = value + unit, i + 1
+        if out and spoken[-1] and out[-1] in ("19", "20") and 10 <= value < 100:  # spoken year
+            out[-1] += str(value)
+            continue
+        out.append(str(value))
+        spoken.append(True)
+    return out
+
+
 def content_tokens(text: str) -> list[str]:
     """Stemmed content words with number words mapped to digits."""
     out = []
-    for w in words(text):
-        w = NUMBER_WORDS.get(w, w)
+    for w in _number_words(words(text)):
         if w in STOPWORDS or (len(w) < 2 and not w.isdigit()):
             continue
         out.append(w if w[0].isdigit() else _stem(w))
@@ -246,8 +292,7 @@ def content_tokens(text: str) -> list[str]:
 def numbers(text: str) -> set[str]:
     """Every number in the text, digits or words, as canonical digit strings ('3', '0.5')."""
     found = set()
-    for w in words(text):
-        w = NUMBER_WORDS.get(w, w)
+    for w in _number_words(words(text)):
         if w[0].isdigit():
             found.add(w.rstrip("0").rstrip(".") if "." in w else w)
     return found

@@ -1,0 +1,66 @@
+{
+ "a171407f7cdc497f": {
+  "judgement": "fair to check",
+  "why": "'Occasionally' leaves out 'once or twice a month I drink a lot'."
+ },
+ "febe329f4290840c": {
+  "judgement": "false alarm",
+  "why": "'No, I think I'm otherwise OK' backs it."
+ },
+ "06dbb8c03b7bc96a": {
+  "judgement": "real error",
+  "why": "After 'Yep' the patient corrects to 'light doesn't seem to bother me'; the note took the wrong answer."
+ },
+ "1f34258ded165465": {
+  "judgement": "real error",
+  "why": "Patient said 'maybe a doctor someday'."
+ },
+ "16482bd3c076a7f1": {
+  "judgement": "fair to check",
+  "why": "'Sometimes... most of the activities' is weaker than 'decreased interest'."
+ },
+ "a99f8b89612beb0a": {
+  "judgement": "fair to check",
+  "why": "The line is right, but the transcript gives the name three ways (Atan, Anthony, Ayrton)."
+ },
+ "97081a75e099747d": {
+  "judgement": "real error",
+  "why": "The patient had IBS before."
+ },
+ "dc645e544534c71a": {
+  "judgement": "fair to check",
+  "why": "'Yes, absolutely' then 'No, nothing': the answer is unclear."
+ },
+ "ff83ae5b75b396f2": {
+  "judgement": "false alarm",
+  "why": "'Over the last six days?' 'Yes.'"
+ },
+ "e36e4c832db491ad": {
+  "judgement": "fair to check",
+  "why": "'Two days' is not in the lines shown."
+ },
+ "e9c286627a03fba6": {
+  "judgement": "fair to check",
+  "why": "The patient says 'the implants' in the arm; the brand Implanon is the note's addition."
+ },
+ "3a77f0f563e464fc": {
+  "judgement": "false alarm",
+  "why": "Ibuprofen, vitamin D and 'sometimes' melatonin are all said."
+ },
+ "3a5f80cd180951af": {
+  "judgement": "false alarm",
+  "why": "'Or you can just take a one-a-day one' backs it."
+ },
+ "f8dbe407eac1d9d9": {
+  "judgement": "false alarm",
+  "why": "'I'm not really prone to them, no' backs it."
+ },
+ "a01b594cff17121d": {
+  "judgement": "fair to check",
+  "why": "The patient's answer to 'do you smoke?' is missing from the transcript."
+ },
+ "b3c6783a2bc38082": {
+  "judgement": "false alarm",
+  "why": "'Had hypertension', 'died of bowel cancer' and 'sixty-two' are all said."
+ }
+}

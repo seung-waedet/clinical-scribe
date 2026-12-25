@@ -54,8 +54,11 @@ class NoteSentence(BaseModel):
     draft_segment_ids: list[str] = Field(default_factory=list)
     quote: str = ""
     # MedGemma's second check of the line against its speaker-labelled source (scribe.verify).
-    # None = not checked. It can only lower a line from supported to weak, never raise one.
+    # None = not checked. Where present it decides green or amber (scribe.linker.apply_verdicts).
     verdict: Verdict | None = None
+    # Fingerprint of the check version, line and source window the verdict was given for
+    # (scribe.verify.verdict_key). A stored verdict is re-applied only while this still matches.
+    verdict_key: str | None = None
 
 
 class Note(BaseModel):

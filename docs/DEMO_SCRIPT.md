@@ -30,9 +30,12 @@ a public mock consultation with actors.
 1. Click the play button and let five seconds of audio play, then pause.
 2. In the note, click **"The patient has noticed a small amount of blood in her urine earlier today."**
    The transcript jumps to where the patient says it and highlights it.
-3. Point at an amber line and read the reason under it: "Amber means check this: it only partly
-   matches, a number is missing, or the transcript may say the opposite. Red means the checker found no
-   source. There are none in this note."
+3. Click the amber line **"The patient denies any other medical problems."** Its reason reads
+   "MedGemma reads the transcript as saying otherwise." The highlighted source includes the patient
+   saying "in the past I've had some IBS". Say: "A second MedGemma step reads every line next to its
+   source and must quote the words that back it; code checks the quote was really said. Here it
+   caught that she mentioned IBS, so the note is wrong to say no other problems. Amber means glance
+   at the source; red means no source at all, and there are none in this note."
 4. Scroll to **Plan review**. Read the flag: the WHO antibiotic book recommends nitrofurantoin for
    5 days, and the plan says 3. Say: "It quotes the WHO book word for word, with the page. UK
    guidance (NICE) says 3 days for women, so this is a prompt to think, not an order. It also lists
