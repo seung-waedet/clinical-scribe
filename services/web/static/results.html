@@ -31,7 +31,7 @@
     <p id="detector"></p>
 
     <h3>A second check by MedGemma</h3>
-    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be.</p>
+    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be. The check's instructions and these lines were written together, so treat this as a development result, not an independent test.</p>
     <div class="table-wrap"><table id="verify"><thead><tr><th>Check</th><th class="num">Wrong lines shown as backed (lower is better)</th><th class="num">Right lines shown as backed (higher is better)</th></tr></thead><tbody></tbody></table></div>
 
     <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
@@ -81,10 +81,9 @@
       const v = d.verify;
       const vt = document.querySelector("#verify tbody");
       if (v) {
-        document.getElementById("verify-n").textContent = `${v.n_cases}`;
-        const frac = ([a, b]) => `${a} of ${b}`;
+        document.getElementById("verify-n").textContent = `${v.n_bad + v.n_good}`;
         [["Word check only", "words_only"], ["Word check and MedGemma check", "with_check"]]
-          .forEach(([name, m]) => vt.append(row([[name], [frac(v[`${m}_bad_green`]), 1], [frac(v[`${m}_good_green`]), 1]])));
+          .forEach(([name, m]) => vt.append(row([[name], [`${v[`${m}_bad_green`]} of ${v.n_bad}`, 1], [`${v[`${m}_good_green`]} of ${v.n_good}`, 1]])));
       } else {
         vt.append(row([["Pending: needs the MedGemma run"]]));
       }
@@ -102,7 +101,8 @@
          ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues}; ${range(c.recall_range)})`],
          ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans} runs (${c.clean_plans / c.n_seeds} plans, ${c.n_seeds} runs each)`],
          ...Object.entries(c.per_kind).map(([k, v]) => [`Found: ${k}`, `${v.found} of ${v.expected}`]),
-         ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`]]
+         ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`],
+         ["Flags dropped because the quote showed no problem", `${c.dropped_second_check ?? 0}`]]
           .forEach(([a, b]) => ck.append(row([[a], [b, 1]])));
       } else {
         ck.append(row([["Pending: needs the MedGemma run"]]));

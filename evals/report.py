@@ -136,7 +136,7 @@ def checker_table() -> dict | None:
         per_seed.append(score_checker(cases, results))
     pooled = {k: sum(s[k] for s in per_seed) for k in
               ("flags_raised", "flags_correct", "expected_issues", "issues_found", "clean_plans",
-               "clean_plans_without_flags", "dropped_uncited")}  # fmt: skip
+               "clean_plans_without_flags", "dropped_uncited", "dropped_second_check")}  # fmt: skip
     pooled["precision"] = (
         round(pooled["flags_correct"] / pooled["flags_raised"], 3) if pooled["flags_raised"] else None
     )
@@ -150,25 +150,28 @@ def checker_table() -> dict | None:
 
 
 def verify_table() -> dict | None:
-    """Labelled tricky lines: how many end up green with the word check alone, and with the MedGemma check."""
+    """Labelled tricky lines, counted per line (not per run): a bad line counts as shown green if any
+    run showed it green; a good line counts as kept only if every run kept it green."""
     paths = sorted(RESULTS.glob("verify__seed*.json"))
     if not paths:
         return None
     runs = [json.loads(p.read_text()) for p in paths]
-
-    def green(mode: str, kind: str, run: dict) -> tuple[int, int]:
-        rows = [r for r in run.values() if r["kind"] == kind]
-        return sum(r[mode] == "supported" for r in rows), len(rows)
-
-    out: dict = {"n_seeds": len(runs), "n_cases": len(runs[0]),
-                 "unverified": sum(not r["verified"] for run in runs for r in run.values())}  # fmt: skip
+    ids = list(runs[0])
+    kind = {i: runs[0][i]["kind"] for i in ids}
+    out: dict = {"n_seeds": len(runs), "n_bad": sum(k == "bad" for k in kind.values()),
+                 "n_good": sum(k == "good" for k in kind.values()),
+                 "unverified": sum(not r["verified"] for run in runs for r in run.values()),
+                 "identical_across_seeds": all(run[i]["with_check"] == runs[0][i]["with_check"] for run in runs for i in ids)}  # fmt: skip
     for mode in ("words_only", "with_check"):
-        for kind in ("bad", "good"):
-            per = [green(mode, kind, run) for run in runs]
-            out[f"{mode}_{kind}_green"] = [sum(g for g, _ in per), sum(n for _, n in per)]
-            out[f"{mode}_{kind}_range"] = [min(g for g, _ in per), max(g for g, _ in per)]
-    out["still_green_bad"] = sorted({k for run in runs for k, r in run.items()
-                                     if r["kind"] == "bad" and r["with_check"] == "supported"})  # fmt: skip
+        out[f"{mode}_bad_green"] = sum(
+            kind[i] == "bad" and any(run[i][mode] == "supported" for run in runs) for i in ids
+        )
+        out[f"{mode}_good_green"] = sum(
+            kind[i] == "good" and all(run[i][mode] == "supported" for run in runs) for i in ids
+        )
+    out["still_green_bad"] = sorted(
+        i for i in ids if kind[i] == "bad" and any(run[i]["with_check"] == "supported" for run in runs)
+    )
     return out
 
 
@@ -205,26 +208,39 @@ def _md(data: dict) -> str:
     v = data.get("verify")
     if v:
         lines.append(
-            f"## Second check of note lines ({v['n_cases']} labelled tricky lines, {v['n_seeds']} seeds pooled)\n"
+            f"## Second check of note lines ({v['n_bad']} wrong and {v['n_good']} right labelled lines, {v['n_seeds']} runs)\n"
         )
         lines.append(
-            "| | Bad lines shown green (lower is better) | Good lines shown green (higher is better) |\n|---|---|---|"
+            "| | Wrong lines shown green (lower is better) | Right lines kept green (higher is better) |\n|---|---|---|"
         )
         for mode, name in (("words_only", "Word check only"), ("with_check", "Word check + MedGemma check")):
-            b, g = v[f"{mode}_bad_green"], v[f"{mode}_good_green"]
-            lines.append(f"| {name} | {b[0]}/{b[1]} | {g[0]}/{g[1]} |")
+            lines.append(
+                f"| {name} | {v[f'{mode}_bad_green']}/{v['n_bad']} | {v[f'{mode}_good_green']}/{v['n_good']} |"
+            )
+        same = "identical in every run" if v["identical_across_seeds"] else "not identical across runs"
+        lines.append(f"\nCounted per line: a wrong line counts if any run showed it green, a right line only if every run kept it. "
+                     f"Verdicts were {same}. The prompt and these lines were written together, so this is a development "
+                     f"set, not a held-out test.")  # fmt: skip
         if v["still_green_bad"]:
-            lines.append(f"\nBad lines still green in at least one run: {', '.join(v['still_green_bad'])}.")
+            lines.append(f"Wrong lines still shown green: {', '.join(v['still_green_bad'])}.")
         lines.append(f"Runs where the check returned no usable verdict: {v['unverified']}.\n")
     c = data.get("checker")
     if c:
         lines.append(f"## Plan checker (hand-made plans with known problems, {c['n_seeds']} seeds pooled)\n")
+        lines.append(
+            "These plans were also used to choose the two-run merge and the flag check: a development set, not a held-out test.\n"
+        )
         lines.append(f"- Precision: {c['precision']} ({c['flags_correct']}/{c['flags_raised']} flags correct; "
                      f"per seed {c['precision_range'][0]} to {c['precision_range'][1]})")  # fmt: skip
         lines.append(f"- Recall: {c['recall']} ({c['issues_found']}/{c['expected_issues']} known problems found; "
                      f"per seed {c['recall_range'][0]} to {c['recall_range'][1]})")  # fmt: skip
         lines.append(f"- Clean plans with no false flag: {c['clean_plans_without_flags']}/{c['clean_plans']}")
-        lines.append(f"- Uncited flags rejected by the citation rule: {c['dropped_uncited']}")
+        lines.append(
+            f"- Flags rejected by the citation rule (missing or wrong quote): {c['dropped_uncited']}"
+        )
+        lines.append(
+            f"- Flags dropped by the second check (quote shows no problem): {c['dropped_second_check']}"
+        )
         for k, v in c["per_kind"].items():
             lines.append(f"- {k}: {v['found']}/{v['expected']} found")
     if data["pending"]:

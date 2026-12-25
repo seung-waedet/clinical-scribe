@@ -215,9 +215,12 @@ td.num, th.num { text-align: right; }
   .topbar { padding: var(--space-3) var(--space-4); }
   .status-line { padding: var(--space-2) var(--space-4); }
   .panel-body { max-height: 60vh; }
-  .seg { grid-template-columns: 3rem 1fr; }
+  /* Time sits beside its own words; the speaker, when known, sits above them. */
+  .seg { grid-template-columns: 3rem 1fr; border-bottom: 1px solid var(--line); }
+  .seg time, .seg .time-link { grid-column: 1; grid-row: 1 / span 2; }
   .seg .who { grid-column: 2; grid-row: 1; }
-  .seg .text { grid-column: 1 / -1; }
+  .seg .who:empty { display: none; }
+  .seg .text { grid-column: 2; }
 }
 
 /* Narrow screens: keep the columns that answer the question, drop the counts. */

@@ -66,7 +66,10 @@ def confirm_flags(
     to_check = [f for f in flags if f.kind != "dose"]
 
     def one(flag: Flag) -> tuple[Flag, str | None]:
-        choice = client.chat(build_request(flag, note_text, client.model, seed))["choices"][0]
+        try:  # boundary with the model service: a failed call keeps the flag (see docstring)
+            choice = client.chat(build_request(flag, note_text, client.model, seed))["choices"][0]
+        except Exception:  # noqa: BLE001
+            return flag, None
         return flag, _answer(choice["message"]["content"] or "")
 
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -76,7 +79,8 @@ def confirm_flags(
         answer = answers.get(id(f))
         if answer == "no_problem":
             dropped.append(DroppedFlag(raw=f.model_dump(mode="json"),
-                                       reason="second check: the quoted passage does not show a problem with the plan"))  # fmt: skip
+                                       reason="the quoted passage does not show a problem with the plan",
+                                       stage="second_check"))  # fmt: skip
         else:
             kept.append(f)
     return kept, dropped

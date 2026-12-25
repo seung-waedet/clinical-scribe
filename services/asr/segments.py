@@ -41,6 +41,18 @@ def group_words(
     return out
 
 
+def label_by_turns(
+    segments: list[TimedText], turns: list[tuple[float, float, str]], default: str = "speaker"
+) -> dict[str, list[TimedText]]:
+    """Group segments by the known speaker turn their midpoint falls in (e.g. a scripted recording)."""
+    out: dict[str, list[TimedText]] = {}
+    for seg in segments:
+        mid = (seg.start + seg.end) / 2
+        who = next((role for start, end, role in turns if start <= mid < end), default)
+        out.setdefault(who, []).append(seg)
+    return out
+
+
 def merge_channels(
     channels: dict[str, list[TimedText]], asr_model: str, audio_seconds: float = 0.0
 ) -> Transcript:

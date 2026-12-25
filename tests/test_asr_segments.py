@@ -57,3 +57,14 @@ def test_group_words_splits_at_sentence_ends_and_caps_length():
     assert [g.text for g in group_words(w)] == ["Hello.", "Any fever?", "No."]
     run_on = [TimedText(i * 0.5, i * 0.5 + 0.4, "word") for i in range(40)]  # 20 s, no pauses, no punctuation
     assert max(g.end - g.start for g in group_words(run_on)) <= 10.0
+
+
+def test_label_by_turns_uses_the_turn_each_segment_sits_in():
+    from services.asr.segments import label_by_turns
+
+    segs = [TimedText(0.0, 2.0, "Hello."), TimedText(2.7, 5.0, "My knee hurts."), TimedText(9.0, 9.5, "late")]
+    turns = [(0.0, 2.2, "doctor"), (2.8, 6.0, "patient")]
+    out = label_by_turns(segs, turns)
+    assert [s.text for s in out["doctor"]] == ["Hello."]
+    assert [s.text for s in out["patient"]] == ["My knee hurts."]
+    assert [s.text for s in out["speaker"]] == ["late"]

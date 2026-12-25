@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-25 10:36 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-25 10:58 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -35,22 +35,26 @@ Generated 2026-12-25 10:36 UTC. Regenerate with `uv run python -m evals.report`.
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 
-## Second check of note lines (32 labelled tricky lines, 3 seeds pooled)
+## Second check of note lines (16 wrong and 16 right labelled lines, 3 runs)
 
-| | Bad lines shown green (lower is better) | Good lines shown green (higher is better) |
+| | Wrong lines shown green (lower is better) | Right lines kept green (higher is better) |
 |---|---|---|
-| Word check only | 30/48 | 33/48 |
-| Word check + MedGemma check | 6/48 | 33/48 |
+| Word check only | 10/16 | 11/16 |
+| Word check + MedGemma check | 2/16 | 11/16 |
 
-Bad lines still green in at least one run: family, q-iv-1mic.
+Counted per line: a wrong line counts if any run showed it green, a right line only if every run kept it. Verdicts were identical in every run. The prompt and these lines were written together, so this is a development set, not a held-out test.
+Wrong lines still shown green: family, q-iv-1mic.
 Runs where the check returned no usable verdict: 0.
 
 ## Plan checker (hand-made plans with known problems, 3 seeds pooled)
 
+These plans were also used to choose the two-run merge and the flag check: a development set, not a held-out test.
+
 - Precision: 0.983 (58/59 flags correct; per seed 0.952 to 1.0)
 - Recall: 0.933 (56/60 known problems found; per seed 0.9 to 0.95)
 - Clean plans with no false flag: 29/30
-- Uncited flags rejected by the citation rule: 13
+- Flags rejected by the citation rule (missing or wrong quote): 8
+- Flags dropped by the second check (quote shows no problem): 5
 - interaction: 32/33 found
 - dose: 18/18 found
 - guideline: 6/9 found

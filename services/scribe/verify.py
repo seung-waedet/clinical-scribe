@@ -91,7 +91,10 @@ def verify_note(note: Note, transcript: Transcript, client: ChatClient, seed: in
     linked = [s for s in note.sentences if s.segment_ids]
 
     def one(sentence: NoteSentence) -> tuple[str, Verdict | None]:
-        choice = client.chat(build_request(sentence, transcript, client.model, seed))["choices"][0]
+        try:  # boundary with the model service: one failed call leaves that line unchecked, not the run dead
+            choice = client.chat(build_request(sentence, transcript, client.model, seed))["choices"][0]
+        except Exception:  # noqa: BLE001
+            return sentence.id, None
         if choice.get("finish_reason") == "length":
             return sentence.id, None
         return sentence.id, parse_verdict(choice["message"]["content"] or "")

@@ -159,7 +159,11 @@ def relink(note: Note, transcript: Transcript) -> Note:
     fresh = link(drafts, transcript, note.model).model_copy(update={"attempts": note.attempts})
     if not note.verified:
         return fresh
-    return apply_verdicts(fresh, {s.id: s.verdict for s in note.sentences if s.verdict})
+    # A verdict was made on the line's old source; if the link moved, it no longer applies.
+    old = {s.id: s for s in note.sentences}
+    kept = {s.id: old[s.id].verdict for s in fresh.sentences
+            if old[s.id].verdict and old[s.id].segment_ids == s.segment_ids}  # fmt: skip
+    return apply_verdicts(fresh, kept)
 
 
 def apply_verdicts(note: Note, verdicts: dict[str, Verdict]) -> Note:

@@ -67,7 +67,9 @@ def score_checker(cases: list[dict], results: dict[str, CheckResult]) -> dict:
             clean_total += 1
             clean_quiet += not res.flags
         rows.append({"id": case["id"], "flags": len(res.flags), "correct_flags": len(matched_flags),
-                     "expected": len(expected), "found": len(hit), "dropped_uncited": len(res.dropped)})  # fmt: skip
+                     "expected": len(expected), "found": len(hit),
+                     "dropped_uncited": sum(d.stage == "citation" for d in res.dropped),
+                     "dropped_second_check": sum(d.stage == "second_check" for d in res.dropped)})  # fmt: skip
     total_flags = tp_flags + fp_flags
     total_expected = sum(len(c["expected"]) for c in cases)
     return {
@@ -81,6 +83,7 @@ def score_checker(cases: list[dict], results: dict[str, CheckResult]) -> dict:
         "clean_plans": clean_total,
         "clean_plans_without_flags": clean_quiet,
         "dropped_uncited": sum(r["dropped_uncited"] for r in rows),
+        "dropped_second_check": sum(r["dropped_second_check"] for r in rows),
         "per_kind": per_kind,
         "rows": rows,
     }

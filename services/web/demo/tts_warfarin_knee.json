@@ -9,49 +9,49 @@
    "segments": [
     {
      "id": "S1",
-     "speaker": "speaker",
+     "speaker": "doctor",
      "start": 0.0,
      "end": 1.74,
      "text": "Hello, what brings you in today?"
     },
     {
      "id": "S2",
-     "speaker": "speaker",
+     "speaker": "patient",
      "start": 2.3,
      "end": 5.32,
      "text": "My right knee has been really sore for about two weeks."
     },
     {
      "id": "S3",
-     "speaker": "speaker",
+     "speaker": "patient",
      "start": 5.54,
      "end": 7.52,
      "text": "I take warfarin for my heart rhythm."
     },
     {
      "id": "S4",
-     "speaker": "speaker",
+     "speaker": "doctor",
      "start": 7.92,
      "end": 9.34,
      "text": "Any swelling or injury?"
     },
     {
      "id": "S5",
-     "speaker": "speaker",
+     "speaker": "patient",
      "start": 9.84,
      "end": 12.46,
      "text": "No injury, a little swelling in the evenings."
     },
     {
      "id": "S6",
-     "speaker": "speaker",
+     "speaker": "doctor",
      "start": 13.1,
      "end": 15.86,
      "text": "Okay, I think this is osteoarthritis."
     },
     {
      "id": "S7",
-     "speaker": "speaker",
+     "speaker": "doctor",
      "start": 15.92,
      "end": 22.92,
      "text": "I will start ibuprofen 400 milligrams three times a day for one week, and I will see you again in two weeks."
@@ -65,7 +65,7 @@
     {
      "id": "N1",
      "section": "subjective",
-     "text": "The patient reports right knee soreness for two weeks.",
+     "text": "The patient reports right knee soreness for about two weeks.",
      "segment_ids": [
       "S2"
      ],
@@ -101,7 +101,7 @@
     {
      "id": "N3",
      "section": "subjective",
-     "text": "The patient denies injury.",
+     "text": "The patient denies any injury.",
      "segment_ids": [
       "S5"
      ],
@@ -113,7 +113,7 @@
      "draft_segment_ids": [
       "S5"
      ],
-     "quote": "No injury",
+     "quote": "No injury, a little swelling in the evenings.",
      "verdict": "supported"
     },
     {
@@ -137,12 +137,12 @@
     {
      "id": "N5",
      "section": "assessment",
-     "text": "The doctor thinks this is osteoarthritis.",
+     "text": "The doctor thinks the condition is osteoarthritis.",
      "segment_ids": [
       "S6"
      ],
      "link_method": "model",
-     "support": 0.667,
+     "support": 0.5,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
@@ -173,19 +173,19 @@
     {
      "id": "N7",
      "section": "plan",
-     "text": "The patient will see the doctor again in two weeks.",
+     "text": "The patient will be seen again in two weeks.",
      "segment_ids": [
       "S7"
      ],
      "link_method": "model",
-     "support": 0.75,
+     "support": 0.667,
      "status": "supported",
      "missing_numbers": [],
      "negation_conflicts": [],
      "draft_segment_ids": [
       "S7"
      ],
-     "quote": "I will see you again in two weeks.",
+     "quote": "and I will see you again in two weeks.",
      "verdict": "supported"
     }
    ],
@@ -198,7 +198,7 @@
     {
      "kind": "interaction",
      "severity": "warning",
-     "message": "The patient is taking warfarin and starting ibuprofen. NSAIDs like ibuprofen increase the risk of bleeding when used with warfarin due to synergistic effects on gastrointestinal bleeding.",
+     "message": "The patient is taking warfarin, which increases the risk of serious GI bleeding when combined with ibuprofen.",
      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
      "citation": {
       "source_id": "fda:0387bfaa:drug_interactions:8",
@@ -210,37 +210,21 @@
      "calculation": null
     }
    ],
-   "dropped": [],
-   "trace": [
+   "dropped": [
     {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "ibuprofen",
-      "drug_b": "warfarin"
-     },
-     "result_summary": "{\"drug_a\": \"ibuprofen\", \"drug_b\": \"warfarin\", \"passages\": [{\"passage_id\": \"fda:0387bfaa:drug_interactions:7\", \"source\": \"FDA label: Ibuprofen (ibuprofen)\", \"section\": \"drug_interactions\", \"text\": \"This may indicate that they could enhance the toxicity of methotrexate. Caution should be used when NSA..."
-    },
-    {
-     "name": "check_dose",
-     "arguments": {
-      "dose_mg": 400,
-      "drug": "ibuprofen",
-      "times_per_day": 3
-     },
-     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "interaction",
-      "message": "The patient is taking warfarin and starting ibuprofen. NSAIDs like ibuprofen increase the risk of bleeding when used with warfarin due to synergistic effects on gastrointestinal bleeding.",
-      "passage_id": "fda:0387bfaa:drug_interactions:8",
+     "raw": {
+      "kind": "dose",
+      "severity": "caution",
+      "message": "The plan specifies ibuprofen 400 mg three times a day. This is 1200 mg daily, which is within the maximum daily dose for adults (3200 mg).",
       "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
-      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
-      "severity": "warning"
+      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
+      "quote": "Suggested Dosage: 1200 mg to 3200 mg daily (400 mg, 600 mg or 800 mg tid or qid)."
      },
-     "result_summary": "{\"accepted\": true}"
-    },
+     "reason": "check_dose found the dose within the label maximum; no dose flag",
+     "stage": "citation"
+    }
+   ],
+   "trace": [
     {
      "name": "lookup_interactions",
      "arguments": {
@@ -261,7 +245,7 @@
     {
      "name": "search_guideline",
      "arguments": {
-      "query": "osteoarthritis ibuprofen"
+      "query": "osteoarthritis ibuprofen duration"
      },
      "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
     },
@@ -269,13 +253,102 @@
      "name": "report_flag",
      "arguments": {
       "kind": "interaction",
-      "message": "The plan to start ibuprofen while the patient is taking warfarin increases the risk of serious gastrointestinal bleeding.",
+      "message": "The patient is taking warfarin, which increases the risk of serious GI bleeding when combined with ibuprofen.",
       "passage_id": "fda:0387bfaa:drug_interactions:8",
       "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
       "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
       "severity": "warning"
      },
      "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "dose",
+      "message": "The plan specifies ibuprofen 400 mg three times a day. This is 1200 mg daily, which is within the maximum daily dose for adults (3200 mg).",
+      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "Suggested Dosage: 1200 mg to 3200 mg daily (400 mg, 600 mg or 800 mg tid or qid).",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": false, \"reason\": \"check_dose found the dose within the label maximum; no dose flag\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "The patient is taking warfarin, which significantly increases the risk of serious GI bleeding when combined with ibuprofen.",
+      "passage_id": "fda:0387bfaa:drug_interactions:8",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity": "warning"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "The patient is taking warfarin, which increases the risk of serious GI bleeding when combined with ibuprofen.",
+      "passage_id": "fda:0387bfaa:drug_interactions:8",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity": "warning"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "The patient is taking warfarin, which increases the risk of serious GI bleeding when combined with ibuprofen.",
+      "passage_id": "fda:0387bfaa:drug_interactions:8",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity": "warning"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+    },
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "warfarin",
+      "drug_b": "ibuprofen"
+     },
+     "result_summary": "{\"drug_a\": \"warfarin\", \"drug_b\": \"ibuprofen\", \"passages\": [{\"passage_id\": \"fda:4f276251:drug_interactions:8\", \"source\": \"FDA label: Warfarin Sodium (warfarin)\", \"section\": \"drug_interactions\", \"text\": \"Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants arg..."
+    },
+    {
+     "name": "check_dose",
+     "arguments": {
+      "dose_mg": 400,
+      "drug": "ibuprofen",
+      "times_per_day": 3
+     },
+     "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "The patient is taking warfarin, and ibuprofen is being started. Combining these drugs increases the risk of serious GI bleeding.",
+      "passage_id": "fda:0387bfaa:drug_interactions:8",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity": "warning"
+     },
+     "result_summary": "{\"accepted\": true}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "The patient is taking warfarin, and ibuprofen is being started. Combining these drugs increases the risk of serious GI bleeding.",
+      "passage_id": "fda:0387bfaa:drug_interactions:8",
+      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
+      "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity": "warning"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -289,7 +362,7 @@
    "sentences": 7,
    "unsupported_share": 0.0,
    "flags": 1,
-   "dropped_uncited_flags": 0
+   "dropped_uncited_flags": 1
   }
  }
 }

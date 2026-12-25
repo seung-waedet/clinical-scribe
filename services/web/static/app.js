@@ -70,7 +70,7 @@ function renderTranscript(transcript) {
         el("span", { class: "text" }, seg.text))
     );
   }
-  $("#t-meta").textContent = `${transcript.segments.length} lines, ${transcript.asr_model}`;
+  $("#t-meta").textContent = `${transcript.segments.length} lines by ${transcript.asr_model}. Machine speech-to-text makes mistakes, and the note can copy them.`;
 }
 
 function highlight(ids) {
@@ -121,12 +121,15 @@ function renderNote(note, metrics) {
     box.append(list);
   }
   const pct = Math.round((metrics?.unsupported_share ?? 0) * 100);
-  $("#n-meta").textContent = `${note.sentences.length} lines, ${pct}% without a source`;
+  $("#n-meta").textContent = `${note.sentences.length} lines, ${pct}% without a source` +
+    (note.verified ? "" : ". The second check did not finish for every line, so some green lines rest on the word check alone.");
 }
 
 /* Why a line is amber, in words a reader can act on. */
 function weakReason(s) {
   if (s.verdict === "contradicted") return "A second check reads the transcript as saying otherwise. Check the source.";
+  if (s.negation_conflicts.length && s.verdict === "supported")
+    return "The word check saw a nearby \u201cno\u201d; the second check read the line as consistent. Check if unsure.";
   if (s.negation_conflicts.length) return "The transcript may say the opposite. Check the source.";
   if (s.missing_numbers.length) return `Number not found in the transcript: ${s.missing_numbers.join(", ")}.`;
   if (s.verdict === "unclear") return "A second check could not confirm this from what was said.";
@@ -184,9 +187,11 @@ function renderReview(check) {
   const steps = check.trace.length;
   box.append(
     el("details", { class: "trace" },
-      el("summary", {}, `How the checker worked: ${steps} steps, ${check.dropped.length} flags rejected for a missing or wrong quote`),
+      el("summary", {}, `How the checker worked: ${steps} steps, ` +
+        `${check.dropped.filter((d) => d.stage !== "second_check").length} flags rejected for a missing or wrong quote, ` +
+        `${check.dropped.filter((d) => d.stage === "second_check").length} dropped because the quote showed no problem`),
       el("ol", {}, check.trace.map((t) => el("li", {}, stepText(t))),
-        check.dropped.map((d) => el("li", {}, `Rejected: ${d.raw.message || "flag"}: ${d.reason}`))))
+        check.dropped.map((d) => el("li", {}, `${d.stage === "second_check" ? "Dropped" : "Rejected"}: ${d.raw.message || "flag"}: ${d.reason}`))))
   );
   refreshIcons();
 }

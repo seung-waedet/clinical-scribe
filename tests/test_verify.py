@@ -122,3 +122,27 @@ def test_relink_keeps_stored_verdicts():
     out = verify_note(_note(t), t, _client({"N1": "contradicted", "N2": "supported", "N3": "supported"}))
     saved = Note.model_validate_json(out.model_dump_json())
     assert relink(saved, t) == out
+
+
+def test_one_failed_call_leaves_that_line_unchecked_not_the_run_dead():
+    t = _transcript()
+    calls = {"n": 0}
+
+    def respond(_r):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise ConnectionError("model service hiccup")
+        return text_response(json.dumps({"verdict": "supported"}))
+
+    out = verify_note(_note(t), t, ScriptedChatClient(respond))
+    assert not out.verified
+    assert sum(s.verdict is None and bool(s.segment_ids) for s in out.sentences) == 1
+
+
+def test_relink_drops_a_verdict_when_the_line_now_points_elsewhere():
+    t = _transcript()
+    out = verify_note(_note(t), t, _client({"N1": "contradicted", "N2": "supported", "N3": "supported"}))
+    moved = out.model_copy(update={"sentences": [out.sentences[0].model_copy(update={"segment_ids": ["S4"]}),
+                                                 *out.sentences[1:]]})  # fmt: skip
+    again = relink(moved, t)
+    assert again.sentences[0].verdict is None and not again.verified

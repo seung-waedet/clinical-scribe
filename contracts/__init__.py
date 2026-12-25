@@ -15,7 +15,7 @@ from contracts.models import (
     Verdict,
 )
 
-SCHEMA_VERSION = "2"  # 2: NoteSentence.verdict, Note.verified
+SCHEMA_VERSION = "3"  # 2: NoteSentence.verdict, Note.verified; 3: DroppedFlag.stage
 
 __all__ = [
     "SCHEMA_VERSION",

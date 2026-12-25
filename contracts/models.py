@@ -96,10 +96,12 @@ class Flag(BaseModel):
 
 
 class DroppedFlag(BaseModel):
-    """A flag the model tried to raise that failed the citation rule. Kept for audit, never shown."""
+    """A flag that was not shown, kept for audit: it failed the citation rule, or the second check
+    (checker.confirm) found its quoted passage shows no problem with the plan."""
 
     raw: dict
     reason: str
+    stage: Literal["citation", "second_check"] = "citation"
 
 
 class ToolCallRecord(BaseModel):

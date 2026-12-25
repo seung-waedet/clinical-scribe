@@ -20,7 +20,8 @@ Do not show real patient data at any point. Everything in the demo is public or 
 Say: "This listens to a consultation and drafts the note for you. Every line of the note points back to
 the words it came from, and anything it can't back up is marked, not hidden. Then it checks the plan
 against drug labels and WHO antibiotic guidance, and every warning quotes its source."
-Point at the banner: "It supports documentation. It does not make diagnosis or treatment decisions."
+Point at the banner: "It supports documentation. It does not make diagnosis or treatment decisions.
+It checks what the note says, not what it leaves out, so you would still skim the transcript."
 
 **0:15 – 0:45. The saved consultation (opens automatically).**
 The page opens on *Burning when passing urine, 19-year-old*. This is PriMock57 `day1_consultation09`,
@@ -77,7 +78,7 @@ get right for you to trust it?"
 | Live run says "Working" for more than 2 minutes | The GPUs are still starting. Keep talking through the saved case; the live result will appear. |
 | Live run fails | Say "the live path is the one that needs the GPU; the saved runs are the same pipeline" and continue with the saved cases. |
 | "Daily limit reached" | The public site allows 40 live runs a day. Saved cases still work. |
-| The warning does not appear in the live run | The checker runs twice and keeps every cited flag, which made misses rare in testing, but not impossible. Say so plainly: it is a second pair of eyes, not a guarantee. Go back to the saved warfarin case to show the warning. |
+| The warning does not appear in the live run | The checker runs twice and keeps every cited flag that a second check confirms, which made misses rare in testing, but not impossible. Say so plainly: it is a second pair of eyes, not a guarantee. Go back to the saved warfarin case to show the warning. |
 
 ## After the meeting
 

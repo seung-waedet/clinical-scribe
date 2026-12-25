@@ -865,7 +865,8 @@
      },
      "calculation": null
     },
-    "reason": "second check: the quoted passage does not show a problem with the plan"
+    "reason": "the quoted passage does not show a problem with the plan",
+    "stage": "second_check"
    }
   ],
   "trace": [
@@ -1793,7 +1794,8 @@
      },
      "calculation": null
     },
-    "reason": "second check: the quoted passage does not show a problem with the plan"
+    "reason": "the quoted passage does not show a problem with the plan",
+    "stage": "second_check"
    }
   ],
   "trace": [

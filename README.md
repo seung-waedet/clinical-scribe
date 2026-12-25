@@ -24,8 +24,8 @@ Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), al
 | Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
 | Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
 | Note lines with no source in the transcript | 0.5% (PriMock57), 0.8% (ACI-Bench) |
-| Note lines that are wrong but reuse the transcript's words (16 labelled lines, 3 runs) | shown as backed: 30 of 48 by the word check alone, 6 of 48 with the MedGemma check; right lines kept: 33 of 48 either way |
-| Plan checker on 30 plans written for this project (20 known problems), each run 3 times | 58 of 59 flags right, 56 of 60 problem-runs found, 1 false flag in 30 clean-plan runs |
+| Labelled tricky note lines (16 wrong, 16 right; development set) | wrong lines shown as backed: 10 of 16 with the word check alone, 2 of 16 with the MedGemma check; right lines kept: 11 of 16 either way |
+| Plan checker on 30 plans written for this project (20 known problems; development set), each run 3 times | 58 of 59 flags right, 56 of 60 problem-runs found, 1 false flag in 30 clean-plan runs |
 
 Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
 with the warm-up steps and what to do if something fails, is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
@@ -138,6 +138,12 @@ guideline and accent data.
 ## Limits (read before showing anyone)
 
 - **Not a medical device.** Outputs are drafts for a clinician to check.
+- **A note can leave things out.** The checks only judge what the note says. Nothing checks for
+  what it omits: in the saved UTI case the pregnancy question and the medication history did not
+  make it into the note. A clinician must still read the consultation, or at least skim the
+  transcript, before signing.
+- **Both test sets are development sets.** The labelled note lines and the 30 test plans were used
+  while building the checks. A held-out set would give a fairer number.
 - **Source checking is lexical.** It catches invented facts, wrong numbers and flipped
   negations, but not every paraphrase. Doctors' shorthand ("3/7 hx") often scores as
   *check this* even when right. See the sanity test in RESULTS.md.
@@ -149,7 +155,8 @@ guideline and accent data.
   is a prompt to check local guidance, not a correction.
 - **The second check is not perfect.** On the labelled set it still passes a relative's history
   written as the patient's ("my dad had a heart attack") and a denial buried in one-microphone
-  run-on speech. Its prompt was not tuned on that set, so the numbers are not flattered. On real
+  run-on speech. Its instructions and that set were written together, so it is a development
+  result, not an independent test. On real
   notes it judges lines only from the few transcript lines around their source, and it cannot
   spot a speech-to-text error the transcript really contains ("coffee cough" for "chesty cough").
 - **The plan flag check trades a little recall for precision.** Asking MedGemma whether each

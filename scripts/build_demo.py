@@ -15,7 +15,7 @@ import modal
 
 from contracts import Transcript
 from evals.datasets import primock_note
-from services.asr.segments import TimedText, merge_channels
+from services.asr.segments import TimedText, label_by_turns, merge_channels
 from services.llm.client import ModalChatClient
 from services.scribe import pipeline
 
@@ -53,6 +53,8 @@ SYNTHETIC_CASES = {
     )
 }
 
+VOICE_ROLE = {"Daniel": "doctor", "Samantha": "patient"}
+
 # Page order; the first case is the one the demo opens on.
 ORDER = ["day1_consultation09", "tts_warfarin_knee", "day1_consultation06", "day4_consultation09", "afd_007"]
 
@@ -66,40 +68,48 @@ def primock_transcript(cid: str) -> Transcript:
 TURN_GAP_S = 0.6
 
 
-def synthetic_audio(dialogue: list[tuple[str, str]]) -> bytes:
-    """Voice each line with macOS `say`, then join them into one 16 kHz mono wav."""
+def synthetic_audio(dialogue: list[tuple[str, str]]) -> tuple[bytes, list[tuple[float, float, str]]]:
+    """Voice each line with macOS `say`, join them into one 16 kHz mono wav, and return the speaker turns."""
     import subprocess
     import tempfile
+    import wave
+
+    def seconds(path: Path) -> float:
+        with wave.open(str(path)) as w:
+            return w.getnframes() / w.getframerate()
 
     with tempfile.TemporaryDirectory() as tmp:
         gap = Path(tmp) / "gap.wav"  # a turn-taking pause, as in a real conversation
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono",
                         "-t", str(TURN_GAP_S), str(gap)], check=True)  # fmt: skip
-        parts = []
+        parts, turns, clock = [], [], 0.0
         for i, (voice, line) in enumerate(dialogue):
             if parts:
                 parts.append(gap)
+                clock += TURN_GAP_S
             aiff, wav = Path(tmp) / f"{i}.aiff", Path(tmp) / f"{i}.wav"
             subprocess.run(["say", "-v", voice, "-o", str(aiff), line], check=True)
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(aiff), "-ar", "16000", "-ac", "1", str(wav)],
                            check=True)  # fmt: skip
             parts.append(wav)
+            turns.append((clock, clock + seconds(wav), VOICE_ROLE[voice]))
+            clock += seconds(wav)
         listing = Path(tmp) / "list.txt"
         listing.write_text("".join(f"file '{p}'\n" for p in parts))
         out = Path(tmp) / "all.wav"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
                         "-c", "copy", str(out)], check=True)  # fmt: skip
-        return out.read_bytes()
+        return out.read_bytes(), turns
 
 
 def synthetic_transcript(case_id: str, dialogue: list[tuple[str, str]]) -> Transcript:
     """Upload the voiced consultation to the data volume and transcribe it with the deployed Whisper."""
-    audio = synthetic_audio(dialogue)
+    audio, turns = synthetic_audio(dialogue)
     vol = modal.Volume.from_name("clinical-scribe-data")
     with vol.batch_upload(force=True) as batch:
         batch.put_file(BytesIO(audio), f"synthetic/{case_id}.wav")
     segs = modal.Cls.from_name("clinical-scribe-asr", "Whisper")().transcribe.remote(audio)
-    return merge_channels({"speaker": [TimedText(**s) for s in segs]}, asr_model="Whisper large-v3")
+    return merge_channels(label_by_turns([TimedText(**s) for s in segs], turns), asr_model="Whisper large-v3")
 
 
 def afri_transcript(item_id: str) -> Transcript:
