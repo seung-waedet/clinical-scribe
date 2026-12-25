@@ -63,7 +63,7 @@ def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int 
     for r, ev in results:
         for f in r.flags:
             flags.setdefault(_problem_key(f, ev), f)
-    kept, unconfirmed = confirm_flags(list(flags.values()), client, seed=base_seed)
+    kept, unconfirmed = confirm_flags(list(flags.values()), note.as_text(), client, seed=base_seed)
     return CheckResult(
         flags=kept,
         dropped=[d for r, _ in results for d in r.dropped] + unconfirmed,

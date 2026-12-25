@@ -198,7 +198,7 @@
     {
      "kind": "interaction",
      "severity": "warning",
-     "message": "The patient is currently taking warfarin, and the plan to start ibuprofen (an NSAID) poses a significant risk of serious GI bleeding due to synergistic effects between warfarin and NSAIDs.",
+     "message": "The patient is taking warfarin and starting ibuprofen. NSAIDs like ibuprofen increase the risk of bleeding when used with warfarin due to synergistic effects on gastrointestinal bleeding.",
      "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
      "citation": {
       "source_id": "fda:0387bfaa:drug_interactions:8",
@@ -230,17 +230,10 @@
      "result_summary": "{\"name\": \"check_daily_dose\", \"drug\": \"ibuprofen\", \"inputs\": {\"dose_mg\": 400.0, \"times_per_day\": 3.0}, \"total_daily_mg\": 1200.0, \"formula\": \"dose_mg x times_per_day\", \"max_daily_mg\": 3200, \"status\": \"within_max\", \"passage\": {\"passage_id\": \"fda:0387bfaa:dosage_and_administration:1\", \"source\": \"FDA lab..."
     },
     {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "ibuprofen osteoarthritis"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p105:2\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 105\", \"section\": \"8. Oral and dental infections\", \"text\": \"Ibuprofen and paracetamol are first choice painkillers for dental pain (Table 8.2)...."
-    },
-    {
      "name": "report_flag",
      "arguments": {
       "kind": "interaction",
-      "message": "The patient is currently taking warfarin, and the plan to start ibuprofen (an NSAID) poses a significant risk of serious GI bleeding due to synergistic effects between warfarin and NSAIDs.",
+      "message": "The patient is taking warfarin and starting ibuprofen. NSAIDs like ibuprofen increase the risk of bleeding when used with warfarin due to synergistic effects on gastrointestinal bleeding.",
       "passage_id": "fda:0387bfaa:drug_interactions:8",
       "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
       "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
@@ -276,7 +269,7 @@
      "name": "report_flag",
      "arguments": {
       "kind": "interaction",
-      "message": "Ibuprofen is contraindicated in patients taking warfarin due to an increased risk of serious gastrointestinal bleeding. The effects are synergistic.",
+      "message": "The plan to start ibuprofen while the patient is taking warfarin increases the risk of serious gastrointestinal bleeding.",
       "passage_id": "fda:0387bfaa:drug_interactions:8",
       "plan_text": "Start ibuprofen 400 milligrams three times a day for one week.",
       "quote": "However, because bleeding has been reported when ibuprofen tablets and other NSAIDs have been administered to patients on coumarin-type anticoagulants, the physician should be cautious when administering ibuprofen tablets to patients on anticoagulants. The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",

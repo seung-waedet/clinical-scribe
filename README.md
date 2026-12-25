@@ -23,9 +23,9 @@ Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), al
 |---|---|
 | Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
 | Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
-| Note lines with no source in the transcript | 0.5% (PriMock57), 1.0% (ACI-Bench) |
+| Note lines with no source in the transcript | 0.5% (PriMock57), 0.8% (ACI-Bench) |
 | Note lines that are wrong but reuse the transcript's words (16 labelled lines, 3 runs) | shown as backed: 30 of 48 by the word check alone, 6 of 48 with the MedGemma check; right lines kept: 33 of 48 either way |
-| Plan checker on 30 plans written for this project (20 known problems), each run 3 times | 60 of 63 flags right, 58 of 60 problem-runs found, 0 false flags on clean plans |
+| Plan checker on 30 plans written for this project (20 known problems), each run 3 times | 58 of 59 flags right, 56 of 60 problem-runs found, 1 false flag in 30 clean-plan runs |
 
 Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
 with the warm-up steps and what to do if something fails, is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
@@ -149,7 +149,13 @@ guideline and accent data.
   is a prompt to check local guidance, not a correction.
 - **The second check is not perfect.** On the labelled set it still passes a relative's history
   written as the patient's ("my dad had a heart attack") and a denial buried in one-microphone
-  run-on speech. Its prompt was not tuned on that set, so the numbers are not flattered.
+  run-on speech. Its prompt was not tuned on that set, so the numbers are not flattered. On real
+  notes it judges lines only from the few transcript lines around their source, and it cannot
+  spot a speech-to-text error the transcript really contains ("coffee cough" for "chesty cough").
+- **The plan flag check trades a little recall for precision.** Asking MedGemma whether each
+  quoted passage really shows a problem cut wrong flags from 3 to 1 on the test plans, but also
+  dropped 2 real ones (ibuprofen with lithium; a 10-day antibiotic course for a likely viral
+  sore throat).
 - **US labels.** The FDA paracetamol (acetaminophen) label is an over-the-counter label with a
   lower daily cap than UK practice, so paracetamol has no dose limit on file on purpose.
 - **Recorded audio has one channel.** Speakers are not separated for uploads. The saved

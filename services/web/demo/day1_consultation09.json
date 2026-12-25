@@ -1289,7 +1289,7 @@
     {
      "kind": "guideline",
      "severity": "caution",
-     "message": "The planned duration of 3 days for nitrofurantoin conflicts with the guideline recommending a 5-day course.",
+     "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
      "citation": {
       "source_id": "who-aware:p294:1",
@@ -1303,61 +1303,6 @@
    ],
    "dropped": [],
    "trace": [
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "nitrofurantoin",
-      "drug_b": "trimethoprim"
-     },
-     "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"trimethoprim\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "nitrofurantoin",
-      "drug_b": "clindamycin"
-     },
-     "result_summary": "{\"drug_a\": \"nitrofurantoin\", \"drug_b\": \"clindamycin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
-    },
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "trimethoprim",
-      "drug_b": "clindamycin"
-     },
-     "result_summary": "{\"drug_a\": \"trimethoprim\", \"drug_b\": \"clindamycin\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "lower urinary tract infection nitrofurantoin trimethoprim duration"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p305:5\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 23. Lower urinary tract infection, PDF page 305\", \"section\": \"23. Lower urinary tract infection\", \"text\": \"Nitrofurantoin still has activity against most isolates producing ESBL (231..."
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "The planned duration of 3 days for nitrofurantoin conflicts with the guideline recommending a 5-day course.",
-      "passage_id": "who-aware:p294:1",
-      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
-      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true}"
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "The planned duration of 3 days for nitrofurantoin conflicts with the guideline recommending a 5-day course.",
-      "passage_id": "who-aware:p294:1",
-      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
-      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
-    },
     {
      "name": "lookup_interactions",
      "arguments": {
@@ -1396,11 +1341,22 @@
       "severity": "caution"
      },
      "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The plan recommends a 3-day course of nitrofurantoin, but the WHO AWaRe guideline recommends a 5-day course for lower UTIs.",
+      "passage_id": "who-aware:p294:1",
+      "plan_text": "Prescribe a course of antibiotics, either nitrofurantoin or trimethoprim, taken as one tablet twice a day for three days.",
+      "quote": "Oral nitrofurantoin for 5 days is the main recommended treatment for lower UTIs.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true, \"note\": \"already flagged; one flag per problem\"}"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
    "checked_drugs": [
-    "clindamycin",
     "nitrofurantoin",
     "trimethoprim"
    ],

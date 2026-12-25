@@ -753,32 +753,7 @@
   "check": {
    "flags": [],
    "dropped": [],
-   "trace": [
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "medication_a",
-      "drug_b": "medication_b"
-     },
-     "result_summary": "{\"error\": \"no FDA label found for: medication_a, medication_b\"}"
-    },
-    {
-     "name": "check_dose",
-     "arguments": {
-      "dose_mg": 0,
-      "drug": "medication_a",
-      "times_per_day": 0
-     },
-     "result_summary": "{\"error\": \"dose_mg must be between 0 and 10000\"}"
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "jaundice investigation"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p103:6\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 8. Oral and dental infections, PDF page 103\", \"section\": \"8. Oral and dental infections\", \"text\": \"Acute dental conditions are routinely diagnosed using point-of-care tests and inves..."
-    }
-   ],
+   "trace": [],
    "model": "google/medgemma-2-E4B-it",
    "checked_drugs": [],
    "unknown_drugs": []

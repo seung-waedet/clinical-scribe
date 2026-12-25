@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-25 09:56 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-25 10:36 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -30,8 +30,8 @@ Generated 2026-12-25 09:56 UTC. Regenerate with `uv run python -m evals.report`.
 
 | Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
 |---|---|---|---|---|---|---|---|---|
-| aci | 40/40 | 1 | 0.523 | 0.229 | 0.489 | 1.2% (18/1359) | 225 | 80.9 |
-| primock57 | 56/57 | 0 | 0.305 | 0.069 | 0.288 | 0.4% (6/1653) | 381 | 51.2 |
+| aci | 39/40 | 2 | 0.518 | 0.225 | 0.484 | 0.8% (12/1285) | 220 | 43.1 |
+| primock57 | 57/57 | 2 | 0.304 | 0.067 | 0.288 | 0.5% (7/1664) | 410 | 41.6 |
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
 
@@ -47,13 +47,13 @@ Runs where the check returned no usable verdict: 0.
 
 ## Plan checker (hand-made plans with known problems, 3 seeds pooled)
 
-- Precision: 0.952 (60/63 flags correct; per seed 0.905 to 1.0)
-- Recall: 0.967 (58/60 known problems found; per seed 0.95 to 1.0)
-- Clean plans with no false flag: 30/30
-- Uncited flags rejected by the citation rule: 17
-- interaction: 33/33 found
+- Precision: 0.983 (58/59 flags correct; per seed 0.952 to 1.0)
+- Recall: 0.933 (56/60 known problems found; per seed 0.9 to 0.95)
+- Clean plans with no false flag: 29/30
+- Uncited flags rejected by the citation rule: 13
+- interaction: 32/33 found
 - dose: 18/18 found
-- guideline: 7/9 found
+- guideline: 6/9 found
 
 ## Pending
 

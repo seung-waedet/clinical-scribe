@@ -292,7 +292,25 @@ def test_a_flag_whose_quote_agrees_with_the_plan_is_dropped():
     def answer(word):
         return ScriptedChatClient(lambda _r: text_response(json.dumps({"answer": word})))
 
-    kept, dropped = confirm_flags([flag, dose], answer("no_problem"))
+    kept, dropped = confirm_flags([flag, dose], "note", answer("no_problem"))
     assert kept == [dose] and len(dropped) == 1  # dose flags rest on code arithmetic, not checked
-    assert confirm_flags([flag], answer("unclear"))[0] == [flag]  # unsure keeps the warning
-    assert confirm_flags([flag], answer("problem"))[0] == [flag]
+    assert confirm_flags([flag], "note", answer("unclear"))[0] == [flag]  # unsure keeps the warning
+    assert confirm_flags([flag], "note", answer("problem"))[0] == [flag]
+
+
+def test_flag_check_sees_the_patients_other_medicines():
+    """An interaction is only a problem given the other drug, which lives outside the plan line."""
+    from services.checker.confirm import build_request
+
+    ev, p = _ev_with_warfarin_ibuprofen()
+    report_flag(
+        ev,
+        "interaction",
+        "warning",
+        "bleeding",
+        "ibuprofen",
+        p["passage_id"],
+        " ".join(p["text"].split()[:10]),
+    )
+    user = build_request(ev.flags[0], "SUBJECTIVE\nTakes warfarin.", "m")["messages"][1]["content"]
+    assert "Takes warfarin." in user

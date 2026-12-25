@@ -1256,51 +1256,9 @@
    "verified": true
   },
   "check": {
-   "flags": [
-    {
-     "kind": "guideline",
-     "severity": "caution",
-     "message": "The plan to use oral steroids for asthma exacerbation aligns with guidelines recommending systemic steroids to improve lung function and shorten recovery time.",
-     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-     "citation": {
-      "source_id": "who-aware:p180:0",
-      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 180",
-      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
-      "url": "https://iris.who.int/handle/10665/365237",
-      "quote": "Systemic steroids are usually recommended (improve lung function and favour faster recovery)"
-     },
-     "calculation": null
-    }
-   ],
-   "dropped": [
-    {
-     "raw": {
-      "kind": "interaction",
-      "severity": "caution",
-      "message": "No drug-drug interactions were found for the specified medications.",
-      "plan_text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
-      "passage_id": "N/A",
-      "quote": "No label passage mentions this pair."
-     },
-     "reason": "passage_id was not returned by any tool in this review"
-    }
-   ],
+   "flags": [],
+   "dropped": [],
    "trace": [
-    {
-     "name": "lookup_interactions",
-     "arguments": {
-      "drug_a": "Ventolin",
-      "drug_b": "Clenil"
-     },
-     "result_summary": "{\"drug_a\": \"albuterol\", \"drug_b\": \"beclomethasone\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
-    },
-    {
-     "name": "search_guideline",
-     "arguments": {
-      "query": "asthma exacerbation oral steroids 5 days"
-     },
-     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p180:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 180\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" Exacerbation of chronic o..."
-    },
     {
      "name": "lookup_interactions",
      "arguments": {
@@ -1328,33 +1286,9 @@
     {
      "name": "search_guideline",
      "arguments": {
-      "query": "asthma exacerbation oral steroids duration"
+      "query": "asthma exacerbation oral steroids guideline"
      },
      "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" No antibiotic care The co..."
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "interaction",
-      "message": "No drug-drug interactions were found for the specified medications.",
-      "passage_id": "N/A",
-      "plan_text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
-      "quote": "No label passage mentions this pair.",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
-    },
-    {
-     "name": "report_flag",
-     "arguments": {
-      "kind": "guideline",
-      "message": "The plan to use oral steroids for asthma exacerbation aligns with guidelines recommending systemic steroids to improve lung function and shorten recovery time.",
-      "passage_id": "who-aware:p180:0",
-      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
-      "quote": "Systemic steroids are usually recommended (improve lung function and favour faster recovery)",
-      "severity": "caution"
-     },
-     "result_summary": "{\"accepted\": true}"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -1369,8 +1303,8 @@
   "metrics": {
    "sentences": 24,
    "unsupported_share": 0.0,
-   "flags": 1,
-   "dropped_uncited_flags": 1
+   "flags": 0,
+   "dropped_uncited_flags": 0
   }
  },
  "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n"

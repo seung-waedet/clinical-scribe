@@ -64,8 +64,8 @@ to what was just said.
 **1:40 – 2:00. How well it works.**
 Open `/results`. Say: "Measured on public data, not hand-picked: speech-to-text error about 13% on UK
 consultations and 15% on Nigerian-accented ones. On 30 test plans written for this project, with 20 known problems, each
-run three times, the checker found 58 of the 60 chances, 60 of its 63 flags were right, and it never
-flagged a clean plan. Every number is regenerated from saved outputs."
+run three times, the checker found 56 of the 60 chances, 58 of its 59 flags were right, and it raised
+one wrong flag in 30 runs on clean plans. Every number is regenerated from saved outputs."
 
 Then ask: "Where in your own work would a check like this save you time, and what would it need to
 get right for you to trust it?"

@@ -25,19 +25,22 @@ SCHEMA = {
     "x-guidance": {"whitespace_pattern": "[\\x20\\x0A]{0,12}"},
 }
 SYSTEM_PROMPT = """You review a warning raised about one line of a clinical plan. You are given \
-the plan line and a passage quoted from a drug label or a guideline. Answer:
+the whole note (so you know the patient's other medicines and conditions), the plan line, and a \
+passage quoted from a drug label or a guideline. Answer:
 
-- problem: the passage warns against what the plan does, or recommends something different from \
-it (a different drug, dose, duration, or a caution that applies to this patient).
+- problem: the passage warns against what the plan does for this patient (for example an \
+interaction with a medicine the note says they take), or recommends something different from it \
+(a different drug, dose or duration).
 - no_problem: the passage agrees with the plan, or is not about it.
 - unclear: you cannot tell from these words.
 
 Return JSON only."""
 
 
-def build_request(flag: Flag, model: str, seed: int = 0) -> dict:
+def build_request(flag: Flag, note_text: str, model: str, seed: int = 0) -> dict:
     user = (
-        f"Plan line: {flag.plan_text}\n\nQuoted passage ({flag.citation.source_title}): {flag.citation.quote}"
+        f"Note:\n{note_text}\n\nPlan line: {flag.plan_text}\n\n"
+        f"Quoted passage ({flag.citation.source_title}): {flag.citation.quote}"
     )
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
     schema = {"type": "json_schema", "json_schema": {"name": "flag_check", "schema": SCHEMA}}
@@ -55,7 +58,7 @@ def _answer(raw: str) -> str | None:
 
 
 def confirm_flags(
-    flags: list[Flag], client: ChatClient, seed: int = 0
+    flags: list[Flag], note_text: str, client: ChatClient, seed: int = 0
 ) -> tuple[list[Flag], list[DroppedFlag]]:
     """Flags kept, and the ones dropped with the reason. Only a clear "no_problem" drops a flag; "unclear"
     or an unreadable answer keeps it, because it already passed the citation rule and hiding a real
@@ -63,7 +66,7 @@ def confirm_flags(
     to_check = [f for f in flags if f.kind != "dose"]
 
     def one(flag: Flag) -> tuple[Flag, str | None]:
-        choice = client.chat(build_request(flag, client.model, seed))["choices"][0]
+        choice = client.chat(build_request(flag, note_text, client.model, seed))["choices"][0]
         return flag, _answer(choice["message"]["content"] or "")
 
     with ThreadPoolExecutor(WORKERS) as pool:
