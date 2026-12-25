@@ -156,7 +156,9 @@ guideline and accent data.
 - **The second check is not perfect.** On the labelled set it still passes a relative's history
   written as the patient's ("my dad had a heart attack") and a denial buried in one-microphone
   run-on speech. Its instructions and that set were written together, so it is a development
-  result, not an independent test. On real
+  result, not an independent test; a few lines were modelled on the demo consultations. On the
+  real saved consultations it rarely objects (it marked one line in about 124 as unclear and
+  none as contradicted), so most of its value shows on the labelled set, not yet on real notes. On real
   notes it judges lines only from the few transcript lines around their source, and it cannot
   spot a speech-to-text error the transcript really contains ("coffee cough" for "chesty cough").
 - **The plan flag check trades a little recall for precision.** Asking MedGemma whether each

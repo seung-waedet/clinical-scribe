@@ -31,8 +31,8 @@ a public mock consultation with actors.
 2. In the note, click **"The patient has noticed a small amount of blood in her urine earlier today."**
    The transcript jumps to where the patient says it and highlights it.
 3. Point at an amber line and read the reason under it: "Amber means check this: it only partly
-   matches, a number is missing, or the transcript may say the opposite. Red would mean no source at
-   all. There are none in this note."
+   matches, a number is missing, or the transcript may say the opposite. Red means the checker found no
+   source. There are none in this note."
 4. Scroll to **Plan review**. Read the flag: the WHO antibiotic book recommends nitrofurantoin for
    5 days, and the plan says 3. Say: "It quotes the WHO book word for word, with the page. UK
    guidance (NICE) says 3 days for women, so this is a prompt to think, not an order. It also lists

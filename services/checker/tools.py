@@ -113,8 +113,8 @@ def report_flag(
     raw = {"kind": kind, "severity": severity, "message": message, "plan_text": plan_text,
            "passage_id": passage_id, "quote": quote}  # fmt: skip
 
-    def reject(reason: str) -> dict:
-        ev.dropped.append(DroppedFlag(raw=raw, reason=reason))
+    def reject(reason: str, stage: str = "rule") -> dict:
+        ev.dropped.append(DroppedFlag(raw=raw, reason=reason, stage=stage))
         return {"accepted": False, "reason": reason}
 
     if kind not in ("interaction", "dose", "guideline"):
@@ -128,11 +128,11 @@ def report_flag(
         return reject("plan_text must be copied from a Plan sentence of the note")
     passage = ev.passages.get(passage_id)
     if passage is None:
-        return reject("passage_id was not returned by any tool in this review")
+        return reject("passage_id was not returned by any tool in this review", "citation")
     if len(words(quote)) < MIN_QUOTE_WORDS:
-        return reject(f"quote must be at least {MIN_QUOTE_WORDS} words copied from the passage")
+        return reject(f"quote must be at least {MIN_QUOTE_WORDS} words copied from the passage", "citation")
     if not contains_verbatim(passage.text, quote):
-        return reject("quote does not appear word for word in that passage")
+        return reject("quote does not appear word for word in that passage", "citation")
     calc = None
     if kind == "dose":
         calc = next((c for c in reversed(ev.calculations) if c.get("name") == "check_daily_dose"), None)

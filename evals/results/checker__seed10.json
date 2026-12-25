@@ -2157,7 +2157,8 @@
      "passage_id": "fda:0387bfaa:dosage_and_administration:1",
      "quote": "Do not exceed 3200 mg total daily dose. If gastrointestinal complaints occur, administer ibuprofen tablets with meals or milk. Rheumatoid arthritis and osteoarthritis, including flare-ups of chronic disease: Suggested Dosage: 1200 mg to 3200 mg daily (400 mg, 600 mg or 800 mg tid or qid). Individual patients may show a better response to 3200 mg daily, as compared with 2400 mg, although in well-controlled clinical trials patients on 3200 mg did not show a better mean response in terms of efficac ..."
     },
-    "reason": "check_dose found the dose within the label maximum; no dose flag"
+    "reason": "check_dose found the dose within the label maximum; no dose flag",
+    "stage": "rule"
    }
   ],
   "trace": [

@@ -101,7 +101,7 @@ class DroppedFlag(BaseModel):
 
     raw: dict
     reason: str
-    stage: Literal["citation", "second_check"] = "citation"
+    stage: Literal["citation", "rule", "second_check"] = "citation"  # quote check / other rule / confirm
 
 
 class ToolCallRecord(BaseModel):

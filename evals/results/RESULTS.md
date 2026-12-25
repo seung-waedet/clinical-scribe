@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-25 10:58 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-25 11:11 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -53,7 +53,8 @@ These plans were also used to choose the two-run merge and the flag check: a dev
 - Precision: 0.983 (58/59 flags correct; per seed 0.952 to 1.0)
 - Recall: 0.933 (56/60 known problems found; per seed 0.9 to 0.95)
 - Clean plans with no false flag: 29/30
-- Flags rejected by the citation rule (missing or wrong quote): 8
+- Flags rejected by the citation rule (missing or wrong quote): 7
+- Flags rejected by another checker rule (e.g. dose within the label maximum): 1
 - Flags dropped by the second check (quote shows no problem): 5
 - interaction: 32/33 found
 - dose: 18/18 found

@@ -10,7 +10,7 @@ const SECTIONS = [
 const STATUS_LABEL = {
   supported: "Source linked",
   weak: "Check source",
-  unsupported: "No source found",
+  unsupported: "No source found by the checker",
 };
 const FLAG_ICON = { warning: "alert-octagon", caution: "alert-triangle", info: "info" };
 const KIND_LABEL = { interaction: "Interaction", dose: "Dose", guideline: "Guideline fit" };
@@ -110,7 +110,7 @@ function renderNote(note, metrics) {
           class: `sent ${s.status}`,
           tabindex: linked ? "0" : "-1",
           role: linked ? "button" : null,
-          "aria-label": linked ? `${s.text}. ${STATUS_LABEL[s.status]}. Show source lines.` : `${s.text}. No source found in the transcript.`,
+          "aria-label": linked ? `${s.text}. ${STATUS_LABEL[s.status]}. Show source lines.` : `${s.text}. The checker found no source in the transcript.`,
           onclick: linked ? select : null,
           onkeydown: linked ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } } : null,
         },
@@ -127,12 +127,12 @@ function renderNote(note, metrics) {
 
 /* Why a line is amber, in words a reader can act on. */
 function weakReason(s) {
-  if (s.verdict === "contradicted") return "A second check reads the transcript as saying otherwise. Check the source.";
+  if (s.verdict === "contradicted") return "MedGemma reads the transcript as saying otherwise. Check the source.";
   if (s.negation_conflicts.length && s.verdict === "supported")
-    return "The word check saw a nearby \u201cno\u201d; the second check read the line as consistent. Check if unsure.";
+    return "A \u201cno\u201d nearby may belong to another question. Glance at the source.";
   if (s.negation_conflicts.length) return "The transcript may say the opposite. Check the source.";
   if (s.missing_numbers.length) return `Number not found in the transcript: ${s.missing_numbers.join(", ")}.`;
-  if (s.verdict === "unclear") return "A second check could not confirm this from what was said.";
+  if (s.verdict === "unclear") return "MedGemma could not confirm this from what was said.";
   return "Only partly matches what was said.";
 }
 
@@ -152,6 +152,20 @@ function stepText(t) {
   return text;
 }
 
+const DROP_TEXT = {
+  citation: (n) => `${n} rejected for a missing or wrong quote`,
+  rule: (n) => `${n} rejected by a checker rule`,
+  second_check: (n) => `${n} dropped because the quote showed no problem`,
+};
+
+function droppedSummary(dropped) {
+  const parts = Object.entries(DROP_TEXT)
+    .map(([stage, text]) => [dropped.filter((d) => (d.stage || "citation") === stage).length, text])
+    .filter(([n]) => n)
+    .map(([n, text]) => text(n));
+  return parts.length ? `; flags not shown: ${parts.join(", ")}` : "";
+}
+
 /* Plan review */
 function renderReview(check) {
   const box = $("#review");
@@ -167,7 +181,7 @@ function renderReview(check) {
       checked.length ? "No cited problems found in what it could check." : "Nothing in the plan was checked against a drug label."));
   }
   if (checked.length) box.append(el("p", { class: "coverage" }, `Labels read: ${checked.join(", ")}.`));
-  if (unknown.length) box.append(el("p", { class: "coverage" }, `Could not check (no FDA label found): ${unknown.join(", ")}.`));
+  if (unknown.length) box.append(el("p", { class: "coverage" }, `Not checked, no drug label matches this name: ${unknown.join(", ")}.`));
   for (const f of check.flags) {
     const calc = f.calculation
       ? el("p", { class: "calc" },
@@ -184,13 +198,12 @@ function renderReview(check) {
           `. ${f.citation.licence}`))
     );
   }
-  const steps = check.trace.length;
+  // A repeated report of a problem already flagged adds nothing for the reader.
+  const shown = check.trace.filter((t) => !/already flagged/.test(t.result_summary || ""));
   box.append(
     el("details", { class: "trace" },
-      el("summary", {}, `How the checker worked: ${steps} steps, ` +
-        `${check.dropped.filter((d) => d.stage !== "second_check").length} flags rejected for a missing or wrong quote, ` +
-        `${check.dropped.filter((d) => d.stage === "second_check").length} dropped because the quote showed no problem`),
-      el("ol", {}, check.trace.map((t) => el("li", {}, stepText(t))),
+      el("summary", {}, `How the checker worked: ${shown.length} steps` + droppedSummary(check.dropped)),
+      el("ol", {}, shown.map((t) => el("li", {}, stepText(t))),
         check.dropped.map((d) => el("li", {}, `${d.stage === "second_check" ? "Dropped" : "Rejected"}: ${d.raw.message || "flag"}: ${d.reason}`))))
   );
   refreshIcons();

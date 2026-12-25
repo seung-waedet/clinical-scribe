@@ -31,7 +31,7 @@
     <p id="detector"></p>
 
     <h3>A second check by MedGemma</h3>
-    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be. The check's instructions and these lines were written together, so treat this as a development result, not an independent test.</p>
+    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be. The check's instructions and these lines were written together, and some lines were modelled on the demo consultations, so treat this as a development result, not an independent test. On the real saved consultations the check rarely objects.</p>
     <div class="table-wrap"><table id="verify"><thead><tr><th>Check</th><th class="num">Wrong lines shown as backed (lower is better)</th><th class="num">Right lines shown as backed (higher is better)</th></tr></thead><tbody></tbody></table></div>
 
     <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
@@ -95,13 +95,15 @@
         document.getElementById("checker-intro").textContent =
           `${c.n_cases} hand-written plans: ${parts.join(", ")}, and ${c.clean_plans / c.n_seeds} with nothing wrong, ` +
           `each checked with ${c.n_seeds} different random seeds (counts below are pooled across seeds). ` +
-          "A flag only counts if its quote matches the cited source word for word.";
+          "A flag only counts if its quote matches the cited source word for word. These plans were also used " +
+          "while building the checker, so treat the numbers as a development result, not an independent test.";
         const range = ([a, b]) => (a === b ? "same on every seed" : `${pct(a)} to ${pct(b)} by seed`);
         [["Precision: flags that were right", `${pct(c.precision)} (${c.flags_correct} of ${c.flags_raised}; ${range(c.precision_range)})`],
          ["Recall: known problems found", `${pct(c.recall)} (${c.issues_found} of ${c.expected_issues}; ${range(c.recall_range)})`],
          ["Clean plans left alone", `${c.clean_plans_without_flags} of ${c.clean_plans} runs (${c.clean_plans / c.n_seeds} plans, ${c.n_seeds} runs each)`],
          ...Object.entries(c.per_kind).map(([k, v]) => [`Found: ${k}`, `${v.found} of ${v.expected}`]),
          ["Flags rejected for a missing or wrong quote", `${c.dropped_uncited}`],
+         ["Flags rejected by another checker rule", `${c.dropped_rule ?? 0}`],
          ["Flags dropped because the quote showed no problem", `${c.dropped_second_check ?? 0}`]]
           .forEach(([a, b]) => ck.append(row([[a], [b, 1]])));
       } else {

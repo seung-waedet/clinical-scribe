@@ -314,3 +314,18 @@ def test_flag_check_sees_the_patients_other_medicines():
     )
     user = build_request(ev.flags[0], "SUBJECTIVE\nTakes warfarin.", "m")["messages"][1]["content"]
     assert "Takes warfarin." in user
+
+
+def test_rejections_record_why_they_were_not_shown():
+    ev, p = _ev_with_warfarin_ibuprofen()
+    report_flag(
+        ev,
+        "interaction",
+        "warning",
+        "x",
+        "y",
+        p["passage_id"],
+        "warfarin is completely safe with ibuprofen always",
+    )
+    report_flag(ev, "interaction", "info", "x", "y", p["passage_id"], p["text"][:80])
+    assert [d.stage for d in ev.dropped] == ["citation", "rule"]

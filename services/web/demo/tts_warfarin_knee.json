@@ -221,7 +221,7 @@
       "quote": "Suggested Dosage: 1200 mg to 3200 mg daily (400 mg, 600 mg or 800 mg tid or qid)."
      },
      "reason": "check_dose found the dose within the label maximum; no dose flag",
-     "stage": "citation"
+     "stage": "rule"
     }
    ],
    "trace": [

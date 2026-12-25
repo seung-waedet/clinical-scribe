@@ -136,7 +136,7 @@ def checker_table() -> dict | None:
         per_seed.append(score_checker(cases, results))
     pooled = {k: sum(s[k] for s in per_seed) for k in
               ("flags_raised", "flags_correct", "expected_issues", "issues_found", "clean_plans",
-               "clean_plans_without_flags", "dropped_uncited", "dropped_second_check")}  # fmt: skip
+               "clean_plans_without_flags", "dropped_uncited", "dropped_rule", "dropped_second_check")}  # fmt: skip
     pooled["precision"] = (
         round(pooled["flags_correct"] / pooled["flags_raised"], 3) if pooled["flags_raised"] else None
     )
@@ -239,6 +239,7 @@ def _md(data: dict) -> str:
             f"- Flags rejected by the citation rule (missing or wrong quote): {c['dropped_uncited']}"
         )
         lines.append(
+            f"- Flags rejected by another checker rule (e.g. dose within the label maximum): {c['dropped_rule']}\n"
             f"- Flags dropped by the second check (quote shows no problem): {c['dropped_second_check']}"
         )
         for k, v in c["per_kind"].items():
