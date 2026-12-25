@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 13:35 UTC",
+ "generated": "2026-12-25 09:56 UTC",
  "asr": [
   {
    "dataset": "afrispeech_dialog",
@@ -232,36 +232,36 @@
   {
    "dataset": "aci",
    "n": 40,
-   "errors": 1,
-   "retried": 2,
+   "errors": 0,
+   "retried": 1,
    "rouge": {
-    "rouge1": 0.5157,
-    "rouge2": 0.2255,
-    "rougeLsum": 0.482
+    "rouge1": 0.5235,
+    "rouge2": 0.2287,
+    "rougeLsum": 0.4891
    },
-   "sentences": 1277,
-   "unsupported_share": 0.0102,
-   "unsupported_sentences": 13,
-   "weak_sentences": 199,
-   "plan_sentences": 301,
-   "mean_seconds": 36.4
+   "sentences": 1359,
+   "unsupported_share": 0.0116,
+   "unsupported_sentences": 18,
+   "weak_sentences": 225,
+   "plan_sentences": 327,
+   "mean_seconds": 80.9
   },
   {
    "dataset": "primock57",
    "n": 57,
-   "errors": 0,
-   "retried": 3,
+   "errors": 1,
+   "retried": 0,
    "rouge": {
-    "rouge1": 0.3065,
+    "rouge1": 0.3046,
     "rouge2": 0.0694,
-    "rougeLsum": 0.2903
+    "rougeLsum": 0.288
    },
-   "sentences": 1684,
-   "unsupported_share": 0.0054,
-   "unsupported_sentences": 8,
-   "weak_sentences": 392,
-   "plan_sentences": 345,
-   "mean_seconds": 56.0
+   "sentences": 1653,
+   "unsupported_share": 0.0036,
+   "unsupported_sentences": 6,
+   "weak_sentences": 381,
+   "plan_sentences": 343,
+   "mean_seconds": 51.2
   }
  ],
  "detector": {
@@ -1026,6 +1026,47 @@
    }
   ],
   "errors": []
+ },
+ "verify": {
+  "n_seeds": 3,
+  "n_cases": 32,
+  "unverified": 0,
+  "words_only_bad_green": [
+   30,
+   48
+  ],
+  "words_only_bad_range": [
+   10,
+   10
+  ],
+  "words_only_good_green": [
+   33,
+   48
+  ],
+  "words_only_good_range": [
+   11,
+   11
+  ],
+  "with_check_bad_green": [
+   6,
+   48
+  ],
+  "with_check_bad_range": [
+   2,
+   2
+  ],
+  "with_check_good_green": [
+   33,
+   48
+  ],
+  "with_check_good_range": [
+   11,
+   11
+  ],
+  "still_green_bad": [
+   "family",
+   "q-iv-1mic"
+  ]
  },
  "pending": [
   "WER: AfriSpeech-200, clinical clips, Nigerian speakers (dataset is gated; waiting for access approval on Hugging Face, so AfriSpeech-Dialog is the Nigerian-accent headline)"

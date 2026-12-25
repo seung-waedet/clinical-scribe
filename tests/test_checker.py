@@ -277,3 +277,22 @@ def test_coverage_ignores_names_the_note_never_mentions(monkeypatch):
     ev = Evidence(note_text="Plan: examine the patient. Drinks alcohol socially.")
     lookup_interactions(ev, "alcohol", "unknown")
     assert "unknown" not in ev.unknown
+
+
+def test_a_flag_whose_quote_agrees_with_the_plan_is_dropped():
+    """A real quote that supports the plan ("steroids are recommended") is not a problem."""
+    from services.checker.confirm import confirm_flags
+
+    ev, p = _ev_with_warfarin_ibuprofen()
+    quote = " ".join(p["text"].split()[:10])
+    report_flag(ev, "interaction", "warning", "bleeding", "ibuprofen", p["passage_id"], quote)
+    flag = ev.flags[0]
+    dose = flag.model_copy(update={"kind": "dose"})
+
+    def answer(word):
+        return ScriptedChatClient(lambda _r: text_response(json.dumps({"answer": word})))
+
+    kept, dropped = confirm_flags([flag, dose], answer("no_problem"))
+    assert kept == [dose] and len(dropped) == 1  # dose flags rest on code arithmetic, not checked
+    assert confirm_flags([flag], answer("unclear"))[0] == [flag]  # unsure keeps the warning
+    assert confirm_flags([flag], answer("problem"))[0] == [flag]

@@ -786,7 +786,8 @@
       "S10",
       "S12"
      ],
-     "quote": "my chest has been feeling really tight"
+     "quote": "my chest has been feeling really tight",
+     "verdict": "supported"
     },
     {
      "id": "N2",
@@ -803,7 +804,8 @@
      "draft_segment_ids": [
       "S16"
      ],
-     "quote": "a little bit short of breath not too bad"
+     "quote": "a little bit short of breath not too bad",
+     "verdict": "supported"
     },
     {
      "id": "N3",
@@ -820,7 +822,8 @@
      "draft_segment_ids": [
       "S18"
      ],
-     "quote": "i'm feeling a bit wheezy as well there's coffee coughing"
+     "quote": "i'm feeling a bit wheezy as well there's coffee coughing",
+     "verdict": "supported"
     },
     {
      "id": "N4",
@@ -837,7 +840,8 @@
      "draft_segment_ids": [
       "S21"
      ],
-     "quote": "I had a cold last week and it's not as bad as it was"
+     "quote": "I had a cold last week and it's not as bad as it was",
+     "verdict": "supported"
     },
     {
      "id": "N5",
@@ -854,7 +858,8 @@
      "draft_segment_ids": [
       "S23"
      ],
-     "quote": "I mean, I feel worse, but the runny nose isn't as bad anymore"
+     "quote": "I mean, I feel worse, but the runny nose isn't as bad anymore",
+     "verdict": "supported"
     },
     {
      "id": "N6",
@@ -873,7 +878,8 @@
       "S29",
       "S30"
      ],
-     "quote": "Yeah, yeah, I have asthma. I've had it for a while now"
+     "quote": "Yeah, yeah, I have asthma. I've had it for a while now",
+     "verdict": "supported"
     },
     {
      "id": "N7",
@@ -890,7 +896,8 @@
      "draft_segment_ids": [
       "S32"
      ],
-     "quote": "Ventolin, it's called salbutamol, I got that one, and then I have a steroid"
+     "quote": "Ventolin, it's called salbutamol, I got that one, and then I have a steroid",
+     "verdict": "supported"
     },
     {
      "id": "N8",
@@ -913,7 +920,8 @@
       "S38",
       "S40"
      ],
-     "quote": "I haven't really in the past week, because, they ran out"
+     "quote": "I haven't really in the past week, because, they ran out",
+     "verdict": "supported"
     },
     {
      "id": "N9",
@@ -932,7 +940,8 @@
      "draft_segment_ids": [
       "S43"
      ],
-     "quote": "no not allergic to anything just like just the dust and stuff"
+     "quote": "no not allergic to anything just like just the dust and stuff",
+     "verdict": "supported"
     },
     {
      "id": "N10",
@@ -949,7 +958,8 @@
      "draft_segment_ids": [
       "S45"
      ],
-     "quote": "my mom has eczema and my dad has asthma"
+     "quote": "my mom has eczema and my dad has asthma",
+     "verdict": "supported"
     },
     {
      "id": "N11",
@@ -970,7 +980,8 @@
       "S60",
       "S63"
      ],
-     "quote": "when i was in high school i had to have a tube put down my throat"
+     "quote": "when i was in high school i had to have a tube put down my throat",
+     "verdict": "supported"
     },
     {
      "id": "N12",
@@ -992,7 +1003,8 @@
       "S53",
       "S54"
      ],
-     "quote": "No, not really pain. It's more like tight"
+     "quote": "No, not really pain. It's more like tight",
+     "verdict": "supported"
     },
     {
      "id": "N13",
@@ -1011,7 +1023,8 @@
       "S62",
       "S72"
      ],
-     "quote": "I'm definitely not short of breath at rest"
+     "quote": "I'm definitely not short of breath at rest",
+     "verdict": "supported"
     },
     {
      "id": "N14",
@@ -1030,7 +1043,8 @@
      "draft_segment_ids": [
       "S13"
      ],
-     "quote": "so it makes you 26"
+     "quote": "so it makes you 26",
+     "verdict": "supported"
     },
     {
      "id": "N15",
@@ -1053,7 +1067,8 @@
       "S50",
       "S51"
      ],
-     "quote": "you've got this this so you've still got symptoms of a cold"
+     "quote": "you've got this this so you've still got symptoms of a cold",
+     "verdict": "supported"
     },
     {
      "id": "N16",
@@ -1074,7 +1089,8 @@
       "S50",
       "S51"
      ],
-     "quote": "you've got wheezy with a cough, and it's non -productive cough"
+     "quote": "you've got wheezy with a cough, and it's non -productive cough",
+     "verdict": "supported"
     },
     {
      "id": "N17",
@@ -1097,7 +1113,8 @@
       "S81",
       "S91"
      ],
-     "quote": "give you a prescription for some more of the inhalers"
+     "quote": "give you a prescription for some more of the inhalers",
+     "verdict": "supported"
     },
     {
      "id": "N18",
@@ -1116,7 +1133,8 @@
       "S80",
       "S81"
      ],
-     "quote": "give you a dose of steroids so this is these are tablets"
+     "quote": "give you a dose of steroids so this is these are tablets",
+     "verdict": "supported"
     },
     {
      "id": "N19",
@@ -1133,7 +1151,8 @@
      "draft_segment_ids": [
       "S81"
      ],
-     "quote": "two tablets in the morning and that should just dampen down your asthmatic response"
+     "quote": "two tablets in the morning and that should just dampen down your asthmatic response",
+     "verdict": "supported"
     },
     {
      "id": "N20",
@@ -1154,7 +1173,8 @@
       "S95",
       "S99"
      ],
-     "quote": "send you some prescriptions for your inhalers are ongoing"
+     "quote": "send you some prescriptions for your inhalers are ongoing",
+     "verdict": "supported"
     },
     {
      "id": "N21",
@@ -1173,7 +1193,8 @@
       "S91",
       "S92"
      ],
-     "quote": "you can use the Clinomodulate in the morning with Ventolin as a PRN"
+     "quote": "you can use the Clinomodulate in the morning with Ventolin as a PRN",
+     "verdict": "supported"
     },
     {
      "id": "N22",
@@ -1190,7 +1211,8 @@
      "draft_segment_ids": [
       "S94"
      ],
-     "quote": "if you should start to use the Ventolin more than every three hours at any time"
+     "quote": "if you should start to use the Ventolin more than every three hours at any time",
+     "verdict": "supported"
     },
     {
      "id": "N23",
@@ -1207,7 +1229,8 @@
      "draft_segment_ids": [
       "S103"
      ],
-     "quote": "you can self -certify for seven days"
+     "quote": "you can self -certify for seven days",
+     "verdict": "supported"
     },
     {
      "id": "N24",
@@ -1224,16 +1247,60 @@
      "draft_segment_ids": [
       "S105"
      ],
-     "quote": "any deterioration your symptoms like worsening shortness of breath"
+     "quote": "any deterioration your symptoms like worsening shortness of breath",
+     "verdict": "supported"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
-   "attempts": 1
+   "attempts": 1,
+   "verified": true
   },
   "check": {
-   "flags": [],
-   "dropped": [],
+   "flags": [
+    {
+     "kind": "guideline",
+     "severity": "caution",
+     "message": "The plan to use oral steroids for asthma exacerbation aligns with guidelines recommending systemic steroids to improve lung function and shorten recovery time.",
+     "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+     "citation": {
+      "source_id": "who-aware:p180:0",
+      "source_title": "WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 180",
+      "licence": "CC BY-NC-SA 3.0 IGO (World Health Organization)",
+      "url": "https://iris.who.int/handle/10665/365237",
+      "quote": "Systemic steroids are usually recommended (improve lung function and favour faster recovery)"
+     },
+     "calculation": null
+    }
+   ],
+   "dropped": [
+    {
+     "raw": {
+      "kind": "interaction",
+      "severity": "caution",
+      "message": "No drug-drug interactions were found for the specified medications.",
+      "plan_text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
+      "passage_id": "N/A",
+      "quote": "No label passage mentions this pair."
+     },
+     "reason": "passage_id was not returned by any tool in this review"
+    }
+   ],
    "trace": [
+    {
+     "name": "lookup_interactions",
+     "arguments": {
+      "drug_a": "Ventolin",
+      "drug_b": "Clenil"
+     },
+     "result_summary": "{\"drug_a\": \"albuterol\", \"drug_b\": \"beclomethasone\", \"passages\": [], \"note\": \"No label passage mentions this pair.\"}"
+    },
+    {
+     "name": "search_guideline",
+     "arguments": {
+      "query": "asthma exacerbation oral steroids 5 days"
+     },
+     "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p180:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 180\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" Exacerbation of chronic o..."
+    },
     {
      "name": "lookup_interactions",
      "arguments": {
@@ -1261,9 +1328,33 @@
     {
      "name": "search_guideline",
      "arguments": {
-      "query": "asthma exacerbation oral steroids"
+      "query": "asthma exacerbation oral steroids duration"
      },
      "result_summary": "{\"passages\": [{\"passage_id\": \"who-aware:p183:0\", \"source\": \"WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022, 13. Exacerbation of chronic obstructive pulmonary disease, PDF page 183\", \"section\": \"13. Exacerbation of chronic obstructive pulmonary disease\", \"text\": \" No antibiotic care The co..."
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "interaction",
+      "message": "No drug-drug interactions were found for the specified medications.",
+      "passage_id": "N/A",
+      "plan_text": "The doctor will prescribe more Ventolin and Clenil inhalers.",
+      "quote": "No label passage mentions this pair.",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": false, \"reason\": \"passage_id was not returned by any tool in this review\"}"
+    },
+    {
+     "name": "report_flag",
+     "arguments": {
+      "kind": "guideline",
+      "message": "The plan to use oral steroids for asthma exacerbation aligns with guidelines recommending systemic steroids to improve lung function and shorten recovery time.",
+      "passage_id": "who-aware:p180:0",
+      "plan_text": "The doctor will prescribe a five-day course of oral steroids.",
+      "quote": "Systemic steroids are usually recommended (improve lung function and favour faster recovery)",
+      "severity": "caution"
+     },
+     "result_summary": "{\"accepted\": true}"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
@@ -1278,8 +1369,8 @@
   "metrics": {
    "sentences": 24,
    "unsupported_share": 0.0,
-   "flags": 0,
-   "dropped_uncited_flags": 0
+   "flags": 1,
+   "dropped_uncited_flags": 1
   }
  },
  "reference_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n"

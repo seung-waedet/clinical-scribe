@@ -36,6 +36,9 @@ class Transcript(BaseModel):
         return {s.id: s for s in self.segments}
 
 
+Verdict = Literal["supported", "contradicted", "unclear"]
+
+
 class NoteSentence(BaseModel):
     id: str
     section: Section
@@ -50,12 +53,16 @@ class NoteSentence(BaseModel):
     # (scribe.linker.relink) when the source checker changes, without calling the model again.
     draft_segment_ids: list[str] = Field(default_factory=list)
     quote: str = ""
+    # MedGemma's second check of the line against its speaker-labelled source (scribe.verify).
+    # None = not checked. It can only lower a line from supported to weak, never raise one.
+    verdict: Verdict | None = None
 
 
 class Note(BaseModel):
     sentences: list[NoteSentence]
     model: str
     attempts: int = 1  # >1 means the first draft was cut off or unreadable and was regenerated
+    verified: bool = False  # the second check ran and returned a verdict for every linked line
 
     def section(self, section: Section) -> list[NoteSentence]:
         return [s for s in self.sentences if s.section == section]

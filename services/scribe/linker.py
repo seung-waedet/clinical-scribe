@@ -19,7 +19,7 @@ visibly flagged.
 
 from dataclasses import dataclass
 
-from contracts import Note, NoteSentence, Section, SupportStatus, Transcript
+from contracts import Note, NoteSentence, Section, SupportStatus, Transcript, Verdict
 from services.scribe.text import (
     UTTERANCE_SEP,
     contains_verbatim,
@@ -151,6 +151,28 @@ def unsupported_share(note: Note) -> float:
 
 
 def relink(note: Note, transcript: Transcript) -> Note:
-    """Score a saved note again with the current linker, from the model's own draft fields."""
+    """Score a saved note again with the current linker, from the model's own draft fields.
+
+    Stored second-check verdicts are applied again, so re-scoring never needs the model.
+    """
     drafts = [DraftSentence(s.section, s.text, tuple(s.draft_segment_ids), s.quote) for s in note.sentences]
-    return link(drafts, transcript, note.model).model_copy(update={"attempts": note.attempts})
+    fresh = link(drafts, transcript, note.model).model_copy(update={"attempts": note.attempts})
+    if not note.verified:
+        return fresh
+    return apply_verdicts(fresh, {s.id: s.verdict for s in note.sentences if s.verdict})
+
+
+def apply_verdicts(note: Note, verdicts: dict[str, Verdict]) -> Note:
+    """Record the second check. A line stays green only if the check agrees; it never turns a line green.
+
+    The note counts as verified when every line that has a source got a verdict.
+    """
+    out = []
+    for s in note.sentences:
+        verdict = verdicts.get(s.id) if s.segment_ids else None  # red lines were never checked
+        status = s.status
+        if status == SupportStatus.SUPPORTED and verdict in ("contradicted", "unclear"):
+            status = SupportStatus.WEAK
+        out.append(s.model_copy(update={"verdict": verdict, "status": status}))
+    linked = [s.id for s in note.sentences if s.segment_ids]
+    return note.model_copy(update={"sentences": out, "verified": all(i in verdicts for i in linked)})

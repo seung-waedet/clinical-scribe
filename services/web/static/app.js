@@ -126,8 +126,10 @@ function renderNote(note, metrics) {
 
 /* Why a line is amber, in words a reader can act on. */
 function weakReason(s) {
+  if (s.verdict === "contradicted") return "A second check reads the transcript as saying otherwise. Check the source.";
   if (s.negation_conflicts.length) return "The transcript may say the opposite. Check the source.";
   if (s.missing_numbers.length) return `Number not found in the transcript: ${s.missing_numbers.join(", ")}.`;
+  if (s.verdict === "unclear") return "A second check could not confirm this from what was said.";
   return "Only partly matches what was said.";
 }
 

@@ -1,6 +1,6 @@
 # Results
 
-Generated 2026-12-24 13:35 UTC. Regenerate with `uv run python -m evals.report`.
+Generated 2026-12-25 09:56 UTC. Regenerate with `uv run python -m evals.report`.
 
 ## Speech-to-text word error rate (lower is better)
 
@@ -30,10 +30,20 @@ Generated 2026-12-24 13:35 UTC. Regenerate with `uv run python -m evals.report`.
 
 | Dataset | Notes | Retried | ROUGE-1 | ROUGE-2 | ROUGE-Lsum | Lines with no source | Weak lines | Mean seconds |
 |---|---|---|---|---|---|---|---|---|
-| aci | 39/40 | 2 | 0.516 | 0.226 | 0.482 | 1.0% (13/1277) | 199 | 36.4 |
-| primock57 | 57/57 | 3 | 0.306 | 0.069 | 0.290 | 0.5% (8/1684) | 392 | 56.0 |
+| aci | 40/40 | 1 | 0.523 | 0.229 | 0.489 | 1.2% (18/1359) | 225 | 80.9 |
+| primock57 | 56/57 | 0 | 0.305 | 0.069 | 0.288 | 0.4% (6/1653) | 381 | 51.2 |
 
 Source-check sanity test (57 doctor-written PriMock57 notes): 16.6% of lines unsupported against their own consultation, 58.0% against a different one.
+
+## Second check of note lines (32 labelled tricky lines, 3 seeds pooled)
+
+| | Bad lines shown green (lower is better) | Good lines shown green (higher is better) |
+|---|---|---|
+| Word check only | 30/48 | 33/48 |
+| Word check + MedGemma check | 6/48 | 33/48 |
+
+Bad lines still green in at least one run: family, q-iv-1mic.
+Runs where the check returned no usable verdict: 0.
 
 ## Plan checker (hand-made plans with known problems, 3 seeds pooled)
 

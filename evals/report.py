@@ -149,6 +149,29 @@ def checker_table() -> dict | None:
             "rows": [r for s in per_seed for r in s["rows"]], "errors": errors}  # fmt: skip
 
 
+def verify_table() -> dict | None:
+    """Labelled tricky lines: how many end up green with the word check alone, and with the MedGemma check."""
+    paths = sorted(RESULTS.glob("verify__seed*.json"))
+    if not paths:
+        return None
+    runs = [json.loads(p.read_text()) for p in paths]
+
+    def green(mode: str, kind: str, run: dict) -> tuple[int, int]:
+        rows = [r for r in run.values() if r["kind"] == kind]
+        return sum(r[mode] == "supported" for r in rows), len(rows)
+
+    out: dict = {"n_seeds": len(runs), "n_cases": len(runs[0]),
+                 "unverified": sum(not r["verified"] for run in runs for r in run.values())}  # fmt: skip
+    for mode in ("words_only", "with_check"):
+        for kind in ("bad", "good"):
+            per = [green(mode, kind, run) for run in runs]
+            out[f"{mode}_{kind}_green"] = [sum(g for g, _ in per), sum(n for _, n in per)]
+            out[f"{mode}_{kind}_range"] = [min(g for g, _ in per), max(g for g, _ in per)]
+    out["still_green_bad"] = sorted({k for run in runs for k, r in run.items()
+                                     if r["kind"] == "bad" and r["with_check"] == "supported"})  # fmt: skip
+    return out
+
+
 def _md(data: dict) -> str:
     lines = [
         f"# Results\n\nGenerated {data['generated']}. Regenerate with `uv run python -m evals.report`.\n"
@@ -179,6 +202,20 @@ def _md(data: dict) -> str:
     lines.append(f"\nSource-check sanity test ({d['n_notes']} doctor-written PriMock57 notes): "
                  f"{d['own_transcript_unsupported']:.1%} of lines unsupported against their own consultation, "
                  f"{d['other_transcript_unsupported']:.1%} against a different one.\n")  # fmt: skip
+    v = data.get("verify")
+    if v:
+        lines.append(
+            f"## Second check of note lines ({v['n_cases']} labelled tricky lines, {v['n_seeds']} seeds pooled)\n"
+        )
+        lines.append(
+            "| | Bad lines shown green (lower is better) | Good lines shown green (higher is better) |\n|---|---|---|"
+        )
+        for mode, name in (("words_only", "Word check only"), ("with_check", "Word check + MedGemma check")):
+            b, g = v[f"{mode}_bad_green"], v[f"{mode}_good_green"]
+            lines.append(f"| {name} | {b[0]}/{b[1]} | {g[0]}/{g[1]} |")
+        if v["still_green_bad"]:
+            lines.append(f"\nBad lines still green in at least one run: {', '.join(v['still_green_bad'])}.")
+        lines.append(f"Runs where the check returned no usable verdict: {v['unverified']}.\n")
     c = data.get("checker")
     if c:
         lines.append(f"## Plan checker (hand-made plans with known problems, {c['n_seeds']} seeds pooled)\n")
@@ -203,6 +240,7 @@ def main() -> None:
         "notes": notes_table(),
         "detector": detector_check(),
         "checker": checker_table(),
+        "verify": verify_table(),
     }
     have = {(r["dataset"], r["system"]) for r in data["asr"]}
     pending = [f"WER: {DATASET_NAMES[d]} with {SYSTEM_NAMES[s]}"

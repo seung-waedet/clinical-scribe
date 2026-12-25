@@ -30,6 +30,10 @@
     <div class="table-wrap"><table id="notes"><thead><tr><th>Consultations</th><th class="num">Notes</th><th class="num">ROUGE-1</th><th class="num">ROUGE-L</th><th class="num">Lines with no source</th><th class="num">Lines to check</th></tr></thead><tbody></tbody></table></div>
     <p id="detector"></p>
 
+    <h3>A second check by MedGemma</h3>
+    <p>Word overlap cannot tell a doctor's question ("any fevers?") from the patient's answer. So MedGemma also reads each note line next to the transcript lines it came from, with who said them, and says whether they back it. A line stays green only if both checks agree. Tested on <span id="verify-n">labelled</span> tricky lines written for this project: half must not be shown as backed, half should be.</p>
+    <div class="table-wrap"><table id="verify"><thead><tr><th>Check</th><th class="num">Wrong lines shown as backed (lower is better)</th><th class="num">Right lines shown as backed (higher is better)</th></tr></thead><tbody></tbody></table></div>
+
     <h2>3. Does the plan checker catch real problems, and only real ones?</h2>
     <p id="checker-intro">Hand-written plans with known problems, and plans with nothing wrong. A flag only counts if its quote matches the cited source word for word.</p>
     <div class="table-wrap"><table id="checker"><tbody></tbody></table></div>
@@ -74,6 +78,16 @@
         `Sanity test for the source check, no AI involved: lines from ${det.n_notes} doctor-written notes, checked against their own consultation, ` +
         `come out ${pct(det.own_transcript_unsupported)} unsupported; checked against a different patient's consultation, ${pct(det.other_transcript_unsupported)}. ` +
         "Doctors' shorthand is hard to match word for word, so the first number is a floor for human notes, not a target.";
+      const v = d.verify;
+      const vt = document.querySelector("#verify tbody");
+      if (v) {
+        document.getElementById("verify-n").textContent = `${v.n_cases}`;
+        const frac = ([a, b]) => `${a} of ${b}`;
+        [["Word check only", "words_only"], ["Word check and MedGemma check", "with_check"]]
+          .forEach(([name, m]) => vt.append(row([[name], [frac(v[`${m}_bad_green`]), 1], [frac(v[`${m}_good_green`]), 1]])));
+      } else {
+        vt.append(row([["Pending: needs the MedGemma run"]]));
+      }
       const c = d.checker;
       const ck = document.querySelector("#checker tbody");
       if (c) {

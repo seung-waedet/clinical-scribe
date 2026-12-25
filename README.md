@@ -8,8 +8,9 @@ A doctor records or uploads a consultation. The system:
 1. **Transcribes it** with timestamps (Whisper large-v3, or Google's MedASR).
 2. **Writes a SOAP note** (Subjective, Objective, Assessment, Plan) with MedGemma 2. Every note
    line links to the transcript lines it came from. Click a line and its source lights up.
-   Code, not the model, decides whether a line is backed. A line with no source is shown in red.
-   It is never silently kept or dropped.
+   Code decides whether a line is backed by its source words. A line with no source is shown in
+   red. It is never silently kept or dropped. Then MedGemma reads each line next to its source
+   lines, with who said them, as a second check; a line stays green only if both agree.
 3. **Reviews the Plan.** MedGemma 2 calls tools to look up drug interactions and dose limits in
    official FDA drug labels and antibiotic guidance in the WHO AWaRe book. All dose maths
    happens in code. A flag is only shown when its quote matches the source word for word. No
@@ -23,6 +24,7 @@ Results on public data: [evals/results/RESULTS.md](evals/results/RESULTS.md), al
 | Speech-to-text word error, UK mock consultations (PriMock57) | Whisper 12.9%, MedGemma audio 22.3%, MedASR 54.9% |
 | Speech-to-text word error, Nigerian-accented consultations (AfriSpeech-Dialog) | Whisper 15.1%, MedGemma audio 24.2%, MedASR 59.5% |
 | Note lines with no source in the transcript | 0.5% (PriMock57), 1.0% (ACI-Bench) |
+| Note lines that are wrong but reuse the transcript's words (16 labelled lines, 3 runs) | shown as backed: 30 of 48 by the word check alone, 6 of 48 with the MedGemma check; right lines kept: 33 of 48 either way |
 | Plan checker on 30 plans written for this project (20 known problems), each run 3 times | 60 of 63 flags right, 58 of 60 problem-runs found, 0 false flags on clean plans |
 
 Demo: <https://seungwaakpan--clinical-scribe.us-east.modal.run>. The two-minute walkthrough,
@@ -53,7 +55,7 @@ services/
   asr/              speech-to-text on Modal: Whisper + MedGemma audio (modal_app.py),
                     MedASR (medasr_app.py, separate because it is gated)
   llm/              MedGemma 2 E4B behind vLLM on Modal, a private Modal class, no public URL
-  scribe/           note prompt, source linker, end-to-end pipeline
+  scribe/           note prompt, source linker, MedGemma second check, end-to-end pipeline
   checker/          tool-calling agent, FDA labels, WHO guideline search, calculators
     sources/        frozen openFDA label snapshot and WHO AWaRe passages (with licences)
   web/              FastAPI job API + vanilla HTML/CSS/JS page, deployed on Modal
@@ -109,6 +111,7 @@ uv run modal run -m evals.modal_app::asr_sweep   # Whisper decode presets side b
 uv run python -m evals.run_llm_evals notes --dataset primock57
 uv run python -m evals.run_llm_evals notes --dataset aci
 uv run python -m evals.run_llm_evals checker
+uv run python -m evals.run_llm_evals verify                # second check on labelled tricky lines
 uv run python -m evals.report                             # scores everything, writes RESULTS.md
 ```
 
@@ -144,9 +147,9 @@ guideline and accent data.
 - **WHO, not NICE.** Guideline flags come from the WHO AWaRe book. UK practice differs in places
   (NICE NG109: nitrofurantoin for 3 days in non-pregnant women; WHO says 5), so a guideline flag
   is a prompt to check local guidance, not a correction.
-- **Speaker roles are not used yet.** A note line can be backed by the doctor's question rather
-  than the patient's answer when the transcript has no question marks. Such lines are usually
-  marked *check this*, but not always.
+- **The second check is not perfect.** On the labelled set it still passes a relative's history
+  written as the patient's ("my dad had a heart attack") and a denial buried in one-microphone
+  run-on speech. Its prompt was not tuned on that set, so the numbers are not flattered.
 - **US labels.** The FDA paracetamol (acetaminophen) label is an over-the-counter label with a
   lower daily cap than UK practice, so paracetamol has no dose limit on file on purpose.
 - **Recorded audio has one channel.** Speakers are not separated for uploads. The saved

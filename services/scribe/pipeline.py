@@ -7,6 +7,7 @@ from services.checker.agent import check_plan
 from services.llm.client import ChatClient
 from services.scribe.linker import relink, unsupported_share
 from services.scribe.note import write_note
+from services.scribe.verify import verify_note
 
 Progress = Callable[[str], None]
 
@@ -14,6 +15,8 @@ Progress = Callable[[str], None]
 def run(transcript: Transcript, client: ChatClient, progress: Progress = lambda _s: None) -> dict:
     progress("writing note")
     note: Note = write_note(transcript, client)
+    progress("checking note against transcript")
+    note = verify_note(note, transcript, client)
     progress("checking plan")
     check: CheckResult = check_plan(note, client)
     return _result(transcript, note, check)

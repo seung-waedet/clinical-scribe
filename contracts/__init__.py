@@ -12,9 +12,10 @@ from contracts.models import (
     SupportStatus,
     ToolCallRecord,
     Transcript,
+    Verdict,
 )
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"  # 2: NoteSentence.verdict, Note.verified
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -29,4 +30,5 @@ __all__ = [
     "SupportStatus",
     "ToolCallRecord",
     "Transcript",
+    "Verdict",
 ]

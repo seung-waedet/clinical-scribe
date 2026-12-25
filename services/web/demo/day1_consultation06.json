@@ -1000,7 +1000,8 @@
       "S10",
       "S11"
      ],
-     "quote": "I'm contacting you because I've been quite short of breath lately."
+     "quote": "I'm contacting you because I've been quite short of breath lately.",
+     "verdict": "supported"
     },
     {
      "id": "N2",
@@ -1021,7 +1022,8 @@
       "S10",
       "S21"
      ],
-     "quote": "it seems to have been slowly getting worse over the last couple of weeks."
+     "quote": "it seems to have been slowly getting worse over the last couple of weeks.",
+     "verdict": "supported"
     },
     {
      "id": "N3",
@@ -1041,7 +1043,8 @@
      "draft_segment_ids": [
       "S11"
      ],
-     "quote": "now I'm having to sort of sit down and catch my breath"
+     "quote": "now I'm having to sort of sit down and catch my breath",
+     "verdict": "supported"
     },
     {
      "id": "N4",
@@ -1058,7 +1061,8 @@
      "draft_segment_ids": [
       "S13"
      ],
-     "quote": "it's got me worried don't you know what's going on"
+     "quote": "it's got me worried don't you know what's going on",
+     "verdict": "supported"
     },
     {
      "id": "N5",
@@ -1077,7 +1081,8 @@
      "draft_segment_ids": [
       "S16"
      ],
-     "quote": "I've got um heart failure I was told that a"
+     "quote": "I've got um heart failure I was told that a",
+     "verdict": "supported"
     },
     {
      "id": "N6",
@@ -1094,7 +1099,8 @@
      "draft_segment_ids": [
       "S18"
      ],
-     "quote": "I got a bit breathless when I was first diagnosed and put on some that that helped"
+     "quote": "I got a bit breathless when I was first diagnosed and put on some that that helped",
+     "verdict": "supported"
     },
     {
      "id": "N7",
@@ -1111,7 +1117,8 @@
      "draft_segment_ids": [
       "S26"
      ],
-     "quote": "I've got a bit of a dry cough but it's not too troublesome"
+     "quote": "I've got a bit of a dry cough but it's not too troublesome",
+     "verdict": "supported"
     },
     {
      "id": "N8",
@@ -1128,7 +1135,8 @@
      "draft_segment_ids": [
       "S29"
      ],
-     "quote": "i'm feeling a little run down um but otherwise otherwise pretty normal"
+     "quote": "i'm feeling a little run down um but otherwise otherwise pretty normal",
+     "verdict": "supported"
     },
     {
      "id": "N9",
@@ -1151,7 +1159,8 @@
       "S34",
       "S38"
      ],
-     "quote": "I've noticed my ankles have gotten bigger uh ... both ankles yeah it's a bit embarrassing"
+     "quote": "I've noticed my ankles have gotten bigger uh ... both ankles yeah it's a bit embarrassing",
+     "verdict": "supported"
     },
     {
      "id": "N10",
@@ -1172,7 +1181,8 @@
       "S43",
       "S45"
      ],
-     "quote": "no chest pain ... not really ... No"
+     "quote": "no chest pain ... not really ... No",
+     "verdict": "supported"
     },
     {
      "id": "N11",
@@ -1197,7 +1207,8 @@
       "S49",
       "S51"
      ],
-     "quote": "and your water works are you passing urine okay yeah ... I usually pee a lot"
+     "quote": "and your water works are you passing urine okay yeah ... I usually pee a lot",
+     "verdict": "supported"
     },
     {
      "id": "N12",
@@ -1216,7 +1227,8 @@
       "S53",
       "S54"
      ],
-     "quote": "I was told I had like, they called it like a small heart attack about five years ago"
+     "quote": "I was told I had like, they called it like a small heart attack about five years ago",
+     "verdict": "supported"
     },
     {
      "id": "N13",
@@ -1233,7 +1245,8 @@
      "draft_segment_ids": [
       "S59"
      ],
-     "quote": "it seemed it was like more than angina"
+     "quote": "it seemed it was like more than angina",
+     "verdict": "supported"
     },
     {
      "id": "N14",
@@ -1252,7 +1265,8 @@
       "S65",
       "S70"
      ],
-     "quote": "I take something called furosemide i ... yeah i take aspirin"
+     "quote": "I take something called furosemide i ... yeah i take aspirin",
+     "verdict": "supported"
     },
     {
      "id": "N15",
@@ -1271,7 +1285,8 @@
      "draft_segment_ids": [
       "S77"
      ],
-     "quote": "allergies uh"
+     "quote": "allergies uh",
+     "verdict": "supported"
     },
     {
      "id": "N16",
@@ -1290,7 +1305,8 @@
       "S78",
       "S81"
      ],
-     "quote": "my father died of a of a heart attack ... he was um early 60s"
+     "quote": "my father died of a of a heart attack ... he was um early 60s",
+     "verdict": "supported"
     },
     {
      "id": "N17",
@@ -1309,7 +1325,8 @@
       "S84",
       "S87"
      ],
-     "quote": "my mother mother had osteoporosis ... she's still living"
+     "quote": "my mother mother had osteoporosis ... she's still living",
+     "verdict": "supported"
     },
     {
      "id": "N18",
@@ -1330,7 +1347,8 @@
       "S92",
       "S93"
      ],
-     "quote": "i live on my own and i got two cats ... they're called um they're called holly and tim"
+     "quote": "i live on my own and i got two cats ... they're called um they're called holly and tim",
+     "verdict": "supported"
     },
     {
      "id": "N19",
@@ -1347,7 +1365,8 @@
      "draft_segment_ids": [
       "S95"
      ],
-     "quote": "i work part -time as a uh lorry driver"
+     "quote": "i work part -time as a uh lorry driver",
+     "verdict": "supported"
     },
     {
      "id": "N20",
@@ -1367,7 +1386,8 @@
      "draft_segment_ids": [
       "S100"
      ],
-     "quote": "Oh, no, I only take shifts during the day."
+     "quote": "Oh, no, I only take shifts during the day.",
+     "verdict": "supported"
     },
     {
      "id": "N21",
@@ -1388,7 +1408,8 @@
       "S107",
       "S109"
      ],
-     "quote": "it was about a pack a day. Back in the day ... that was a good 25 years."
+     "quote": "it was about a pack a day. Back in the day ... that was a good 25 years.",
+     "verdict": "supported"
     },
     {
      "id": "N22",
@@ -1409,7 +1430,8 @@
       "S103",
       "S112"
      ],
-     "quote": "Not anymore. ... I don't drink alcohol."
+     "quote": "Not anymore. ... I don't drink alcohol.",
+     "verdict": "supported"
     },
     {
      "id": "N23",
@@ -1428,7 +1450,8 @@
       "S114",
       "S116"
      ],
-     "quote": "I try and walk to the shops at least once a day."
+     "quote": "I try and walk to the shops at least once a day.",
+     "verdict": "supported"
     },
     {
      "id": "N24",
@@ -1445,7 +1468,8 @@
      "draft_segment_ids": [
       "S120"
      ],
-     "quote": "having examined you your chest and your saturations and blood pressure all okay"
+     "quote": "having examined you your chest and your saturations and blood pressure all okay",
+     "verdict": "supported"
     },
     {
      "id": "N25",
@@ -1464,7 +1488,8 @@
       "S117",
       "S118"
      ],
-     "quote": "i wonder whether you've had a flare -up of your heart failure sir"
+     "quote": "i wonder whether you've had a flare -up of your heart failure sir",
+     "verdict": "supported"
     },
     {
      "id": "N26",
@@ -1483,7 +1508,8 @@
       "S120",
       "S121"
      ],
-     "quote": "increase your dose of frusamide maybe rather than one tablet day we can give you two tablets today"
+     "quote": "increase your dose of frusamide maybe rather than one tablet day we can give you two tablets today",
+     "verdict": "supported"
     },
     {
      "id": "N27",
@@ -1500,7 +1526,8 @@
      "draft_segment_ids": [
       "S128"
      ],
-     "quote": "let's get a blood test done we can check your full blood can look for signs of anemia we can have a check your kidney function"
+     "quote": "let's get a blood test done we can check your full blood can look for signs of anemia we can have a check your kidney function",
+     "verdict": "supported"
     },
     {
      "id": "N28",
@@ -1519,7 +1546,8 @@
       "S123",
       "S125"
      ],
-     "quote": "maybe doing a couple of other tests like a blood test and maybe an echocardiogram of your heart"
+     "quote": "maybe doing a couple of other tests like a blood test and maybe an echocardiogram of your heart",
+     "verdict": "supported"
     },
     {
      "id": "N29",
@@ -1536,7 +1564,8 @@
      "draft_segment_ids": [
       "S130"
      ],
-     "quote": "come back and see me in about a week's time to see how you're getting on"
+     "quote": "come back and see me in about a week's time to see how you're getting on",
+     "verdict": "supported"
     },
     {
      "id": "N30",
@@ -1555,11 +1584,13 @@
       "S132",
       "S133"
      ],
-     "quote": "if you're getting more breathless or you're having any other symptoms like chest pain or palpitations or dizziness then you know send i want you to give me a call sooner"
+     "quote": "if you're getting more breathless or you're having any other symptoms like chest pain or palpitations or dizziness then you know send i want you to give me a call sooner",
+     "verdict": "supported"
     }
    ],
    "model": "google/medgemma-2-E4B-it",
-   "attempts": 1
+   "attempts": 1,
+   "verified": true
   },
   "check": {
    "flags": [],

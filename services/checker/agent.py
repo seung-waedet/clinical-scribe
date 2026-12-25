@@ -4,6 +4,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 
 from contracts import CheckResult, Flag, Note, Section, ToolCallRecord
+from services.checker.confirm import confirm_flags
 from services.checker.tools import TOOL_SPECS, Evidence, dispatch
 from services.llm.client import ChatClient, chat_request
 
@@ -62,9 +63,10 @@ def check_plan(note: Note, client: ChatClient, runs: int = RUNS, base_seed: int 
     for r, ev in results:
         for f in r.flags:
             flags.setdefault(_problem_key(f, ev), f)
+    kept, unconfirmed = confirm_flags(list(flags.values()), client, seed=base_seed)
     return CheckResult(
-        flags=list(flags.values()),
-        dropped=[d for r, _ in results for d in r.dropped],
+        flags=kept,
+        dropped=[d for r, _ in results for d in r.dropped] + unconfirmed,
         trace=[t for r, _ in results for t in r.trace],
         model=client.model,
         **_coverage([ev for _, ev in results]),
