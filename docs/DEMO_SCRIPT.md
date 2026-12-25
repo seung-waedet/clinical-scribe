@@ -54,7 +54,7 @@ Now do the same consultation live. Click **Record**. You read the doctor, the do
 > Doctor: I think this is osteoarthritis. I'll start ibuprofen 400 milligrams three times a day for
 > one week, and see you again in two weeks.
 
-Click **Stop**. It takes under a minute when warm. While it works, say: "It transcribes, writes the
+Click **Stop**. It takes about a minute when warm. While it works, say: "It transcribes, writes the
 note, then a second step reviews the plan with tools: the drug labels, a dose calculator done in code,
 and the WHO antibiotic book."
 

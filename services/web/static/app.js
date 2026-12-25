@@ -231,7 +231,7 @@ async function poll(jobId) {
     if (job.status === "done") return job.result;
     if (job.status === "error") throw new Error(job.error);
     const elapsed = mmss((Date.now() - started) / 1000);
-    // Measured 24 Dec 2026: MedGemma cold start 2 to 5.5 min; a warm run took 42 s.
+    // Measured 24 Dec 2026: MedGemma cold start 2 to 5.5 min; a warm run took 59 s with the second checks (25 Dec).
     setStatus(`Working: ${job.stage} (${elapsed}). After an idle spell the first run can take up to 5 minutes while the GPUs start.`);
     await new Promise((r) => setTimeout(r, POLL_MS));
   }
