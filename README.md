@@ -92,11 +92,12 @@ uv run modal deploy -m services.ops.modal_app   # keep-warm helper for demos
 uv run python -m scripts.build_demo             # saved demo cases (runs the real pipeline once; macOS, for `say`)
 ```
 
-GPUs scale to zero when idle. The first request after a quiet spell waits 2 to 5 minutes while
-MedGemma starts. Before a live demo, warm them for a set time (about $2.75 an hour; resets itself):
+GPUs switch off after 1 idle minute, and each speech model uses at most one GPU (spend caps). The
+first request after a quiet spell waits 2 to 5 minutes while MedGemma starts. Before a live demo,
+warm them for a set time (about $2.75 an hour; switches itself off):
 
 ```bash
-uv run python -m scripts.warm --minutes 60      # prints Ready and the demo URL
+uv run python -m scripts.warm --minutes 30      # prints Ready and the demo URL
 uv run python -m scripts.warm --off             # end early
 ```
 

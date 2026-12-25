@@ -39,7 +39,7 @@ image = (
     gpu=GPU,
     volumes={"/root/.cache/huggingface": hf_cache, "/root/.cache/vllm": vllm_cache},
     secrets=[modal.Secret.from_name("huggingface")],
-    scaledown_window=300,
+    scaledown_window=60,  # pay for at most 1 idle minute after the last request
     timeout=30 * 60,
     max_containers=1,  # caps spend: one GPU at most, ever
 )

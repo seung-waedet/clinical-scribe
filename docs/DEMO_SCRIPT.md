@@ -8,7 +8,7 @@ Results page: the same URL plus `/results`
 | When | What | Why |
 |---|---|---|
 | The day before | Open the demo URL and click through the saved UTI consultation once. | Confirms the site is up. Saved cases need no GPU. |
-| 15 minutes before | `cd ~/Desktop/clinical-scribe && MODAL_PROFILE=scribe uv run python -m scripts.warm --minutes 60` | Starts the GPUs. MedGemma takes 2 to 5 minutes to start from cold. Wait for the line that says `Ready`. Costs about $2.75 for the hour, then it switches itself off. |
+| 15 minutes before | `cd ~/Desktop/clinical-scribe && MODAL_PROFILE=scribe uv run python -m scripts.warm --minutes 30` | Starts the GPUs. MedGemma takes 2 to 5 minutes to start from cold. Wait for the line that says `Ready`. Costs about $1.40 for the 30 minutes, then it switches itself off. Without it, GPUs switch off after 1 idle minute and a live run waits for a cold start. |
 | 5 minutes before | Open the demo URL in a browser tab. Allow the microphone when asked (click Record once, then Stop). | The browser asks for microphone permission only the first time. |
 | If the internet fails | Play the screen recording instead (`docs/demo-recording.mp4`, if recorded). | The saved cases also work offline only if the page is already loaded. |
 

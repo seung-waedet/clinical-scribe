@@ -16,9 +16,9 @@ CACHE = "/root/.cache/huggingface"
 # Preference order: Modal tries each type until one has capacity. On 24 Dec the new account
 # waited 35+ minutes for an L4 with no fallback; all three fit a ~3 GB fp16 ASR model.
 SMALL_GPUS = ["L4", "A10G", "L40S"]
-# The free plan allows 10 GPUs at once across the workspace. Whisper 4 + MedASR 4 + MedGemma 1 = 9,
-# so an eval sweep can never starve the LLM (on 24 Dec a 9-GPU sweep hit the cap).
-MAX_ASR_GPUS = 4
+# Spend cap (25 Dec, after eval sweeps used most of the credit): one GPU per speech model, ever.
+# Eval sweeps queue instead of fanning out; a live demo run needs only one.
+MAX_ASR_GPUS = 1
 
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("clinical-scribe-hf-cache", create_if_missing=True)
@@ -46,7 +46,7 @@ medasr_image = (
     max_containers=MAX_ASR_GPUS,
     volumes={CACHE: hf_cache},
     secrets=[modal.Secret.from_name("huggingface")],
-    scaledown_window=120,
+    scaledown_window=60,  # pay for at most 1 idle minute after the last request
     timeout=3600,
 )
 @modal.concurrent(max_inputs=1)
