@@ -59,8 +59,8 @@ git clone https://github.com/seung-waedet/clinical-scribe.git
 cd clinical-scribe
 uv sync --all-extras
 
-uv run pytest                    # takes a few seconds
-uv run python -m evals.report    # rebuilds the results from saved model outputs, about 10 minutes
+uv run pytest                    # a few seconds
+uv run python -m evals.report    # rebuilds the results, about 10 minutes
 ```
 
 To run the app itself, you also need a Modal account and a Hugging Face token. The Hugging Face account has to accept the terms for [MedGemma 2](https://huggingface.co/google/medgemma-2-E4B-it) and [MedASR](https://huggingface.co/google/medasr) first.
